@@ -1,0 +1,2830 @@
+<!DOCTYPE html><html lang="vi"><head><meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" /><meta name="description" content="Trạm sa bàn địa hình và kiến trúc 3D tương tác ngoại tuyến thửa 32 tờ 199 Hồng Ninh, Ba Vì, diện tích 1.570,0 m², sổ hồng AA 10864975." /><title>Trạm Sa Bàn 3D Hồng Ninh 1.570m² | Sổ Hồng AA 10864975</title><style>
+/* Hallmark · Royal Jade Architectural CAD · 27-BDSDT-W06 */
+:root{--font-sans:system-ui,-apple-system,BlinkMacSystemFont,sans-serif;--font-mono:ui-monospace,SFMono-Regular,Menlo,monospace;--space-1:4px;--space-2:8px;--space-3:12px;--space-4:16px;--space-5:20px;--space-6:24px;--bg:#051611;--bg-glow:#0c3528;--bg-deep:#03100c;--bg-modal:rgba(4,17,13,0.97);--bg-lightbox:rgba(2,10,8,0.98);--panel:#082119;--panel-elev:#0c2b21;--panel-inset:#061a13;--panel-drawer:#071e17;--panel-btn:#09251c;--panel-card:#09221a;--panel-badge:rgba(5,22,17,0.90);--panel-emerald-soft:rgba(16,185,129,0.15);--panel-gold-soft:rgba(245,198,78,0.14);--panel-amber-soft:rgba(180,83,9,0.28);--panel-post:rgba(6,78,59,0.92);--panel-stone:rgba(45,62,58,0.94);--panel-warn:rgba(124,45,18,0.78);--grad-stage:radial-gradient(circle at 50% 35%,var(--bg-glow) 0%,var(--bg) 76%);--grad-gold:linear-gradient(135deg,#eab308,#ca8a04);--grad-amber:linear-gradient(135deg,#f59e0b,#d97706);--grad-cyan:linear-gradient(135deg,#0e7490,#0369a1);--grad-emerald:linear-gradient(135deg,#059669,#047857);--grad-xray:linear-gradient(135deg,#dc2626,#c2410c);--grad-luopan:linear-gradient(135deg,#0f3024,#24190b);--border:rgba(245,198,78,0.42);--border-soft:rgba(167,243,208,0.20);--border-emerald:rgba(52,211,153,0.58);--border-cyan:#7dd3fc;--border-warn:#fb923c;--border-stone:#9ec5b5;--gold:#f5c64e;--gold-hi:#fef08a;--gold-warm:#fde68a;--amber:#f97316;--amber-hi:#facc15;--emerald:#10b981;--emerald-hi:#6ee7b7;--cyan:#38bdf8;--text:#f4faf6;--text-hi:#fbfdf9;--text-soft:#d5f2e4;--text-muted:#b8dccb;--text-dim:#9ec5b5;--text-warn:#fed7aa;--ink-dark:#051611;--shadow-sm:0 4px 12px rgba(2,10,8,0.42);--shadow-md:0 8px 24px rgba(2,10,8,0.54);--shadow-lg:0 12px 32px rgba(2,10,8,0.72);--shadow-dock:0 -6px 24px rgba(2,10,8,0.60);--shadow-hero:0 6px 20px rgba(245,158,11,0.36);}*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;user-select:none;}html,body{margin:0;padding:0;width:100%;height:100%;overflow:clip;background:var(--grad-stage);color:var(--text);font-family:var(--font-sans);line-height:1.45;}.svg-defs,.is-hidden{display:none !important;}.ico{width:16px;height:16px;flex:0 0 16px;stroke:currentColor;fill:none;stroke-width:1.85;stroke-linecap:round;stroke-linejoin:round;}.ico-lg{width:18px;height:18px;flex:0 0 18px;}button,a.t-btn,input[type="range"]{font-family:var(--font-sans);touch-action:manipulation;cursor:pointer;}button:active,a.t-btn:active{opacity:0.88;}:focus-visible{outline:2px solid var(--gold-hi);outline-offset:2px;}:disabled,[aria-disabled="true"]{opacity:0.45;cursor:not-allowed;pointer-events:none;}@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:0.01ms !important;transition-duration:0.01ms !important;scroll-behavior:auto !important;}}#stage{position:fixed;inset:0;width:100%;height:100%;}#glCanvas,#fbCanvas,#hudCanvas{position:absolute;inset:0;width:100%;height:100%;display:block;}#glCanvas,#fbCanvas{touch-action:none;}#hudCanvas{pointer-events:none;z-index:5;}.top-bar{position:fixed;top:max(var(--space-2),env(safe-area-inset-top));left:12px;right:12px;z-index:22;display:flex;flex-direction:column;gap:var(--space-2);pointer-events:none;}.brand-row{pointer-events:auto;display:flex;align-items:center;justify-content:space-between;gap:var(--space-3);background:var(--panel);border:1.5px solid var(--border);border-radius:14px;padding:var(--space-2) var(--space-3);box-shadow:var(--shadow-md);}.brand-main{display:flex;align-items:center;gap:var(--space-2);min-width:0;}.brand-crest{width:32px;height:32px;border-radius:8px;flex:0 0 32px;display:flex;align-items:center;justify-content:center;background:var(--panel-gold-soft);border:1px solid var(--border);color:var(--gold-hi);}.brand-copy{min-width:0;}.brand-title{font-size:14px;font-weight:800;color:var(--gold-hi);letter-spacing:0.2px;}.brand-sub{font-size:11.5px;color:var(--text-muted);margin-top:2px;display:flex;flex-wrap:wrap;gap:var(--space-2);align-items:center;}.sub-sep{width:1px;height:10px;background:var(--border-soft);display:inline-block;}.status-pill{display:inline-flex;align-items:center;gap:var(--space-2);padding:var(--space-2) var(--space-3);border-radius:999px;background:var(--panel-emerald-soft);border:1px solid var(--border-emerald);font-size:11.5px;font-weight:700;color:var(--emerald-hi);white-space:nowrap;font-variant-numeric:tabular-nums;}.mode-strip{pointer-events:auto;display:flex;gap:var(--space-2);overflow-x:auto;padding:0 0 var(--space-1);scrollbar-width:none;}.mode-strip::-webkit-scrollbar{display:none;}.mode-btn{flex:0 0 auto;min-height:44px;border:1.5px solid var(--border);background:var(--panel-btn);color:var(--text);border-radius:12px;padding:var(--space-2) var(--space-3);white-space:nowrap;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:2px;transition:background 0.15s ease,border-color 0.15s ease;box-shadow:var(--shadow-sm);}.mode-btn:hover{border-color:var(--gold-hi);background:var(--panel-elev);}.mode-btn.active{background:var(--grad-gold);border-color:var(--gold-hi);color:var(--ink-dark);}.mode-btn .m-code{font-size:12.5px;font-weight:800;}.mode-btn .m-sub{font-size:11px;font-weight:600;font-variant-numeric:tabular-nums;}.metrics-card{position:fixed;top:124px;left:12px;z-index:20;width:292px;max-width:calc(100% - 24px);overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;background:var(--panel);color:var(--text);border:1.5px solid var(--border);border-radius:16px;padding:var(--space-3);box-shadow:var(--shadow-md);}.metrics-card.collapsed .mc-body{display:none;}.mc-head{display:flex;align-items:center;justify-content:space-between;gap:var(--space-2);cursor:pointer;}.mc-head-txt{min-width:0;flex:1;}.mc-title{font-size:12.5px;font-weight:800;color:var(--gold-hi);line-height:1.35;}.mc-badge{font-size:10.5px;font-weight:700;color:var(--emerald-hi);margin-top:2px;}.mc-toggle{min-height:44px;min-width:48px;flex:0 0 auto;border:1px solid var(--border);background:var(--panel-elev);color:var(--gold-hi);border-radius:10px;padding:var(--space-2) var(--space-3);font-size:11.5px;font-weight:700;white-space:nowrap;}.mc-grid{display:grid;grid-template-columns:1fr 1fr;gap:var(--space-2);margin-top:var(--space-2);}.mc-stat{background:var(--panel-inset);border:1px solid var(--border-soft);border-radius:10px;padding:var(--space-2);}.mc-stat .k{font-size:10.5px;color:var(--text-dim);font-weight:600;}.mc-stat .v{font-size:13px;color:var(--text-hi);font-weight:800;margin-top:2px;font-variant-numeric:tabular-nums;}.mc-stat.gold .v{color:var(--gold-hi);}.mc-note{margin-top:var(--space-2);font-size:11.5px;line-height:1.45;color:var(--text-soft);background:var(--panel-emerald-soft);border:1px solid var(--border-emerald);padding:var(--space-2);border-radius:10px;}.orient-bar{margin-top:var(--space-2);font-size:11px;color:var(--gold-warm);font-weight:600;line-height:1.4;display:flex;flex-wrap:wrap;gap:var(--space-2);align-items:center;font-variant-numeric:tabular-nums;}.tool-rail{position:fixed;top:124px;right:12px;z-index:21;display:flex;flex-direction:column;gap:var(--space-2);overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;}.tool-rail:not(.expanded) .adv-tool{display:none !important;}@media (min-width:861px){.tool-rail.expanded{display:grid;grid-template-columns:auto auto;gap:var(--space-2);align-content:start;}.tool-rail.expanded .btn-gal-hero{grid-column:1 / -1;}}.t-btn{min-height:44px;min-width:44px;border:1.5px solid var(--border);background:var(--panel-btn);color:var(--text);border-radius:12px;padding:var(--space-2) var(--space-3);font-size:12px;font-weight:700;text-decoration:none;display:inline-flex;align-items:center;gap:var(--space-2);white-space:nowrap;box-shadow:var(--shadow-sm);transition:background 0.15s ease,border-color 0.15s ease;}.t-btn:hover{border-color:var(--gold-hi);background:var(--panel-elev);}.t-btn.active{background:var(--grad-cyan);border-color:var(--border-cyan);color:var(--text-hi);}.t-btn.active-gold{background:var(--grad-gold);border-color:var(--gold-hi);color:var(--ink-dark);}.t-btn.active-emerald{background:var(--grad-emerald);border-color:var(--emerald-hi);color:var(--text-hi);}.t-btn.active-xray{background:var(--grad-xray);border-color:var(--gold-warm);color:var(--text-hi);}.btn-gal-hero{background:var(--grad-amber);border-color:var(--gold-hi);color:var(--ink-dark);font-weight:800;box-shadow:var(--shadow-hero);}.bottom-dock{position:fixed;left:12px;right:12px;bottom:max(var(--space-2),env(safe-area-inset-bottom));z-index:22;background:var(--panel);color:var(--text);border:1.5px solid var(--border);border-radius:16px;padding:var(--space-2) var(--space-3);box-shadow:var(--shadow-dock);}.bottom-dock.dock-folded .dock-panel{display:none !important;}.dock-bar{display:flex;align-items:center;justify-content:space-between;gap:var(--space-2);}.dock-tabs{display:flex;align-items:center;gap:var(--space-2);overflow-x:auto;scrollbar-width:none;flex:1;min-width:0;}.dock-tabs::-webkit-scrollbar{display:none;}.dock-tab{min-height:44px;flex:0 0 auto;display:inline-flex;align-items:center;gap:var(--space-2);border:1px solid var(--border);background:var(--panel-inset);color:var(--text-muted);border-radius:10px;padding:var(--space-2) var(--space-3);font-size:12px;font-weight:700;white-space:nowrap;font-variant-numeric:tabular-nums;}.dock-tab.active{background:var(--grad-gold);border-color:var(--gold-hi);color:var(--ink-dark);font-weight:800;}.dock-fold{min-height:44px;min-width:44px;flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;gap:var(--space-1);border:1px solid var(--border);background:var(--panel-elev);color:var(--gold-hi);border-radius:10px;padding:var(--space-2) var(--space-3);font-size:11.5px;font-weight:700;white-space:nowrap;}.dock-panel{margin-top:var(--space-2);padding-top:var(--space-2);border-top:1px solid var(--border-soft);}.panel-head{display:flex;align-items:center;justify-content:space-between;gap:var(--space-2);margin-bottom:var(--space-2);}.pill-strip{display:flex;align-items:center;gap:var(--space-2);overflow-x:auto;scrollbar-width:none;flex:1;min-width:0;}.pill-strip::-webkit-scrollbar{display:none;}.st-pill,.fs-pill,.s-btn{min-height:44px;flex:0 0 auto;display:inline-flex;align-items:center;gap:var(--space-2);border:1px solid var(--border);background:var(--panel-inset);color:var(--text-muted);border-radius:10px;padding:var(--space-2) var(--space-3);font-size:11.5px;font-weight:700;white-space:nowrap;font-variant-numeric:tabular-nums;}.st-pill.active{background:var(--grad-amber);color:var(--ink-dark);border-color:var(--gold-hi);font-weight:800;}.fs-pill{color:var(--gold-hi);}.fs-pill.active,.s-btn.active{background:var(--grad-gold);color:var(--ink-dark);border-color:var(--text-hi);font-weight:800;}.wall-chk{min-height:44px;flex:0 0 auto;display:inline-flex;align-items:center;gap:var(--space-2);background:var(--panel-post);border:1px solid var(--border-emerald);color:var(--text-soft);border-radius:10px;padding:var(--space-2) var(--space-3);font-size:11.5px;font-weight:800;white-space:nowrap;}.wall-chk.mode-brick{background:var(--grad-xray);color:var(--text-hi);border-color:var(--gold-warm);}.wall-chk.mode-stone{background:var(--panel-stone);color:var(--text-hi);border-color:var(--border-stone);}.stage-badge,.solar-readout,.fs-verdict{flex:0 0 auto;font-size:11.5px;font-weight:800;color:var(--gold-warm);background:var(--panel-amber-soft);border:1px solid var(--border);border-radius:999px;padding:var(--space-2) var(--space-3);white-space:nowrap;font-variant-numeric:tabular-nums;}.fs-verdict{color:var(--text-soft);background:var(--panel-post);border-color:var(--border-emerald);}.fs-verdict.warn{color:var(--text-warn);background:var(--panel-warn);border-color:var(--border-warn);}.slider-row{display:flex;align-items:center;gap:var(--space-2);}.play-btn,.fs-step{min-width:44px;min-height:44px;flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;border:1px solid var(--gold);background:var(--panel-gold-soft);color:var(--gold-hi);border-radius:10px;padding:var(--space-2) var(--space-3);font-size:12px;font-weight:800;white-space:nowrap;font-variant-numeric:tabular-nums;}.time-edge,.fs-deg-lbl{font-size:11.5px;font-weight:700;color:var(--text-dim);white-space:nowrap;font-variant-numeric:tabular-nums;}.fs-deg-lbl{color:var(--gold-warm);font-weight:800;}input[type="range"]{flex:1;min-width:48px;height:44px;margin:0;background:transparent;accent-color:var(--gold);}#stageSlider{accent-color:var(--amber);}#fsSlider{accent-color:var(--amber-hi);}.solar-impact{margin-top:var(--space-2);font-size:11.5px;color:var(--text-soft);display:flex;flex-wrap:wrap;justify-content:space-between;gap:var(--space-2);align-items:center;}.gesture-hint{color:var(--text-dim);font-size:11px;}#drawer{position:fixed;left:12px;right:12px;bottom:180px;z-index:30;max-height:42vh;overflow-y:auto;display:none;background:var(--panel-drawer);color:var(--text);border:1.5px solid var(--gold);border-radius:16px;padding:var(--space-3) var(--space-4);box-shadow:var(--shadow-lg);}@media (min-width:1160px){#drawer{left:316px;right:456px;}}#drawer.open{display:block;}.dr-head{display:flex;justify-content:space-between;align-items:center;gap:var(--space-2);margin-bottom:var(--space-2);border-bottom:1px solid var(--border-soft);padding-bottom:var(--space-2);}.dr-title{font-size:13.5px;font-weight:800;color:var(--gold-hi);}.dr-close,.mini-btn{min-height:44px;min-width:44px;display:inline-flex;align-items:center;justify-content:center;gap:var(--space-2);border:1px solid var(--border);background:var(--panel-elev);color:var(--text-hi);border-radius:10px;padding:var(--space-2) var(--space-3);font-size:12px;font-weight:700;white-space:nowrap;}.mini-btn{color:var(--gold-hi);}.stake-note-line{font-size:12px;color:var(--text-soft);margin-bottom:var(--space-2);}.stake-tbl{width:100%;border-collapse:collapse;font-size:12px;font-variant-numeric:tabular-nums;}.stake-tbl th,.stake-tbl td{text-align:left;padding:var(--space-2);border-bottom:1px solid var(--border-soft);}.stake-tbl th{color:var(--gold);font-weight:700;}.td-elev{color:var(--gold-warm);font-weight:700;}.ruler-bar{display:flex;flex-wrap:wrap;gap:var(--space-2);align-items:center;justify-content:space-between;margin-bottom:var(--space-2);background:var(--panel-gold-soft);padding:var(--space-2) var(--space-3);border-radius:10px;border:1px solid var(--border);font-size:12px;}.ruler-bar.measured{background:var(--panel-emerald-soft);border-color:var(--border-emerald);}.hydro-box{font-size:12.5px;line-height:1.55;display:flex;flex-direction:column;gap:var(--space-1);}.txt-cyan{color:var(--cyan);font-weight:800;}#galModal{position:fixed;inset:0;z-index:60;display:none;flex-direction:column;background:var(--bg-modal);color:var(--text);padding:max(var(--space-3),env(safe-area-inset-top)) var(--space-4) max(var(--space-4),env(safe-area-inset-bottom));}#galModal.open{display:flex;}.gm-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:var(--space-3);padding-bottom:var(--space-3);border-bottom:1px solid var(--border);}.gm-title{font-size:16px;font-weight:800;color:var(--gold-hi);}.gm-sub{font-size:12px;color:var(--text-muted);margin-top:var(--space-1);}.gm-tabs{display:flex;gap:var(--space-2);overflow-x:auto;padding:var(--space-3) 0;scrollbar-width:none;flex-shrink:0;}.gm-tabs::-webkit-scrollbar{display:none;}.gm-tab{min-height:44px;flex:0 0 auto;white-space:nowrap;display:inline-flex;align-items:center;gap:var(--space-2);border:1px solid var(--border);background:var(--panel-btn);color:var(--text);border-radius:999px;padding:var(--space-2) var(--space-4);font-size:12px;font-weight:700;}.gm-tab.active{background:var(--gold);color:var(--ink-dark);border-color:var(--gold-hi);font-weight:800;}.gm-grid{flex:1;overflow-y:auto;display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:var(--space-3);padding:var(--space-1) 0 var(--space-4);}.gm-card{background:var(--panel-card);color:var(--text);border:1.5px solid var(--border);border-radius:14px;overflow:hidden;cursor:pointer;display:flex;flex-direction:column;transition:transform 0.14s ease,border-color 0.14s ease;}.gm-card:hover{transform:translateY(-2px);border-color:var(--gold-hi);}.gm-thumb-wrap{position:relative;width:100%;aspect-ratio:16 / 10;background:var(--bg-deep);overflow:hidden;}.gm-thumb{width:100%;height:100%;object-fit:cover;display:block;}.gm-badge{position:absolute;top:8px;left:8px;background:var(--panel-badge);border:1px solid var(--gold);color:var(--gold-hi);border-radius:999px;padding:var(--space-1) var(--space-2);font-size:10.5px;font-weight:800;white-space:nowrap;}.gm-zoom-hint{position:absolute;bottom:8px;right:8px;background:var(--panel-badge);color:var(--text);border-radius:8px;padding:var(--space-1) var(--space-2);font-size:10.5px;font-weight:700;}.gm-info{padding:var(--space-3);}.gm-ctitle{font-size:13px;font-weight:800;color:var(--gold-hi);line-height:1.35;}.gm-cdesc{font-size:11.5px;color:var(--text-muted);line-height:1.45;margin-top:var(--space-1);}#galLightbox{position:fixed;inset:0;z-index:75;display:none;flex-direction:column;background:var(--bg-lightbox);color:var(--text);}#galLightbox.open{display:flex;}.lb-top{display:flex;justify-content:space-between;align-items:center;gap:var(--space-2);padding:max(var(--space-3),env(safe-area-inset-top)) var(--space-4) var(--space-2);border-bottom:1px solid var(--border);}.lb-counter{font-size:12.5px;font-weight:800;color:var(--gold-hi);font-variant-numeric:tabular-nums;}.lb-actions{display:flex;gap:var(--space-2);}.lb-stage{flex:1;overflow:auto;display:flex;align-items:center;justify-content:center;position:relative;padding:var(--space-2);touch-action:pan-x pan-y pinch-zoom;}#lbImg{max-width:100%;max-height:100%;object-fit:contain;border-radius:8px;transition:transform 0.18s ease;cursor:zoom-in;}#lbImg.zoomed{max-width:none;max-height:none;width:195%;cursor:zoom-out;}.lb-nav{position:fixed;top:50%;transform:translateY(-50%);z-index:78;display:inline-flex;align-items:center;justify-content:center;border:1.5px solid var(--gold);background:var(--panel);color:var(--gold-hi);border-radius:50%;width:48px;height:48px;}#lbPrev{left:12px;}#lbNext{right:12px;}.lb-foot{padding:var(--space-2) var(--space-4) max(var(--space-3),env(safe-area-inset-bottom));background:var(--panel-drawer);border-top:1px solid var(--border);}.lb-title{font-size:13.5px;font-weight:800;color:var(--gold-hi);}.lb-desc{font-size:12px;color:var(--text-soft);margin-top:var(--space-1);}@media (max-width:860px){.brand-row{padding:var(--space-2) var(--space-3);}.brand-crest,.brand-sub{display:none;}.brand-title{font-size:12.5px;line-height:1.3;}.status-pill{font-size:10.5px;padding:var(--space-2);}.metrics-card.collapsed{width:calc(46% - 16px);padding:var(--space-2);}.metrics-card.collapsed .mc-title{font-size:11.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}.metrics-card:not(.collapsed){left:12px;right:12px;width:auto;z-index:28;}.mc-badge,.stage-badge,.solar-readout,.gesture-hint,.lbl-wide{display:none;}.tool-rail{width:calc(54% - 16px);max-width:212px;gap:var(--space-2);}.tool-rail.expanded{left:12px;right:12px;width:auto;max-width:none;z-index:29;display:grid;grid-template-columns:1fr 1fr;gap:var(--space-2);background:var(--panel);padding:var(--space-2);border-radius:14px;border:1.5px solid var(--border);box-shadow:var(--shadow-lg);}.tool-rail.expanded .btn-gal-hero{grid-column:1 / -1;}.t-btn{width:100%;padding:var(--space-2);font-size:11.5px;overflow:hidden;}.t-btn .btn-lbl{overflow:hidden;text-overflow:ellipsis;}.dock-tab{padding:var(--space-2);font-size:11px;}.fs-step{padding:var(--space-2);font-size:11px;}.fs-deg-lbl{font-size:10.5px;}.fs-verdict{font-size:11px;white-space:normal;line-height:1.35;border-radius:10px;}.panel-head{flex-direction:column;align-items:stretch;}}@media (max-width:640px){.tool-rail:not(.expanded){width:48px;}.tool-rail:not(.expanded) .t-btn{width:48px;justify-content:center;padding:var(--space-2);}.tool-rail:not(.expanded) .t-btn .btn-lbl,#lblDockFold{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);}.dock-fold{min-width:44px;justify-content:center;padding:var(--space-2);}}
+</style>
+  <meta name="robots" content="noindex,nofollow">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Sa Bàn Quy Hoạch & Địa Hình 3D Tương Tác">
+  <meta property="og:title" content="Sa Bàn 3D Tương Tác 120Hz — Thửa 1.570,0 m² Hồng Ninh, Ba Vì">
+  <meta property="og:description" content="Mặt tiền 37,83m đường bê tông 6,0m  •  150 m² ONT  •  Xoay 360° &amp; Ánh nắng thực tế">
+  <meta property="og:url" content="https://ceopatinhalo-ai.github.io/bds-3d-showcase/hong-ninh-1570m/">
+  <meta property="og:image" content="https://ceopatinhalo-ai.github.io/bds-3d-showcase/hong-ninh-1570m/og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+</head><body><svg class="svg-defs" aria-hidden="true"><defs><symbol id="i-crest" viewBox="0 0 24 24"><path d="M3 21h18M5 21V8l7-5 7 5v13M9 21v-6h6v6"/></symbol><symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 2L4 14h7l-1 8 9-12h-7l1-8z"/></symbol><symbol id="i-photo" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8.5" cy="9.5" r="1.5"/><path d="M21 15l-5-5L5 20"/></symbol><symbol id="i-compass" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><polygon points="16,8 14,14 8,16 10,10"/></symbol><symbol id="i-luopan" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3"/></symbol><symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></symbol><symbol id="i-cut" viewBox="0 0 24 24"><path d="M3 17l6-6 4 4 8-8"/><path d="M3 21h18"/></symbol><symbol id="i-dims" viewBox="0 0 24 24"><path d="M4 19L19 4M4 9v10h10"/></symbol><symbol id="i-sliders" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/><circle cx="9" cy="6" r="2"/><circle cx="15" cy="12" r="2"/><circle cx="10" cy="18" r="2"/></symbol><symbol id="i-drop" viewBox="0 0 24 24"><path d="M12 3l6 8a6 6 0 1 1-12 0l6-8z"/></symbol><symbol id="i-ray" viewBox="0 0 24 24"><circle cx="5" cy="12" r="2"/><path d="M9 12h12M9 7l10-3M9 17l10 3"/></symbol><symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 3l9 16H3L12 3z"/><path d="M12 9v4M12 17h.01"/></symbol><symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-6-5.3-6-10a6 6 0 1 1 12 0c0 4.7-6 10-6 10z"/><circle cx="12" cy="11" r="2"/></symbol><symbol id="i-cam" viewBox="0 0 24 24"><rect x="3" y="6" width="13" height="12" rx="2"/><path d="M16 10l5-3v10l-5-3"/></symbol><symbol id="i-tree" viewBox="0 0 24 24"><path d="M12 3l6 8h-3l4 6H5l4-6H6l6-8z"/><path d="M12 17v4"/></symbol><symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol><symbol id="i-play" viewBox="0 0 24 24"><polygon points="7,5 19,12 7,19" fill="currentColor" stroke="none"/></symbol><symbol id="i-pause" viewBox="0 0 24 24"><rect x="6" y="5" width="4" height="14" fill="currentColor" stroke="none"/><rect x="14" y="5" width="4" height="14" fill="currentColor" stroke="none"/></symbol><symbol id="i-zoom" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3M11 8v6M8 11h6"/></symbol><symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol><symbol id="i-chev-l" viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></symbol><symbol id="i-chev-r" viewBox="0 0 24 24"><path d="M9 18l6-6-6-6"/></symbol><symbol id="i-chev-d" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></symbol><symbol id="i-chev-u" viewBox="0 0 24 24"><path d="M6 15l6-6 6 6"/></symbol></defs></svg><div id="stage"><canvas id="glCanvas" role="img" aria-label="Sa bàn địa hình và kiến trúc 3D thửa đất 1.570m² Hồng Ninh"></canvas><canvas id="fbCanvas" class="is-hidden" aria-hidden="true"></canvas><canvas id="hudCanvas" aria-hidden="true"></canvas></div><header class="top-bar" id="topBar"><div class="brand-row"><div class="brand-main"><div class="brand-crest" aria-hidden="true"><svg class="ico ico-lg"><use href="#i-crest"/></svg></div><div class="brand-copy"><div class="brand-title">Sa bàn 3D Hồng Ninh 1.570,0 m² · Sổ hồng AA 10864975</div><div class="brand-sub"><span>Thửa 32 Tờ 199, Ba Vì, Hà Nội (21.049°N, 105.326°E)</span><span class="sub-sep" aria-hidden="true"></span><span>10 phương án kiến trúc & cảnh quan 3D</span></div></div></div><div class="status-pill" id="engineBadge"><svg class="ico" aria-hidden="true"><use href="#i-bolt"/></svg><span id="engineBadgeTxt">120Hz OFFLINE 3D</span></div></div><div class="mode-strip" id="modeStrip" role="tablist" aria-label="Chọn phương án mặt bằng"></div></header><aside class="metrics-card" id="metricsCard" aria-label="Thông số kỹ thuật phương án"><div class="mc-head" id="mcToggle"><div class="mc-head-txt"><div class="mc-title" id="mcTitle">Đang nạp thông số</div><div class="mc-badge" id="mcBadge">Chuẩn kỹ thuật thực địa</div></div><button class="mc-toggle" type="button" id="mcCollapseBtn" aria-expanded="true">Thu gọn</button></div><div class="mc-body"><div class="mc-grid"><div class="mc-stat gold"><div class="k">Diện Tích Nền Phẳng</div><div class="v" id="stP1">262 m²</div></div><div class="mc-stat"><div class="k">Đất Rời Xe 6 Khối</div><div class="v" id="stTrucks">28 xe</div></div><div class="mc-stat"><div class="k">Kè Đá Tối Đa</div><div class="v" id="stWall">Cọc thoáng</div></div><div class="mc-stat gold"><div class="k" id="stFourthLabel">Mạch Đường Dạo</div><div class="v" id="stCapex">Vòng 360°</div></div></div><div class="mc-note" id="stHighlight">Đang nạp ghi chú thi công…</div><div class="orient-bar"><span>Hiên sau <b>29,1° BĐB</b></span><span>Mặt đường <b>209,1° NTN</b></span><span>Hông trái M13 tới M17 <b>299,1° TTB</b></span></div></div></aside><nav class="tool-rail" id="toolRail" aria-label="Công cụ quan sát sa bàn 3D"><button class="t-btn btn-gal-hero" id="btnGallery" type="button"><svg class="ico" aria-hidden="true"><use href="#i-photo"/></svg><span class="btn-lbl">Ảnh Thực Tế<span class="lbl-wide">, View Xa, Sổ Hồng</span> (18)</span></button><button class="t-btn active-gold" id="btnAlignRoad" type="button"><svg class="ico" aria-hidden="true"><use href="#i-compass"/></svg><span class="btn-lbl">Chuẩn Đường Ngang 0°</span></button><button class="t-btn" id="btnFengShui" type="button"><svg class="ico" aria-hidden="true"><use href="#i-luopan"/></svg><span class="btn-lbl" id="btnFengShuiLbl">La Bàn Vận 9 (18,5°)</span></button><button class="t-btn" id="btnHumanPov" type="button"><svg class="ico" aria-hidden="true"><use href="#i-eye"/></svg><span class="btn-lbl">Đứng Sân Nhìn Suối</span></button><button class="t-btn" id="btnXrayCut" type="button"><svg class="ico" aria-hidden="true"><use href="#i-cut"/></svg><span class="btn-lbl">Mặt Cắt Đào/Đắp</span></button><button class="t-btn" id="btnMoreTools" type="button" aria-expanded="false"><svg class="ico" aria-hidden="true"><use href="#i-sliders"/></svg><span class="btn-lbl" id="btnMoreToolsLbl">Kỹ Thuật (6)</span></button><button class="t-btn active-gold adv-tool" id="btnDims" type="button"><svg class="ico" aria-hidden="true"><use href="#i-dims"/></svg><span class="btn-lbl" id="btnDimsLbl">Kích Thước: BẬT</span></button><button class="t-btn adv-tool" id="btnHydro" type="button"><svg class="ico" aria-hidden="true"><use href="#i-drop"/></svg><span class="btn-lbl">Mạch Lũ D-Infinity</span></button><button class="t-btn adv-tool" id="btnViewshed" type="button"><svg class="ico" aria-hidden="true"><use href="#i-ray"/></svg><span class="btn-lbl">Viewshed Ray</span></button><button class="t-btn adv-tool is-hidden" id="btnCompareBad" type="button"><svg class="ico" aria-hidden="true"><use href="#i-alert"/></svg><span class="btn-lbl">Đối Chứng Âm 4,6m</span></button><button class="t-btn adv-tool" id="btnStaking" type="button"><svg class="ico" aria-hidden="true"><use href="#i-pin"/></svg><span class="btn-lbl">Đo Cọc Thợ Xây</span></button><button class="t-btn adv-tool" id="btnCamPreset" type="button"><svg class="ico" aria-hidden="true"><use href="#i-cam"/></svg><span class="btn-lbl" id="btnCamLbl">Góc Nhìn: Đường Ngang 0°</span></button><button class="t-btn active-emerald adv-tool" id="btnTrees" type="button"><svg class="ico" aria-hidden="true"><use href="#i-tree"/></svg><span class="btn-lbl">Cây &amp; Cảnh Quan</span></button>
+<a class="t-btn active-emerald" id="btnGmapsNav" href="https://www.google.com/maps?q=21.049071,105.326471" target="_blank" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#i-pin"/></svg><span class="btn-lbl">Mở Vị Trí Google Maps</span></a>
+</nav><section id="drawer" aria-label="Bảng đóng cọc thợ xây và thước đo thực địa"><div class="dr-head"><div class="dr-title" id="drTitle">Bảng đóng cọc thợ xây &amp; thước đo thực địa</div><button class="dr-close" id="drClose" type="button"><svg class="ico" aria-hidden="true"><use href="#i-close"/></svg><span>Đóng</span></button></div><div id="drBody"></div></section><section id="galModal" aria-label="Thư viện ảnh thực tế, không ảnh 3D và sổ hồng"><div class="gm-head"><div><div class="gm-title">Hồ sơ ảnh thực tế, không ảnh địa hình 3D &amp; pháp lý sổ hồng AA 10864975</div><div class="gm-sub">Thửa 32 Tờ 199 Hồng Ninh, Ba Vì (1.570,0 m², có 150,0 m² ONT lâu dài). Bấm vào từng ảnh để phóng to soi chi tiết.</div></div><button class="dr-close" id="gmClose" type="button"><svg class="ico" aria-hidden="true"><use href="#i-close"/></svg><span>Đóng thư viện</span></button></div><div class="gm-tabs" id="gmTabs" role="tablist"><button class="gm-tab active" data-cat="all" type="button">Tất Cả (18)</button><button class="gm-tab" data-cat="sohong" type="button">Sổ Hồng & Quy Hoạch (3)</button><button class="gm-tab" data-cat="thucte" type="button">Ảnh Thực Tế Tại Đất (5)</button><button class="gm-tab" data-cat="khonganh3d" type="button">Không Ảnh 3D & Tầm View Xa (6)</button><button class="gm-tab" data-cat="phoicanh3d" type="button">Phối Cảnh & Kỹ Thuật 3D (4)</button></div><div class="gm-grid" id="gmGrid"></div></section><div id="galLightbox" role="dialog" aria-modal="true" aria-label="Trình phóng to ảnh chi tiết"><div class="lb-top"><div class="lb-counter" id="lbCounter">1 / 17</div><div class="lb-actions"><button class="mini-btn" id="lbZoomBtn" type="button"><svg class="ico" aria-hidden="true"><use href="#i-zoom"/></svg><span>Phóng to soi nét</span></button><button class="dr-close" id="lbClose" type="button"><svg class="ico" aria-hidden="true"><use href="#i-close"/></svg><span>Quay lại lưới</span></button></div></div><button class="lb-nav" id="lbPrev" type="button" aria-label="Ảnh trước"><svg class="ico ico-lg" aria-hidden="true"><use href="#i-chev-l"/></svg></button><div class="lb-stage" id="lbStage"><img id="lbImg" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1' height='1'/%3E" alt="Ảnh chi tiết Hồng Ninh" /></div><button class="lb-nav" id="lbNext" type="button" aria-label="Ảnh tiếp theo"><svg class="ico ico-lg" aria-hidden="true"><use href="#i-chev-r"/></svg></button><div class="lb-foot"><div class="lb-title" id="lbTitle">Chi tiết hồ sơ</div><div class="lb-desc" id="lbDesc">Chọn ảnh trong lưới để xem chi tiết độ phân giải cao.</div></div></div><footer class="bottom-dock" id="bottomDock"><div class="dock-bar"><div class="dock-tabs" id="dockTabs" role="tablist" aria-label="Chế độ thanh điều khiển đáy"><button class="dock-tab active" id="dtabStage" data-dtab="stage" type="button"><svg class="ico" aria-hidden="true"><use href="#i-cut"/></svg><span>Tiến Độ<span class="lbl-wide"> Đất (B0 tới B5)</span></span></button><button class="dock-tab" id="dtabSolar" data-dtab="solar" type="button"><svg class="ico" aria-hidden="true"><use href="#i-sun"/></svg><span>Nắng<span class="lbl-wide"> 3 Mùa (06:00 tới 18:30)</span></span></button><button class="dock-tab" id="dtabLuopan" data-dtab="luopan" type="button"><svg class="ico" aria-hidden="true"><use href="#i-luopan"/></svg><span>La Bàn<span class="lbl-wide"> Vận 9 (<span id="dtabLuopanLbl">18,5°</span>)</span></span></button></div><button class="dock-fold" id="btnDockFold" type="button" aria-expanded="true" title="Thu gọn hoặc mở rộng thanh điều khiển dưới đáy"><svg class="ico" id="icoDockFold" aria-hidden="true"><use href="#i-chev-d"/></svg><span id="lblDockFold">Thu gọn</span></button></div><div class="dock-panel stage-box" id="stageBox"><div class="panel-head"><div class="pill-strip" id="stagePills"><button class="st-pill" data-stage="0" type="button">B0: Đất Trống</button><button class="st-pill" data-stage="1" type="button" id="pillB1">B1: 2 Hàng Gạch + Cọc</button><button class="st-pill" data-stage="2" type="button">B2: Đổ Đất Bằng Đường</button><button class="st-pill" data-stage="3" type="button">B3: Đường 6m &amp; Lối</button><button class="st-pill active" data-stage="4" type="button">B4: Cảnh Quan (0 Nhà)</button><button class="st-pill" data-stage="5" type="button">B5: Đặt Thử Nhà</button><button class="wall-chk" id="btnWallMode" type="button" title="Bấm để đổi kiểu mép sau: (1) 2 hàng gạch + Cọc bê tông thoáng -> (2) Tường đôi gạch đỏ 220 -> (3) Kè đá hộc M100"><span id="wallChkText">Mép Sau: 2 Hàng Gạch + Cọc Bê Tông Thoáng</span></button><input type="checkbox" id="chkBrickWall" class="is-hidden" /></div><div class="stage-badge" id="stageReadout">Bước 4/5 · Nền phẳng &amp; Cảnh quan (0 Nhà)</div></div><div class="slider-row"><button class="play-btn" id="btnPlayStage" type="button" aria-label="Chạy tự động tiến độ san nền và cảnh quan"><svg class="ico" id="icoPlayStage" aria-hidden="true"><use href="#i-play"/></svg></button><span class="time-edge">Đất Trống</span><input type="range" id="stageSlider" min="0" max="5" step="0.02" value="4" aria-label="Thanh kéo tiến độ thi công từ B0 đến B5" /><span class="time-edge">Có Nhà</span></div></div><div class="dock-panel is-hidden" id="solarBox"><div class="panel-head"><div class="pill-strip" id="seasonGroup"><button class="s-btn active" data-season="summer" type="button">Hạ chí 21/06</button><button class="s-btn" data-season="equinox" type="button">Thu phân 23/09</button><button class="s-btn" data-season="winter" type="button">Đông chí 21/12</button></div><div class="solar-readout" id="solarReadout">16:30 · Cao độ 28.2° (Phương vị 286.1°)</div></div><div class="slider-row"><button class="play-btn" id="btnPlaySun" type="button" aria-label="Tua tự động quỹ đạo mặt trời"><svg class="ico" id="icoPlaySun" aria-hidden="true"><use href="#i-play"/></svg></button><span class="time-edge">06:00</span><input type="range" id="sunSlider" min="6" max="18.5" step="0.05" value="16.5" aria-label="Thanh kéo giờ nắng từ 06:00 đến 18:30" /><span class="time-edge">18:30</span></div><div class="solar-impact"><span id="solarNote">Đang tính quỹ đạo nắng…</span><span class="gesture-hint">1 ngón xoay 3D, 2 ngón thu phóng, chạm mốc để đo cọc</span></div></div><div class="dock-panel fs-box is-hidden" id="fengShuiBox"><div class="panel-head"><div class="pill-strip" id="fsPresets"><button class="fs-pill active" data-deg="18.5" type="button">18,5° Đại Quái Ích (Vận 9)</button><button class="fs-pill" data-deg="15.0" type="button">15,0° Chính Quý (9/9)</button><button class="fs-pill" data-deg="0.0" type="button">0,0° Chính Bắc (Tý)</button><button class="fs-pill" data-deg="29.1" type="button">29,1° Vuông Đường</button><button class="fs-pill" data-deg="195.0" type="button">195,0° Thử Quay Đường</button></div><div class="fs-verdict" id="fsVerdict">Đại cát kép Vận 9: Quẻ Phong Lôi Ích, Tọa Lôi Phong Hằng</div></div><div class="slider-row"><button class="fs-step" id="btnFsMinus" type="button" title="Xoay ngược chiều kim đồng hồ 0,5°">-0,5°</button><span class="fs-deg-lbl" id="fsDegReadout">Hướng 18,5° / Tọa 198,5°</span><input type="range" id="fsSlider" min="0" max="359.5" step="0.5" value="18.5" aria-label="Thanh xoay góc la bàn 360 độ" /><button class="fs-step" id="btnFsPlus" type="button" title="Xoay thuận chiều kim đồng hồ 0,5°">+0,5°</button></div></div></footer><script>
+const SSOT = {"meta":{"spec_id":"27-BDSDT-SPEC-06","parcel_title":"Thửa 32 • Tờ 199 • Hồng Ninh, Ba Vì","certificate":"AA 10864975","area_m2":1570.0,"lat":21.049071,"lon":105.326471,"road_len":38.0917,"p13":[-17.722,-16.057],"p11":[15.575,-34.558],"p12":[1.633,-26.811],"mid_road":[-1.0735,-25.3075],"road_dir":[0.874128,-0.485696],"road_in":[0.485696,0.874128],"ax_v":[-0.092034,0.995756],"l_axis":55.5663,"orient":{"road_chord_m13_m11_azimuth_deg":119.1,"road_front_facade_azimuth_deg":209.1,"rear_valley_veranda_azimuth_deg":29.1,"west_sun_flank_m13_m17_azimuth_deg":299.1,"solar_engineering_note":"Hiên sau nhìn ra suối hướng Bắc Đông Bắc (29,1°) mát tự nhiên cả ngày; nắng gắt chiều 14h00–17h00 chiếu xiên trực diện vào hông trái Tây Tây Bắc (299,1°, biên Mốc 13–15–17) và mặt trước Nam Tây Nam (209,1°)."},"viewshed":{"observer_eye_height_m":1.65,"street_observer_count":5,"pool_terrace_exposed_pct_street_mansion":0.0,"pool_terrace_shielded_pct_street_mansion":100.0,"pool_terrace_exposed_pct_sunken_mid":92.79,"rear_zone_exposed_pct_street_mansion":0.0,"rear_zone_exposed_pct_sunken_mid":72.39,"veranda_valley_visible_pct":92.63},"is_buyer_edition":true},"vertices":[["M13",-17.722,-16.057],["M12",1.633,-26.811],["M11",15.575,-34.558],["M10",17.084,-26.22],["M9",18.825,-19.927],["M8",19.069,-15.67],["M7",16.192,-9.046],["M6",11.972,0.656],["M5",7.299,11.866],["M4",5.138,24.411],["M3",2.066,27.916],["M2",-1.758,26.424],["M19",-14.441,32.13],["M18",-18.881,26.159],["M17",-18.442,7.682],["M16",-17.097,1.733],["M15",-14.999,-4.031],["M14",-11.514,-6.656]],"stream_mocs":["19","2","3","4","5","6","7","8","9","10"],"hydro":{"max_sca":14353.37,"hotspots":[{"id":1,"moc":"M6","zone":"Chân kè Đá Hộc dưới Thềm Hồ Bơi (cốt -4,20m)","x":9.12,"y":-4.12,"sca":3768.9,"spec":"Đặt cụm ống thoát ngầm PVC Φ90 so le (1,2m/ống, dốc 3%) xuyên chân kè đá hộc M100 + túi đá dăm 1×2 dày 35cm bọc vải địa kỹ thuật"},{"id":2,"moc":"M18","zone":"Rãnh gom nước sườn Tây Tây Bắc (dọc biên Mốc 15-17)","x":-16.38,"y":24.38,"sca":40.49,"spec":"Đào rãnh hở xây đá hộc B400×H400mm (hoặc hào lọc Pháp ống đục lỗ Φ110) dọc biên Mốc 15–17 cắt dòng chảy sườn đồi trước khi tràn vào thềm"},{"id":3,"moc":"M19","zone":"Cửa xả chân Kè Mương 4,0m (đoạn Mốc 19-2-3)","x":-14.62,"y":31.62,"sca":14353.37,"spec":"Bố trí hố ga tiêu năng + sân gia cố rọ đá hộc 1,5m×1,2m tại cửa xả sát Mốc 19–2–3 xả êm xuống mương suối 4,0m chống xói hàm ếch"}],"streamlines":[[[10.88,-6.12,-4.06],[9.62,-4.62,-4.06]],[[17.62,-18.88,-1.52],[17.38,-17.38,-1.73],[17.38,-16.62,-1.83],[17.38,-15.88,-1.92],[17.38,-15.12,-2.02],[17.38,-14.38,-2.11],[16.88,-13.38,-2.25],[16.88,-12.62,-2.34],[16.88,-11.88,-2.44],[16.38,-10.88,-2.58],[16.38,-10.12,-2.7],[16.38,-9.38,-2.83]],[[16.88,-20.38,-1.31],[17.62,-18.88,-1.52],[17.38,-17.38,-1.73],[17.38,-16.62,-1.83],[17.38,-15.88,-1.92],[17.38,-15.12,-2.02],[17.38,-14.38,-2.11],[16.88,-13.38,-2.25],[16.88,-12.62,-2.34],[16.88,-11.88,-2.44],[16.38,-10.88,-2.58],[16.38,-10.12,-2.7],[16.38,-9.38,-2.83]],[[14.88,-23.12,-0.85],[16.12,-21.88,-1.1],[16.88,-20.38,-1.31],[17.62,-18.88,-1.52],[17.38,-17.38,-1.73],[17.38,-16.62,-1.83],[17.38,-15.88,-1.92],[17.38,-15.12,-2.02],[17.38,-14.38,-2.11],[16.88,-13.38,-2.25],[16.88,-12.62,-2.34],[16.88,-11.88,-2.44],[16.38,-10.88,-2.58],[16.38,-10.12,-2.7],[16.38,-9.38,-2.83]],[[12.88,-23.62,-0.41],[14.38,-23.12,-0.68],[15.62,-22.38,-1.02],[16.62,-20.88,-1.24],[17.38,-19.38,-1.45],[17.62,-17.88,-1.66],[17.38,-16.88,-1.79],[17.38,-16.12,-1.89],[17.38,-15.38,-1.99],[17.38,-14.62,-2.08],[16.88,-13.62,-2.22],[16.88,-12.88,-2.31],[16.88,-12.12,-2.41],[16.38,-11.12,-2.54],[16.38,-10.38,-2.66],[16.12,-9.88,-2.75]],[[12.12,-7.88,-4.06],[10.88,-7.38,-4.06],[10.88,-5.88,-4.06],[9.38,-4.38,-4.06]],[[9.62,-2.38,-4.38],[9.12,-1.38,-4.6],[9.12,-0.62,-4.76],[9.12,0.12,-4.92],[8.62,1.12,-5.15],[8.62,1.88,-5.31],[8.12,2.88,-5.54],[8.12,3.62,-5.7],[8.12,4.38,-5.87],[7.62,5.38,-6.11],[7.62,6.12,-6.27],[7.62,6.88,-6.44],[7.12,7.88,-6.69],[7.12,8.62,-6.86],[6.62,9.62,-7.1],[6.88,9.88,-7.15]],[[11.88,-22.88,-0.41],[13.38,-23.12,-0.41],[14.88,-23.12,-0.85],[16.12,-21.88,-1.1],[16.88,-20.38,-1.31],[17.62,-18.88,-1.52],[17.38,-17.38,-1.73],[17.38,-16.62,-1.83],[17.38,-15.88,-1.92],[17.38,-15.12,-2.02],[17.38,-14.38,-2.11],[16.88,-13.38,-2.25],[16.88,-12.62,-2.34],[16.88,-11.88,-2.44],[16.38,-10.88,-2.58],[16.62,-10.62,-2.62]],[[8.38,-22.88,-0.41],[9.88,-22.88,-0.41],[11.38,-22.88,-0.41],[12.88,-23.62,-0.41],[14.38,-23.12,-0.68],[15.62,-22.38,-1.02],[16.62,-20.88,-1.24],[17.38,-19.38,-1.45],[17.62,-17.88,-1.66],[17.38,-16.88,-1.79],[17.38,-16.12,-1.89],[17.38,-15.38,-1.99],[17.38,-14.62,-2.08],[16.88,-13.62,-2.22],[16.88,-12.88,-2.31],[16.62,-12.38,-2.38]],[[4.88,-22.88,-0.41],[6.38,-22.88,-0.41],[7.88,-22.88,-0.41],[9.38,-22.88,-0.41],[10.88,-22.88,-0.41],[12.38,-23.12,-0.41],[13.88,-23.12,-0.48],[15.38,-22.88,-0.95],[16.38,-21.38,-1.17],[17.12,-19.88,-1.38],[17.62,-18.38,-1.58],[17.38,-17.12,-1.76],[17.38,-16.38,-1.86],[17.38,-15.62,-1.96],[17.38,-14.88,-2.05],[17.12,-14.38,-2.12]],[[1.38,-20.88,-0.41],[2.88,-22.38,-0.41],[4.38,-22.88,-0.41],[5.88,-22.88,-0.41],[7.38,-22.88,-0.41],[8.88,-22.88,-0.41],[10.38,-22.88,-0.41],[11.88,-22.88,-0.41],[13.38,-23.12,-0.41],[14.88,-23.12,-0.85],[16.12,-21.88,-1.1],[16.88,-20.38,-1.31],[17.62,-18.88,-1.52],[17.38,-17.38,-1.73],[17.38,-16.62,-1.83],[17.62,-16.38,-1.85]],[[-2.12,-22.88,0.14],[-0.62,-21.88,-0.41],[0.38,-20.38,-0.41],[1.88,-21.38,-0.41],[3.38,-22.88,-0.41],[4.88,-22.88,-0.41],[6.38,-22.88,-0.41],[7.88,-22.88,-0.41],[9.38,-22.88,-0.41],[10.88,-22.88,-0.41],[12.38,-23.12,-0.41],[13.88,-23.12,-0.48],[15.38,-22.88,-0.95],[16.38,-21.38,-1.17],[17.12,-19.88,-1.38],[17.62,-19.12,-1.48]]]},"viewshed_observers":[[-12.68,-18.4,1.65],[-7.0,-21.56,1.65],[-1.32,-24.72,1.65],[4.37,-27.87,1.65],[10.05,-31.03,1.65]],"veranda_observers":[[-0.15,-10.26,1.0999999999999999],[5.09,-13.18,1.0999999999999999],[10.34,-16.09,1.0999999999999999]],"modes":[{"id":"TK-06","code":"TK-06 Full 364m²","short_label":"TK-06","title":"TK-06 (Chốt Số 1): Liền 1 Tấm Full Ngang Bằng Đường ±0,00m (32,5×11,2m = 364m²)","rank_badge":"PHƯƠNG ÁN CHỐT SỐ 1 • NGANG ĐƯỜNG ±0,00M • VÀO THẲNG 1 CỔNG CHÍNH • SÂN TRÀ 10,4×6,2M (TÂM Ø2,4M)","subtitle":"San liền 32,5×11,2m = 364,0m² ngang mặt đường (±0,00m) • Đài trà 10,4×6,2m (Tâm tròn Ø2,4m) & Đá bước dạo 18,5°","p1_m2":364.0,"p2_m2":364.0,"trucks_6m3":96,"trucks_note":"96 xe đất 6 khối (Ngang bằng mặt đường ±0,00m, vuốt taluy cỏ phía sau không xây tường cao)","max_wall_h_m":1.82,"cut_m3":8.0,"fill_m3":468.0,"walk_len_m":113.8,"road_widen_len_m":36.8,"is_loop":true,"stake_note":"Đổ sân cao ngang bằng mặt đường (±0,00m) suốt 32,5m × 11,2m = 364m²; xe đi thẳng vào bằng 1 Cổng Chính duy nhất ở giữa; mép sau xây 2 hàng gạch bó vỉa + trồng cọc bê tông thoáng.","highlight":"Đứng ngoài đường nhìn vào sân nổi cao bằng đường cực sang: Xe phi thẳng qua Cổng Chính vào sân 364m² đậu trái/phải tùy ý, phía sau rào cọc bê tông thoáng nhìn trọn suối & Đài trà 10,4×6,2m!","road_widen_u":[0.4,37.2,2.8],"parking":[],"in_yard_ramp":[14.85,19.85,2.5,5.2],"p2_box":[1.1,33.6,2.8,14.0],"pads":[[1.1,33.6,2.8,14.0,-0.05,"Nền Ngang Đường Full Ngang 32,5×11,2m (364,0m² • ±0,00m)"]],"rooms":[[14.65,20.05,3.3,4.7,"Portico Foyer 7s","#eab308",3.7],[12.85,21.85,4.6,12.0,"Phòng Khách Đỉnh Đồi","#f59e0b",5.5],[7.05,12.85,4.7,11.8,"Master Suite","#0284c7",4.7],[21.85,27.65,4.7,11.8,"Bếp & Phòng Tiệc","#10b981",4.7],[7.05,27.65,12.0,14.0,"Hiên Sunset 29,1° BĐB","#fb923c",3.8]],"privacy_wall":[1.1,33.6,2.75,3.15,1.35],"pool":null,"tea_piazza":[17.35,18.7,10.4,6.2,-3.15,1.2],"skydeck":null,"stair":[15.75,18.95,14.0,15.8],"stakes":[["R1 (Mép Đường Phải)","Cách Mốc 11 sang trái 0.9m, đo vuông vào 2.8m","±0,00 m (Đường 6,0m dài 36,8m đậu xe dọc lề)"],["R2 (Mép Đường Trái)","Cách Mốc 13 sang phải 0.4m, đo vuông vào 2.8m","±0,00 m (Mở rộng 6,0m hết mặt tiền)"],["Cọc A (Góc Sân Đông-Nam)","Từ Mốc 11 sang trái 4.5m (sát ranh M10), vào 2.8m","±0,00 m (Ngang bằng mặt đường 6,0m)"],["Cọc B (Góc Sân Tây-Nam)","Từ Cọc A kéo thẳng sang trái 32.5m (sát ranh M13–M14)","±0,00 m (Liền 1 tấm phẳng 364,0 m²)"],["Cọc C (Mép Sau Tây-Bắc)","Từ Cọc B đo vuông vào 11.2m","±0,00 m (Xây 2 hàng gạch + Cọc bê tông thoáng)"],["Cọc D (Mép Sau Đông-Bắc)","Từ Cọc A đo vuông vào 11.2m (sát ranh M10–M9)","±0,00 m (Sau cọc vuốt mái taluy cỏ tự nhiên)"],["Đài Trà 10,4×6,2m & Hốc Sảnh","Đài trà chữ nhật tâm tròn Ø2,4m (-3,15m) + Đá bước dạo 18,5°","Ngoại chính 0° vuông đường – Nội thuận đón Thủy Khẩu 18,5°"]],"stake_pts_xy":[["R1",16.16,-31.68,0.0],["R2",-16.01,-13.8,0.0],["Cọc A",13.01,-29.93,-0.05],["Cọc B",-15.4,-14.14,-0.05],["Cọc C",-9.96,-4.35,-0.05],["Cọc D",18.45,-20.14,-0.05],["Tâm Đài Trà",6.53,-8.14,-3.15]],"path_xy":[[1.98,-5.61],[-1.2,-3.83],[-4.97,-1.55],[-8.56,0.84],[-11.04,3.34],[-12.88,6.65],[-15.67,13.0],[-16.76,19.62],[-15.11,25.55],[-11.9,28.01],[-7.67,27.78],[-3.6,26.17],[-0.35,24.56],[1.69,23.73],[3.04,20.25],[4.16,14.68],[6.36,8.03],[8.74,1.14],[11.07,-5.52],[13.22,-9.88],[14.51,-12.0],[12.49,-11.4],[11.07,-10.66]]},{"id":"PA_W05_NOPOOL","code":"PA W05 (0 Hồ)","short_label":"W05 (Chuẩn 0°)","title":"Đối Xứng Chính Tâm W05: Ngoại Chính 0° • Đài Trà 10,4×6,2m (Tâm Tròn Ø2,4m)","rank_badge":"CHUẨN THẨM MỸ 10/10 • VUÔNG ĐÉT 0° THEO ĐƯỜNG (CHÍNH SỬU 29,1° VẬN 9) • NỘI MÔN & ĐÁ BƯỚC DẠO ĐÓN 18,5°","subtitle":"Nền 23,4×11,2m = 262m² đối xứng gương 0° (±0,00m) • Đài trà 10,4×6,2m (Tâm tròn Ø2,4m) • Đá bước dạo đón Thủy Khẩu 18,5°","p1_m2":262.0,"p2_m2":315.0,"trucks_6m3":28,"trucks_note":"28 xe đất 6 khối (Nền ngang mặt đường ±0,00m, vuốt mái taluy cỏ tự nhiên)","max_wall_h_m":1.62,"cut_m3":18.0,"fill_m3":146.0,"walk_len_m":111.3,"road_widen_len_m":37.8,"is_loop":true,"stake_note":"Đặt 1 Cổng Chính ngay giữa mặt tiền M13–M11; đổ sân 23,4×11,2m cao ngang mặt đường (±0,00m), phía sau vuốt taluy cỏ + xây 2 hàng gạch bó vỉa & trồng cọc bê tông thoáng.","highlight":"Chuẩn Làm Để Bán lời nhất: Sân phẳng ngang mặt đường đi thẳng 1 Cổng Chính, phía sau không xây tường cao mà vuốt taluy cỏ + 2 hàng gạch & cọc bê tông thoáng.","road_widen_u":[0.546,37.546,2.8],"parking":[[2.846,6.846,2.8,8.2,"Ô Đậu Xe Trái",-0.05],[30.246,34.246,2.8,8.2,"Ô Đậu Xe Phải",-0.05]],"p2_box":[6.846,30.246,2.8,14.0],"pads":[[6.846,30.246,2.8,14.0,-0.05,"Nền Ngang Đường 23,4×11,2m (262m² • ±0,00m)"]],"rooms":[[15.846,21.246,3.1,4.5,"Portico Foyer 7s","#eab308",3.7],[14.446,22.646,4.4,12.0,"Phòng Khách Đỉnh Đồi","#f59e0b",5.6],[8.046,14.446,4.6,11.7,"Master Suite","#0284c7",4.8],[22.646,29.046,4.6,11.7,"Bếp & Phòng Tiệc","#10b981",4.8],[8.046,29.046,12.0,14.0,"Hiên Sunset 29,1° BĐB","#fb923c",3.8]],"privacy_wall":[6.846,30.246,2.75,3.3,2.0],"pool":null,"tea_piazza":[18.546,18.7,10.4,6.2,-3.15,1.2],"skydeck":null,"stair":[16.546,20.546,14.0,15.8],"stakes":[["R1 (Mép Đường Phải)","Cách Mốc 11 sang trái 0.6m, đo vuông vào 2.8m","±0,00 m (Mặt đường mở rộng 6,0m phẳng 0°)"],["R2 (Mép Đường Trái)","Từ R1 kéo song song đường 37.0m, sâu 2.8m","±0,00 m (Khoan cấy Φ12/60cm)"],["Cọc A (Góc Sân Đông-Nam)","Từ Mốc 11 sang trái 7.8m, đo vuông vào 2.8m","±0,00 m (Nền đối xứng gương 23,4×11,2m)"],["Cọc B (Góc Sân Tây-Nam)","Từ Cọc A kéo song song đường sang trái 23.4m","±0,00 m (2 bên chừa Vịnh SUV ngang đường)"],["Cọc C & D (Đỉnh Kè Sau 0°)","Từ B & A đo vuông góc đều 11.2m xuống đồi","Song song 0,00° với mặt đường (0% vặn vẹo, Chính Sửu 29,1° Vận 9)"],["Đài Trà 10,4×6,2m (Tâm Ø2,4m)","Ôm sát chân bậc tam cấp (sâu 15.6m -> 21.8m), tâm tròn Ø2,4m","Cốt -3.15 m (Ngoài vuông 0° đồng dạng – Trong tròn Ø2,4m tụ khí)"],["Hốc Sảnh & Đá Bước Dạo 18,5°","Cửa gỗ âm trong hốc sảnh + dải đá từ suối M19–M2 lên tâm Ø2,4m","Đón trọn cung Đại Quái 18,5° mà vỏ nhà vẫn vuông đét 0°!"]],"stake_pts_xy":[["R1",16.46,-31.85,0.0],["R2",-15.88,-13.87,0.0],["Cọc A",10.08,-28.3,-0.55],["Cọc B",-10.38,-16.93,-0.55],["Cọc C",-4.94,-7.14,-0.55],["Cọc D",15.52,-18.51,-0.55],["Tâm Đài Trà",7.62,-8.63,-3.15]],"path_xy":[[3.03,-6.19],[0.03,-4.27],[-2.61,-2.25],[-3.63,-0.77],[-7.53,2.05],[-12.72,6.33],[-15.84,12.94],[-16.78,19.64],[-15.11,25.55],[-11.9,28.01],[-7.67,27.78],[-3.6,26.17],[-0.35,24.56],[1.69,23.73],[3.04,20.25],[4.16,14.68],[6.3,8.06],[8.85,1.09],[11.71,-5.85],[14.81,-10.96],[16.93,-13.81],[14.13,-12.5],[12.12,-11.25]]},{"id":"BC-18","code":"BC-18 Sàn Bay","short_label":"BC-18","title":"BC-18: Sàn Bay Ngang Đường ±0,00m + Bán Hầm -3,25m","rank_badge":"ƯU TIÊN SÀN BAY • VÀO NHÀ PHẲNG 0° • 1 TẦNG XÂY THÀNH 2 TẦNG","subtitle":"Nền đệm Pha 1 nông 137,2m² (-0,65m) • Pha 2 đua Sàn Bay 4,4m (±0,00m) ăn ra Tầng Bán Hầm ~82m² (-3,25m)","p1_m2":137.2,"p2_m2":223.4,"trucks_6m3":25,"trucks_note":"25 xe đất 6 khối (Đắp dải nông sát đường, 0 tốn đào tầng hầm)","max_wall_h_m":1.56,"cut_m3":0.0,"fill_m3":119.6,"walk_len_m":116.7,"road_widen_len_m":24.5,"is_loop":true,"stake_note":"Từ Mốc 11 đo sang trái 5,3m đóng Cọc Đông-Nam; kéo dọc đường 19,6m × đo vuông góc vào 7,0m (Pha 1) và 11,4m (Đế Sàn Bay Pha 2).","highlight":"Ô tô đỗ phẳng ±0,00m không dốc; Sàn Bay lơ lửng +13,6m trên suối; dưới bụng có sẵn ~82m² Bán hầm rượu/trà mở thẳng ra Vòng dạo 360°.","road_widen_u":[8.0,32.5,2.2],"parking":[[8.2,13.2,1.8,7.2,"Ô Đậu 2 Ô Tô (0,0m)",-0.08]],"p2_box":[13.2,32.8,1.8,13.2],"pads":[[13.2,32.8,1.8,8.8,-0.65,"Nền Đệm Pha 1: 19,6×7,0m (137,2m²)"]],"rooms":[[20.6,25.4,1.8,4.6,"Foyer 7s (±0m)","#eab308",3.6],[13.2,19.4,2.4,9.8,"Master Suite","#0284c7",4.1],[19.4,26.6,4.6,9.9,"Khách Đỉnh Đồi","#f59e0b",4.8],[26.6,32.8,2.4,9.8,"Bếp & Ngủ 2","#10b981",4.1],[13.2,32.8,9.8,13.2,"Ban Công Sàn Bay (+13,6m)","#38bdf8",3.6]],"privacy_wall":[13.2,32.8,1.85,2.25,2.1],"pool":null,"tea_piazza":null,"skydeck":{"u0":13.2,"u1":32.8,"v0":8.8,"v1":13.2,"slab_z":-0.05,"cellar_z":-3.25},"stair":[21.4,24.2,13.2,17.4],"stakes":[["R1 (Mép Đường Phải)","Cách Mốc 11 sang trái 5.6m, đo vuông vào 2.2m","±0,00 m (Mở rộng đường 6,0m dài 24,5m)"],["R2 (Mép Đường Trái)","Từ R1 kéo song song đường sang trái 24.5m","±0,00 m (Vào thẳng Vịnh 2 SUV cốt 0,0m)"],["Cọc A (Đông-Nam Nền Pha 1)","Từ Mốc 11 đo dọc đường sang trái 5.3m, vào 1.8m","Cốt -0.65 m (Nền đệm Pha 1: 19,6×7,0m)"],["Cọc B (Tây-Nam Nền Pha 1)","Từ Cọc A kéo song song đường sang trái 19.6m","Cốt -0.65 m (Giáp Vịnh 2 SUV bên trái)"],["Cọc C (Kè Lưng Bán Hầm T-B)","Từ Cọc B đo vuông góc vào 7.0m (tại v=8.8m)","Cốt -0.65 m (Tường kè đá cao 1,56m)"],["Cọc D (Kè Lưng Bán Hầm Đ-B)","Từ Cọc A đo vuông góc vào 7.0m (tại v=8.8m)","Cốt -0.65 m (Khớp vách lưng Bán hầm Pha 2)"],["Hệ Mố E-F (6 Cột Đỡ Sàn Bay)","Đo tiếp vuông góc tới v=13.2m (đua công-xôn 4.4m)","Cốt -3.25 m (Ăn ra ~82m² Bán hầm tự nhiên)"]],"stake_pts_xy":[["R1",11.76,-29.92,0.0],["R2",-9.66,-18.02,0.0],["Cọc A",11.82,-30.41,-0.65],["Cọc B",-5.31,-20.89,-0.65],["Cọc C (Kè)",-1.91,-14.78,-0.65],["Cọc D (Kè)",15.22,-24.3,-0.65],["Cột Bay E",17.0,-20.48,-3.25],["Cột Bay F",0.39,-11.25,-3.25]],"path_xy":[[10.66,-11.92],[6.23,-9.33],[1.02,-6.34],[-3.79,-3.64],[-8.9,-0.06],[-13.59,4.76],[-16.27,12.22],[-16.84,19.5],[-15.08,25.53],[-12.14,28.09],[-8.38,27.94],[-4.56,26.44],[-1.23,24.84],[1.31,23.89],[2.83,20.5],[3.96,15.14],[6.23,8.44],[8.8,1.53],[11.44,-5.06],[14.17,-10.63],[15.84,-14.34],[12.77,-13.19],[10.66,-11.92]]},{"id":"PA_CHUAN_276","code":"PA Chuẩn 276","short_label":"PA 276m²","title":"PA Chuẩn 276m² (Dinh Thự Đối Xứng)","rank_badge":"PHƯƠNG ÁN CHỦ LỰC W01 • DINH THỰ SÁT ĐƯỜNG 276M² + HỒ BƠI 84M²","subtitle":"Nền nhà 24×11,5m = 276m² (-0,55m) chắn 100% đường + Thềm Hồ bơi 84m² (-4,20m) + Cặp lối đôi 360°","p1_m2":276.0,"p2_m2":360.0,"trucks_6m3":20,"trucks_note":"20 xe thềm / 41 xe gộp đường 6m (6 khối, K=1,22)","max_wall_h_m":2.1,"cut_m3":154.9,"fill_m3":345.0,"walk_len_m":78.0,"road_widen_len_m":37.8,"is_loop":true,"stake_note":"Đặt tâm cổng lệch 0,5m từ giữa M13–M11 về M12; đo mỗi bên 12,0m (24,0m × 11,5m) cốt -0,55m; sau nhà 16,5m bạt Hồ bơi 12×7m cốt -4,20m.","highlight":"Chắn kín 100% hồ bơi & vườn khỏi mặt đường 6,0m; Hiên 29,1° BĐB ôm trọn 92.6% thung lũng.","road_widen_u":[0.546,37.546,2.8],"parking":[[2.646,6.546,2.8,8.2,"Ô Đậu Xe Trái",-0.15],[30.546,34.346,2.8,8.2,"Ô Đậu Xe Phải",-0.15]],"p2_box":[6.546,30.546,2.8,14.3],"pads":[[6.546,30.546,2.8,14.3,-0.55,"Nền Dinh Thự 24×11,5m (276m²)"],[11.046,23.046,16.5,23.5,-4.2,"Thềm Hồ Bơi 12×7m (84m²)"]],"rooms":[[15.446,21.646,3.2,4.6,"Portico Foyer 7s","#eab308",3.7],[14.446,22.646,4.4,12.1,"Phòng Khách Ốc Đảo","#f59e0b",5.7],[8.046,14.446,4.7,11.8,"Bếp & Tiệc 10 Ghế","#10b981",4.85],[22.646,29.046,4.7,11.8,"Master Suite","#0284c7",4.85],[8.046,29.046,12.1,14.3,"Hiên Sunset 29,1° BĐB","#fb923c",3.9]],"privacy_wall":[6.546,30.546,2.75,3.35,2.05],"pool":[12.646,21.446,17.9,22.1,-4.2],"tea_piazza":null,"skydeck":null,"stair":[15.646,18.446,14.3,16.5],"stakes":[["R1 (Mép Đường Phải)","Cách Mốc 11 sang trái 0.6m, đo vuông vào 2.8m","±0,00 m (Mặt đường 6,0m)"],["R2 (Mép Đường Trái)","Từ R1 kéo song song đường 37.0m, sâu 2.8m","±0,00 m (Khoan cấy Φ12/60cm)"],["Cọc A (Góc Sân Đông-Nam)","Từ Mốc 11 sang trái 7.5m, đo vuông vào 2.8m","Cốt -0.55 m (Nền 24×11,5m)"],["Cọc B (Góc Sân Tây-Nam)","Từ Cọc A kéo song song đường sang trái 24.0m","Cốt -0.55 m (2 bên chừa Vịnh SUV)"],["Cọc C (Đỉnh Kè Tây-Bắc)","Từ Cọc B đo vuông xuống đồi 11.5m (Chéo 26.61m)","Cốt -0.55 m (Bán hầm thoáng)"],["Cọc D (Đỉnh Kè Đông-Bắc)","Từ Cọc A đo vuông xuống đồi 11.5m","Cốt -0.55 m (Cách biên >=2.8m)"],["Cụm E-F-G-H (Hồ Bơi)","Ngay sau lưng nhà (cách đường 16.5m): 12.0m × 7.0m","Cốt -4.20 m (Đào đắp lên nền trên)"]],"stake_pts_xy":[["R1",16.46,-31.85,0.0],["R2",-15.88,-13.87,0.0],["Cọc A",10.34,-28.45,-0.55],["Cọc B",-10.64,-16.79,-0.55],["Cọc C",-5.05,-6.74,-0.55],["Cọc D",15.92,-18.39,-0.55],["Hồ Bơi E",10.44,-12.83,-4.2],["Hồ Bơi F",-0.05,-7.0,-4.2]],"path_xy":[[1.65,-3.94],[-2.05,-1.43],[-6.72,1.79],[-11.58,5.14],[-15.03,10.72],[-16.8,17.52],[-15.86,23.8],[-13.18,27.64],[-9.04,27.97],[-4.94,26.84],[-1.26,24.9],[0.93,24.24],[2.44,21.92],[3.53,16.81],[5.4,10.53],[7.84,3.6],[10.77,-3.09],[12.5,-7.75],[12.23,-9.45],[12.14,-9.77]]},{"id":"TK-01","code":"TK-01","short_label":"TK-01","title":"Ô Vuông Vàng Đầu Đất (15,0m × 13,0m) + Vòng Khép Kín 360°","rank_badge":"TOP #1 • Ô VUÔNG ĐẦU ĐẤT CÂN ĐỐI","subtitle":"Khối vuông vức 195m² bám thẳng hướng đường đi • 2 bên chừa sân vườn thoáng • Bậc tam cấp 90° nối Vòng 360°","p1_m2":195.0,"p2_m2":247.0,"trucks_6m3":32,"trucks_note":"32 xe đất 6 khối (Đào 6.8m³ / Đắp 158.5m³)","max_wall_h_m":1.74,"cut_m3":6.8,"fill_m3":158.5,"walk_len_m":116.0,"road_widen_len_m":26.3,"is_loop":true,"stake_note":"Đo từ Mốc 11 sang trái 8,1m đóng Cọc Đông-Nam; kéo song song mặt đường 15,0m × đo vuông góc vào 13,0m.","highlight":"Hình khối gần vuông (15×13m) đặt ngay ngắn 100% theo mặt đường, cực kỳ thuận mắt và dễ dựng biệt thự mái Nhật / Hiện đại.","road_widen_u":[10.5,36.8,2.4],"parking":[[10.8,15.0,0.0,5.2,"Đỗ 2 SUV",-0.15]],"p2_box":[13.0,32.0,2.4,15.4],"pads":[[15.0,30.0,2.4,15.4,-1.18,"Ô Vuông 15×13m (195m²)"]],"rooms":[[20.5,24.5,2.4,5.6,"Foyer 7s","#eab308",4.4],[15.0,20.5,2.4,12.2,"Master Suite","#0284c7",4.1],[20.5,24.5,5.6,12.2,"Phòng Khách","#f59e0b",4.9],[24.5,30.0,2.4,7.2,"Bếp","#10b981",4.1],[24.5,30.0,7.2,12.2,"Ăn & Ngủ 2","#8b5cf6",4.1],[15.0,30.0,12.2,15.4,"Hiên 29,1° BĐB","#fb923c",3.6]],"privacy_wall":[15.0,30.0,2.3,2.75,1.85],"pool":null,"tea_piazza":null,"skydeck":null,"stair":[21.1,23.9,15.4,18.2],"stakes":[["R1 (Đầu mở đường Phải)","Cách Mốc 11 sang trái 1.3m, đo vuông vào 2.4m","±0,00 m (Bằng mặt đường cũ)"],["R2 (Đầu mở đường Trái)","Từ R1 kéo song song đường sang trái 26.3m, sâu 2.4m","±0,00 m (Khoan sắt Φ12/60cm)"],["Cọc A (Góc Sân Đông-Nam)","Từ Mốc 11 đo dọc đường sang trái 8.09m, đo vuông vào 2.40m","Cốt -1.18m (Đắp 0.00m)"],["Cọc B (Góc Sân Tây-Nam)","Từ Cọc A kéo song song đường sang trái 15.00m (qua M12 7.1m)","Cốt -1.18m (Đắp 0.43m)"],["Cọc C (Đỉnh Kè Tây-Bắc)","Từ Cọc B đo vuông góc xuống đồi 13.00m (Chéo A-C = 19.85m)","Cốt -1.18m (Xây kè cao 2.24m)"],["Cọc D (Đỉnh Kè Đông-Bắc)","Từ Cọc A đo vuông góc xuống 13.00m (Cách ranh Đông 3.3m)","Cốt -1.18m (Xây kè cao 1.10m)"]],"stake_pts_xy":[["R1",15.61,-31.83,0.0],["R2",-7.38,-19.06,0.0],["Cọc A",9.67,-28.53,-1.18],["Cọc B",-3.44,-21.24,-1.18],["Cọc C",2.87,-9.88,-1.18],["Cọc D",15.98,-17.17,-1.18]],"path_xy":[[10.79,-11.08],[7.5,-8.76],[2.96,-6.16],[-2.33,-3.97],[-8.31,-0.64],[-13.93,4.15],[-16.63,11.64],[-17.07,19.21],[-15.29,25.86],[-12.33,28.56],[-8.54,28.26],[-4.56,26.65],[-1.09,25.04],[1.52,24.22],[2.9,20.85],[3.79,15.46],[6.04,8.75],[8.64,1.85],[11.33,-4.72],[13.92,-9.83],[15.45,-12.98],[12.7,-12.1],[10.79,-11.08]]},{"id":"TK-02","code":"TK-02","short_label":"TK-02","title":"Dinh Thự Chữ Nhật Bám Đường (20,0m × 10,0m) + Vòng 360°","rank_badge":"TOP #2 • TRỤC ĐỐI XỨNG GƯƠNG 3 GIAN","subtitle":"Dàn ngang 20m song song đường đi ở dải nông nhất (kè thấp, tốn ít đất) • 100% phòng nhìn ra thung lũng","p1_m2":200.0,"p2_m2":240.0,"trucks_6m3":35,"trucks_note":"35 xe đất 6 khối (Đào 5.2m³ / Đắp 168.3m³)","max_wall_h_m":1.78,"cut_m3":5.2,"fill_m3":168.3,"walk_len_m":121.2,"road_widen_len_m":28.3,"is_loop":true,"stake_note":"Đo từ Mốc 11 sang trái 6,6m đóng Cọc Đông-Nam; kéo dọc theo đường 20,0m × đo vuông góc vào đúng 10,0m.","highlight":"Tận dụng tối đa chiều dài mặt tiền, không vươn sâu ra dốc nên tường kè cực thấp, an toàn và bề thế nhất khi nhìn từ đường.","road_widen_u":[8.5,36.8,2.4],"parking":[[8.8,12.0,0.0,5.0,"Xe Tây",-0.15],[32.2,35.4,0.0,5.0,"Xe Đông",-0.15]],"p2_box":[9.5,33.5,2.4,12.4],"pads":[[11.5,31.5,2.4,12.4,-1.1,"Chữ Nhật 20×10m (200m²)"]],"rooms":[[19.5,23.5,2.4,5.2,"Foyer 7s","#eab308",4.4],[11.5,17.7,2.4,9.8,"Master Suite","#0284c7",4.1],[17.7,25.3,5.2,9.8,"Khách + Tiệc","#f59e0b",4.9],[25.3,31.5,2.4,9.8,"Bếp + Ngủ 2","#10b981",4.1],[11.5,31.5,9.8,12.4,"Hiên 20m (29,1°)","#fb923c",3.6]],"privacy_wall":[11.5,31.5,2.3,2.75,1.85],"pool":null,"tea_piazza":null,"skydeck":null,"stair":[20.1,22.9,12.4,15.2],"stakes":[["R1 (Đầu mở đường Phải)","Cách Mốc 11 sang trái 1.3m, đo vuông vào 2.4m","±0,00 m (Bằng mặt đường cũ)"],["R2 (Đầu mở đường Trái)","Từ R1 kéo song song đường sang trái 28.3m, sâu 2.4m","±0,00 m (Khoan sắt Φ12/60cm)"],["Cọc A (Góc Sân Đông-Nam)","Từ Mốc 11 đo dọc đường sang trái 6.59m, đo vuông vào 2.40m","Cốt -1.10m (Đắp 0.00m)"],["Cọc B (Góc Sân Tây-Nam)","Từ Cọc A kéo song song đường sang trái 20.00m (qua M12 10.6m)","Cốt -1.10m (Đắp 0.81m)"],["Cọc C (Đỉnh Kè Tây-Bắc)","Từ Cọc B đo vuông góc xuống đồi 10.00m (Chéo A-C = 22.36m)","Cốt -1.10m (Xây kè cao 2.27m)"],["Cọc D (Đỉnh Kè Đông-Bắc)","Từ Cọc A đo vuông góc xuống 10.00m (Cách ranh Đông 2.8m)","Cốt -1.10m (Xây kè cao 1.10m)"]],"stake_pts_xy":[["R1",15.61,-31.83,0.0],["R2",-9.13,-18.09,0.0],["Cọc A",10.98,-29.26,-1.1],["Cọc B",-6.5,-19.54,-1.1],["Cọc C",-1.65,-10.8,-1.1],["Cọc D",15.84,-20.52,-1.1]],"path_xy":[[8.45,-13.21],[4.27,-10.52],[-0.63,-7.37],[-5.13,-4.51],[-9.95,-0.7],[-14.37,4.39],[-16.71,12.16],[-17.06,19.73],[-15.29,25.95],[-12.33,28.52],[-8.54,28.26],[-4.56,26.65],[-1.1,25.04],[1.5,24.24],[3.03,20.71],[4.13,15.04],[6.39,8.17],[9.07,0.91],[12.0,-6.33],[14.54,-12.37],[15.57,-16.25],[11.26,-14.73],[8.45,-13.21]]},{"id":"TK-03","code":"TK-03","short_label":"TK-03","title":"Hai Ô Chữ Nhật Giật Cấp Vuông Góc Đường (274 m²) + Vòng 360°","rank_badge":"TOP #3 • VÔ ĐỊCH 274M² PHẲNG (0 XE ĐẤT)","subtitle":"Thềm 1 Nhà ở (18×9m, -1,05m) + Thềm 2 Hồ Bơi/BBQ (16×7m, -3,80m) • Đào dưới đắp trên tốn 0đ mua đất!","p1_m2":274.0,"p2_m2":295.2,"trucks_6m3":4,"trucks_note":"4 xe đất 6 khối (Đào 119.3m³ / Đắp 122.6m³)","max_wall_h_m":1.52,"cut_m3":119.3,"fill_m3":122.6,"walk_len_m":115.6,"road_widen_len_m":25.8,"is_loop":true,"stake_note":"Thềm 1 (18×9m ở -1,05m) sát đường; Thềm 2 (16×7m ở -3,80m) giật thẳng góc ngay sau lưng — bạt đất Thềm 2 đắp đủ 100% Thềm 1!","highlight":"Tối ưu giật 2 cấp địa hình tự nhiên: Có trọn 274m² phẳng vuông vức theo đường (cả thềm nhà lẫn thềm bể bơi khuất mắt người đi đường).","road_widen_u":[11.0,36.8,2.4],"parking":[[31.5,35.5,0.0,5.2,"Đỗ 2 SUV",-0.15]],"p2_box":[12.5,30.5,2.4,18.8],"pads":[[12.5,30.5,2.4,11.4,-1.05,"Thềm 1 Nhà 18×9m (162m²)"],[13.5,29.5,11.8,18.8,-3.8,"Thềm 2 Bể Bơi 16×7m (112m²)"]],"rooms":[[19.7,23.3,2.4,5.0,"Foyer 7s","#eab308",4.4],[12.5,18.1,2.4,9.4,"Master Suite","#0284c7",4.1],[18.1,24.9,5.0,9.4,"Phòng Khách","#f59e0b",4.9],[24.9,30.5,2.4,9.4,"Bếp & Ngủ 2","#10b981",4.1],[12.5,30.5,9.4,11.4,"Ban Công Đỉnh","#fb923c",3.6]],"privacy_wall":[12.5,30.5,2.3,2.75,1.85],"pool":[16.0,27.0,13.0,17.6,-3.8],"tea_piazza":null,"skydeck":null,"stair":[20.1,22.9,11.4,13.0],"stakes":[["R1 (Đầu mở đường Phải)","Cách Mốc 11 sang trái 1.3m, đo vuông vào 2.4m","±0,00 m (Bằng mặt đường cũ)"],["R2 (Đầu mở đường Trái)","Từ R1 kéo song song đường sang trái 25.8m, sâu 2.4m","±0,00 m (Khoan sắt Φ12/60cm)"],["Cọc A (Góc Sân Đông-Nam)","Từ Mốc 11 đo dọc đường sang trái 7.59m, đo vuông vào 2.40m","Cốt -1.05m (Đắp 0.00m)"],["Cọc B (Góc Sân Tây-Nam)","Từ Cọc A kéo song song đường sang trái 18.00m (qua M12 9.6m)","Cốt -1.05m (Đắp 0.78m)"],["Cọc C (Đỉnh Kè Tây-Bắc)","Từ Cọc B đo vuông góc xuống đồi 9.00m (Chéo A-C = 20.12m)","Cốt -1.05m (Xây kè cao 2.03m)"],["Cọc D (Đỉnh Kè Đông-Bắc)","Từ Cọc A đo vuông góc xuống 9.00m (Cách ranh Đông 4.0m)","Cốt -1.05m (Xây kè cao 1.10m)"],["Cọc E-F-G-H (Thềm Dưới)","Ngay sau lưng C-D lùi 0,4m: Ngang 16.0m × Sâu 7.0m (Chéo = 17.46m)","Cốt -3.80m (Bạt đất đắp lên Thềm 1)"]],"stake_pts_xy":[["R1",15.61,-31.83,0.0],["R2",-6.94,-19.3,0.0],["Cọc A",10.1,-28.77,-1.05],["Cọc B",-5.63,-20.03,-1.05],["Cọc C",-1.26,-12.16,-1.05],["Cọc D",14.48,-20.91,-1.05],["Cọc E (Thềm 2)",13.8,-20.07,-3.8],["Cọc F (Thềm 2)",-0.19,-12.3,-3.8]],"path_xy":[[10.2,-10.07],[6.97,-7.65],[2.48,-4.93],[-2.78,-2.61],[-8.35,0.55],[-13.45,5.02],[-16.32,12.54],[-16.99,19.93],[-15.27,25.99],[-12.34,28.5],[-8.54,28.26],[-4.56,26.65],[-1.1,25.04],[1.5,24.24],[3.03,20.71],[4.13,15.04],[6.4,8.06],[9.04,1.1],[11.9,-5.18],[14.68,-9.91],[16.22,-12.61],[12.63,-11.3],[10.2,-10.07]]},{"id":"TK-04","code":"TK-04","short_label":"TK-04","title":"Khối Vuông Chữ L Theo Đường (19,0m × 10,0m) + Đường Chữ S","rank_badge":"TOP #4 • SÂN TRÀ CHỮ L & SÂN TRONG KÍN GIÓ","subtitle":"Cánh nhà chữ L vuông góc 90° che kín mặt đường & biên phải • Sân trà hoàng hôn mở thẳng tuyến Chữ S xuống suối","p1_m2":190.0,"p2_m2":252.0,"trucks_6m3":29,"trucks_note":"29 xe đất 6 khối (Đào 6.9m³ / Đắp 142.5m³)","max_wall_h_m":1.65,"cut_m3":6.9,"fill_m3":142.5,"walk_len_m":52.8,"road_widen_len_m":26.5,"is_loop":false,"stake_note":"Đóng khung chữ nhật 19,0m × 10,0m song song đường từ cách Mốc 11 là 6,1m; lối đi bộ xuất phát vuông góc ở tim sân rồi uốn chữ S.","highlight":"Bố cục chữ L gọn gàng ôm sân trà kín gió hướng Đông-Bắc, có trọn 190m² nền vuông vức theo đường và lối dạo xuyên suốt xuống suối.","road_widen_u":[10.0,36.5,2.4],"parking":[[10.2,13.8,0.0,5.0,"Đỗ 2 Xe",-0.15]],"p2_box":[12.0,32.0,2.4,15.0],"pads":[[13.0,32.0,2.4,12.4,-1.12,"Nền Chữ L 19×10m (190m²)"]],"rooms":[[19.0,22.5,2.4,5.2,"Foyer","#eab308",4.4],[13.0,19.0,2.4,9.2,"Khách Mở","#f59e0b",4.8],[22.5,27.0,2.4,9.2,"Bếp & Ăn","#10b981",4.1],[27.0,32.0,2.4,12.4,"Cánh Master L","#0284c7",4.4],[13.0,27.0,9.2,12.4,"Sân Trà Kín Gió","#fb923c",0.3]],"privacy_wall":[13.0,32.0,2.3,2.75,1.85],"pool":null,"tea_piazza":null,"skydeck":null,"stair":[18.6,21.4,12.4,15.2],"stakes":[["R1 (Đầu mở đường Phải)","Cách Mốc 11 sang trái 1.6m, đo vuông vào 2.4m","±0,00 m (Bằng mặt đường cũ)"],["R2 (Đầu mở đường Trái)","Từ R1 kéo song song đường sang trái 26.5m, sâu 2.4m","±0,00 m (Khoan sắt Φ12/60cm)"],["Cọc A (Góc Sân Đông-Nam)","Từ Mốc 11 đo dọc đường sang trái 6.09m, đo vuông vào 2.40m","Cốt -1.12m (Đắp 0.00m)"],["Cọc B (Góc Sân Tây-Nam)","Từ Cọc A kéo song song đường sang trái 19.00m (qua M12 9.1m)","Cốt -1.12m (Đắp 0.67m)"],["Cọc C (Đỉnh Kè Tây-Bắc)","Từ Cọc B đo vuông góc xuống đồi 10.00m (Chéo A-C = 21.47m)","Cốt -1.12m (Xây kè cao 2.08m)"],["Cọc D (Đỉnh Kè Đông-Bắc)","Từ Cọc A đo vuông góc xuống 10.00m (Cách ranh Đông 2.3m)","Cốt -1.12m (Xây kè cao 1.10m)"]],"stake_pts_xy":[["R1",15.35,-31.69,0.0],["R2",-7.82,-18.82,0.0],["Cọc A",11.42,-29.5,-1.12],["Cọc B",-5.19,-20.27,-1.12],["Cọc C",-0.34,-11.53,-1.12],["Cọc D",16.27,-20.76,-1.12]],"path_xy":[[7.14,-12.48],[8.54,-11.23],[8.2,-8.43],[4.83,-3.78],[-1.12,2.13],[-7.91,8.81],[-11.66,15.54],[-11.82,20.66],[-7.63,23.34],[-4.23,24.77],[-1.87,25.24],[-1.87,25.24]]},{"id":"TK-05","code":"TK-05","short_label":"TK-05","title":"Đại Lộ 6,0m Hết Mặt Tiền + Khối Trung Tâm (18,0m × 11,0m) + Vòng 360°","rank_badge":"TOP #5 • BẢN HOÀNG GIA FULL ĐƯỜNG 6M TOÀN TUYẾN","subtitle":"Mở rộng 6,0m suốt 37,83m mặt tiền • 2 Vịnh đỗ xe đối xứng 2 bên • Ô phẳng chính tâm 198m² (Đế 264m²) + Đèn Solar","p1_m2":198.0,"p2_m2":264.0,"trucks_6m3":41,"trucks_note":"41 xe đất 6 khối (Đào 4.2m³ / Đắp 196.8m³)","max_wall_h_m":1.82,"cut_m3":4.2,"fill_m3":196.8,"walk_len_m":119.3,"road_widen_len_m":37.0,"is_loop":true,"stake_note":"Mở rộng đường 6,0m từ Mốc 13 tới Mốc 11; đặt khối 18,0m × 11,0m ngay chính tâm đất (cách Mốc 11 là 9,6m), 2 nách làm 2 vịnh đỗ xe.","highlight":"Bản Hoàng Gia bề thế nhất: Mặt đường bê tông 6,0m chạy suốt gần 38m mặt tiền kèm 2 vịnh đỗ 4 xe, đối xứng tuyệt đối từ cổng xuống suối.","road_widen_u":[0.5,37.5,2.5],"parking":[[4.5,9.5,0.0,5.2,"Vịnh Tây 2 Xe",-0.15],[29.5,34.5,0.0,5.2,"Vịnh Đông 2 Xe",-0.15]],"p2_box":[7.5,31.5,2.5,13.5],"pads":[[10.5,28.5,2.5,13.5,-1.18,"Ô Trung Tâm 18×11m (198m²)"]],"rooms":[[17.5,21.5,2.5,5.6,"Đại Sảnh 7s","#eab308",4.6],[10.5,16.5,2.5,10.5,"Master Tây","#0284c7",4.2],[16.5,22.5,5.6,10.5,"Khách Đỉnh Đồi","#f59e0b",5.2],[22.5,28.5,2.5,10.5,"Bếp & Ăn","#10b981",4.2],[10.5,28.5,10.5,13.5,"Hiên Hoàng Gia","#fb923c",3.6]],"privacy_wall":[10.5,28.5,2.4,2.85,1.85],"pool":null,"tea_piazza":null,"skydeck":null,"stair":[18.0,21.0,13.5,16.5],"stakes":[["R1 (Đầu mở đường Phải)","Cách Mốc 11 sang trái 0.6m, đo vuông vào 2.5m","±0,00 m (Bằng mặt đường cũ)"],["R2 (Đầu mở đường Trái)","Từ R1 kéo song song đường sang trái 37.0m, sâu 2.5m","±0,00 m (Khoan sắt Φ12/60cm)"],["Cọc A (Góc Sân Đông-Nam)","Từ Mốc 11 đo dọc đường sang trái 9.59m, đo vuông vào 2.50m","Cốt -1.18m (Đắp 0.00m)"],["Cọc B (Góc Sân Tây-Nam)","Từ Cọc A kéo song song đường sang trái 18.00m (qua M12 11.6m)","Cốt -1.18m (Đắp 0.83m)"],["Cọc C (Đỉnh Kè Tây-Bắc)","Từ Cọc B đo vuông góc xuống đồi 11.00m (Chéo A-C = 21.10m)","Cốt -1.18m (Xây kè cao 2.50m)"],["Cọc D (Đỉnh Kè Đông-Bắc)","Từ Cọc A đo vuông góc xuống 11.00m (Cách ranh Đông 5.5m)","Cốt -1.18m (Xây kè cao 1.10m)"]],"stake_pts_xy":[["R1",16.27,-32.09,0.0],["R2",-16.07,-14.11,0.0],["Cọc A",8.4,-27.71,-1.18],["Cọc B",-7.33,-18.97,-1.18],["Cọc C",-1.99,-9.36,-1.18],["Cọc D",13.75,-18.1,-1.18]],"path_xy":[[7.34,-11.1],[3.2,-8.27],[-1.72,-5.34],[-6.32,-3.29],[-10.88,-0.06],[-14.81,4.63],[-16.84,12.22],[-17.03,19.71],[-15.28,25.95],[-12.33,28.52],[-8.54,28.26],[-4.56,26.65],[-1.1,25.04],[1.5,24.24],[3.03,20.71],[4.13,15.04],[6.41,8.12],[9.04,1.0],[11.83,-5.81],[14.45,-11.41],[15.54,-14.86],[10.56,-12.86],[7.34,-11.1]]}],"gallery":[{"id":"g01","cat":"sohong","badge":"Sổ Hồng Trang 1","title":"Sổ Hồng Chính Quy AA 10864975 (Cấp Mới 02/11/2026)","desc":"Thửa 32 Tờ 199 • Tổng 1.570,0 m² (150,0 m² Đất ở ONT lâu dài + 1.420,0 m² CLN) tại Thôn Hồng Ninh, Xã Ba Vì.","file":"01-trang-1-so-hong-chinh-quy-aa10864975.jpg","src":"../../../../../Movies/27-bds-dau-tu/tai-lieu/phuong-an-canh-quan-1570m-hong-ninh/gallery-khach-xem/01-trang-1-so-hong-chinh-quy-aa10864975.jpg"},{"id":"g02","cat":"sohong","badge":"Sổ Hồng Trang 2","title":"Sơ Đồ Thửa Đất 18 Đỉnh & Mương 4,0m Trên Sổ Hồng","desc":"Đo đạc chính quy 2 cấp: Mặt tiền đường bê tông 37,83m (21,99m + 15,84m), 2 mặt Bắc & Đông giáp mương 4,0m.","file":"02-trang-2-so-do-18-canh-so-hong-aa10864975.jpg","src":"../../../../../Movies/27-bds-dau-tu/tai-lieu/phuong-an-canh-quan-1570m-hong-ninh/gallery-khach-xem/02-trang-2-so-do-18-canh-so-hong-aa10864975.jpg"},{"id":"g03","cat":"sohong","badge":"Quy Hoạch 2030","title":"Kiểm Toán Quy Hoạch 2030: Lõi Phủ Hồng Đất Ở & Ngoài VQG","desc":"Nằm trọn trong khu dân cư hiện hữu, ngoài 100% ranh VQG Ba Vì, cách ranh Safari 299,51ha 3,91 km, không vướng điện 500kV.","file":"03-ban-do-quy-hoach-2030-loi-ont-ngoai-vqg-safari.jpg","src":"../../../../../Movies/27-bds-dau-tu/tai-lieu/phuong-an-canh-quan-1570m-hong-ninh/gallery-khach-xem/03-ban-do-quy-hoach-2030-loi-ont-ngoai-vqg-safari.jpg"},{"id":"g04","cat":"thucte","badge":"Thực Địa Mặt Tiền","title":"Mặt Tiền Đường Bê Tông 37,83m — Ô Tô Đỗ Tận Cọc Ranh","desc":"Đường bê tông xóm chạy dọc đỉnh đất, đã cắm hàng cọc bê tông ranh giới rõ nét; bên phải mở thoáng ra thung lũng xanh.","file":"04-thuc-te-mat-tien-duong-be-tong-o-to-do-tan-dat.jpg","src":"../../../../../Movies/27-bds-dau-tu/tai-lieu/phuong-an-canh-quan-1570m-hong-ninh/gallery-khach-xem/04-thuc-te-mat-tien-duong-be-tong-o-to-do-tan-dat.jpg"},{"id":"g05","cat":"thucte","badge":"Hoàng Hôn Thật","title":"Chiều Hoàng Hôn Thực Tế Chụp Ngay Tại Đầu Đất","desc":"Ánh hoàng hôn buông xuống dãy đồi phía Tây Bắc hướng Sông Đà, hệ thống đèn chiếu sáng dọc khu nghỉ dưỡng đã vận hành.","file":"05-thuc-te-hoang-hon-buong-tu-dau-dat-huong-tay-bac.jpg","src":"../../../../../Movies/27-bds-dau-tu/tai-lieu/phuong-an-canh-quan-1570m-hong-ninh/gallery-khach-xem/05-thuc-te-hoang-hon-buong-tu-dau-dat-huong-tay-bac.jpg"},{"id":"g06","cat":"thucte","badge":"View Thung Lũng","title":"Tầm Nhìn Thung Lũng Xanh & Biệt Thự Mái Nhật Phía Xa","desc":"Đứng từ cốt mặt đường nhìn xuống sườn đất thoai thoải xanh mát, đối diện bên kia sườn là các căn biệt thự nghỉ dưỡng hiện hữu.","file":"06-thuc-te-tam-nhin-thung-lung-xanh-ban-ngay.jpg","src":"../../../../../Movies/27-bds-dau-tu/tai-lieu/phuong-an-canh-quan-1570m-hong-ninh/gallery-khach-xem/06-thuc-te-tam-nhin-thung-lung-xanh-ban-ngay.jpg"},{"id":"g07","cat":"thucte","badge":"Hạ Tầng Đường Xóm","title":"Tuyến Đường Bê Tông Sạch Đẹp & Hàng Cọc Ranh Đất","desc":"Bên trái là hàng cọc bê tông mặt tiền lô đất 1.570m², bên phải là tường kè đá hộc vững chãi của khu nghỉ dưỡng đối diện.","file":"07-thuc-te-duong-be-tong-37m8-va-coc-ranh-gioi.jpg","src":"../../../../../Movies/27-bds-dau-tu/tai-lieu/phuong-an-canh-quan-1570m-hong-ninh/gallery-khach-xem/07-thuc-te-duong-be-tong-37m8-va-coc-ranh-gioi.jpg"},{"id":"g08","cat":"thucte","badge":"Hàng Xóm Nghỉ Dưỡng","title":"Khu Nghỉ Dưỡng Homestay Cổng Đá Ngay Đối Diện Đất","desc":"Quần thể nghỉ dưỡng cổng đá tự nhiên ngay bên kia đường — bảo chứng an ninh, điện lưới, cảnh quan và cộng đồng văn minh.","file":"08-thuc-te-khu-nghi-duong-cong-da-doi-dien-dat.jpg","src":"../../../../../Movies/27-bds-dau-tu/tai-lieu/phuong-an-canh-quan-1570m-hong-ninh/gallery-khach-xem/08-thuc-te-khu-nghi-duong-cong-da-doi-dien-dat.jpg"},{"id":"g09","cat":"khonganh3d","badge":"Không Ảnh 3D • 01/06","title":"Toàn Cảnh Vùng 15 km: Lưng Tựa Tam Đỉnh Ba Vì – Mặt Nghinh Sông Đà","desc":"Sa bàn không ảnh địa hình 3D thực tế cho thấy vị thế yên ngựa đỉnh đồi (~81m ASL) giữa Sông Đà và núi Ba Vì.","file":"09-khong-anh-3d-toan-canh-tua-tam-dinh-ba-vi-nghinh-song-da.jpg","src":"../../../../../Movies/27-bds-dau-tu/tai-lieu/phuong-an-canh-quan-1570m-hong-ninh/gallery-khach-xem/09-khong-anh-3d-toan-canh-tua-tam-dinh-ba-vi-nghinh-song-da.jpg"},{"id":"g10","cat":"khonganh3d","badge":"Không Ảnh 3D • 02/06","title":"Tầm View Hướng Đông Ngước Lên Tam Đỉnh Tản Viên (1.120m – 1.296m)","desc":"Chỉ cách 3,61 – 4,96 km là ba đỉnh cao nhất VQG Ba Vì (Đỉnh Vua 1.296m, Tản Viên 1.227m, Ngọc Hoa 1.120m) mây vờn quanh năm.","file":"10-khong-anh-3d-sang-ngam-tam-dinh-tan-vien-1296m.jpg","src":"../../../../../Movies/27-bds-dau-tu/tai-lieu/phuong-an-canh-quan-1570m-hong-ninh/gallery-khach-xem/10-khong-anh-3d-sang-ngam-tam-dinh-tan-vien-1296m.jpg"},{"id":"g11","cat":"khonganh3d","badge":"Không Ảnh 3D • 03/06","title":"Tầm View Hoàng Hôn Tây Bắc Phóng Thẳng Ra Dòng Sông Đà (3,58 km)","desc":"Địa hình hạ cốt liên tục 81m -> 53m -> 32m -> 12m không vướng đồi chắn, mở trọn tầm mắt ra dải lụa Sông Đà và đồi Thanh Thủy.","file":"11-khong-anh-3d-chieu-ngam-hoang-hon-song-da-3km6.jpg","src":"../../../../../Movies/27-bds-dau-tu/tai-lieu/phuong-an-canh-quan-1570m-hong-ninh/gallery-khach-xem/11-khong-anh-3d-chieu-ngam-hoang-hon-song-da-3km6.jpg"},{"id":"g12","cat":"khonganh3d","badge":"Không Ảnh 3D • 04/06","title":"Tầm View Dọc Thung Lũng Minh Quang Về Khúc Uốn K9 Đá Chông (7,8 km)","desc":"Nhìn từ đỉnh Bắc M19 & suối 4,0m dọc theo lòng chảo xanh cốt thấp (31m – 43m ASL) ra khúc uốn Sông Đà lịch sử.","file":"12-khong-anh-3d-phong-tam-mat-thung-lung-ve-k9-da-chong.jpg","src":"../../../../../Movies/27-bds-dau-tu/tai-lieu/phuong-an-canh-quan-1570m-hong-ninh/gallery-khach-xem/12-khong-anh-3d-phong-tam-mat-thung-lung-ve-k9-da-chong.jpg"},{"id":"g13","cat":"khonganh3d","badge":"Không Ảnh 3D • 05/06","title":"Góc Nhìn Trên Cao Bán Kính 800m: Dân Cư Hồng Ninh & Suối 4m Ôm 2 Mặt","desc":"Thấy rõ mái nhà hàng xóm thôn Hồng Ninh không hoang vắng, đường bê tông bám mặt tiền và khe mương suối 4,0m cây xanh bao bọc.","file":"13-khong-anh-3d-can-canh-800m-dan-cu-hong-ninh-suoi-4m.jpg","src":"../../../../../Movies/27-bds-dau-tu/tai-lieu/phuong-an-canh-quan-1570m-hong-ninh/gallery-khach-xem/13-khong-anh-3d-can-canh-800m-dan-cu-hong-ninh-suoi-4m.jpg"},{"id":"g14","cat":"khonganh3d","badge":"Tầm Nhìn 360° • 06/06","title":"Bản Đồ Tầm Nhìn 360° (12×12 km) & Mặt Cắt Sông Đà <-> Đỉnh Vua","desc":"Khảo sát tầm nhìn thông suốt từ mái Dinh thự và mặt cắt địa hình xuyên tâm 9,7 km từ lòng Sông Đà (12m) lên Đỉnh Vua (1.296m).","file":"14-ban-do-tam-nhin-360-va-mat-cat-song-da-ba-vi.jpg","src":"../../../../../Movies/27-bds-dau-tu/tai-lieu/phuong-an-canh-quan-1570m-hong-ninh/gallery-khach-xem/14-ban-do-tam-nhin-360-va-mat-cat-song-da-ba-vi.jpg"},{"id":"g15","cat":"phoicanh3d","badge":"Phối Cảnh 3D • TK-06 (Số 1)","title":"TK-06 (Chốt Số 1): Nền Liền Full Ngang 32,5×11,2m = 364m² (±0,00m) & Đài Trà 10,4×6,2m","desc":"Đổ phẳng 364m² cao bằng mặt đường 6,0m (0% vặn vẹo), đi thẳng 1 Cổng Chính, rào cọc bê tông thoáng & sân trà tâm tròn Ø2,4m.","file":"15-phoi-canh-3d-tk06-full-ngang-364m2-va-dai-tra-parterre.jpg","src":"../../../../../Movies/27-bds-dau-tu/tai-lieu/phuong-an-canh-quan-1570m-hong-ninh/gallery-khach-xem/15-phoi-canh-3d-tk06-full-ngang-364m2-va-dai-tra-parterre.jpg"},{"id":"g16","cat":"phoicanh3d","badge":"Phối Cảnh 3D • BC-18","title":"Phối Cảnh 3D Dinh Thự Sàn Bay ±0,00m & Tầng Bán Hầm -3,25m","desc":"Ô tô đỗ phẳng ngang đường 0° bước thẳng vào nhà, ban công đua công-xôn lơ lửng trên sườn đồi tạo thêm ~82m² tầng bán hầm tự nhiên.","file":"16-phoi-canh-3d-dinh-thu-san-bay-va-ban-ham-bc18.jpg","src":"../../../../../Movies/27-bds-dau-tu/tai-lieu/phuong-an-canh-quan-1570m-hong-ninh/gallery-khach-xem/16-phoi-canh-3d-dinh-thu-san-bay-va-ban-ham-bc18.jpg"},{"id":"g17","cat":"phoicanh3d","badge":"Góc Nhìn Từ Suối","title":"Góc Nhìn Từ Khe Suối 4,0m Ngước Lên Sàn Bay Kính & Bán Hầm Đá","desc":"Thấy trọn vẻ bề thế '1 tầng xây thành 2 tầng' nhờ tận dụng độ dốc tự nhiên -13,6m xuống mương suối.","file":"17-goc-nhin-thung-lung-suoi-len-san-bay-bc18.jpg","src":"../../../../../Movies/27-bds-dau-tu/tai-lieu/phuong-an-canh-quan-1570m-hong-ninh/gallery-khach-xem/17-goc-nhin-thung-lung-suoi-len-san-bay-bc18.jpg"},{"id":"g18","cat":"phoicanh3d","badge":"Bản Vẽ Đường Dạo 360°","title":"Bản Vẽ Cắm 13 Cọc Thước Dây & Kỹ Thuật Thi Công Đường Dạo Đồi 360° (113,8m)","desc":"Kéo thước vuông góc từ 13 Mốc Sổ Hồng (M14..M8) đóng cọc cạp âm 1,50m, mặt đi bộ 1,20m, nhịp bậc nghỉ 38×14cm, 2 cống Φ110 & định mức vật tư.","file":"18-ban-ve-cam-coc-va-thi-cong-duong-dao-360-tk06.jpg","src":"../../../../../Movies/27-bds-dau-tu/tai-lieu/phuong-an-canh-quan-1570m-hong-ninh/gallery-khach-xem/18-ban-ve-cam-coc-va-thi-cong-duong-dao-360-tk06.jpg"}]};
+function computeHongNinhSun(seasonKey, hourDecimal) {
+const seasons = {
+summer: { doy: 172, label: "Hạ chí 21/06" },
+equinox: { doy: 266, label: "Thu phân 23/09" },
+winter: { doy: 355, label: "Đông chí 21/12" },
+};
+const cfg = seasons[seasonKey] || seasons.summer;
+const lat = 21.049071;
+const lon = 105.326471;
+const tz = 7.0;
+const rad = Math.PI / 180.0;
+const gamma = ((2.0 * Math.PI) / 365.0) * (cfg.doy - 1.0 + (hourDecimal - 12.0) / 24.0);
+const eot =
+229.18 *
+(0.000075 +
+0.001868 * Math.cos(gamma) -
+0.032077 * Math.sin(gamma) -
+0.014615 * Math.cos(2 * gamma) -
+0.040849 * Math.sin(2 * gamma));
+const decl =
+0.006918 -
+0.399912 * Math.cos(gamma) +
+0.070257 * Math.sin(gamma) -
+0.006758 * Math.cos(2 * gamma) +
+0.000907 * Math.sin(2 * gamma) -
+0.002697 * Math.cos(3 * gamma) +
+0.001480 * Math.sin(3 * gamma);
+const tst = hourDecimal * 60.0 + eot + 4.0 * lon - 60.0 * tz;
+const ha = (tst / 4.0 - 180.0) * rad;
+const latR = lat * rad;
+const cosZ = Math.max(-1.0, Math.min(1.0, Math.sin(latR) * Math.sin(decl) + Math.cos(latR) * Math.cos(decl) * Math.cos(ha)));
+const zen = Math.acos(cosZ);
+const altDeg = 90.0 - zen / rad;
+const sinZ = Math.sin(zen);
+let azDeg = 180.0;
+if (sinZ > 1e-6) {
+const cosAz = Math.max(-1.0, Math.min(1.0, (Math.sin(latR) * cosZ - Math.sin(decl)) / (Math.cos(latR) * sinZ)));
+azDeg = Math.acos(cosAz) / rad;
+azDeg = ha > 0 ? 180.0 + azDeg : 180.0 - azDeg;
+}
+azDeg = ((azDeg % 360.0) + 360.0) % 360.0;
+const altR = altDeg * rad;
+const azR = azDeg * rad;
+const sx = Math.cos(altR) * Math.sin(azR);
+const sy = Math.cos(altR) * Math.cos(azR);
+const sz = Math.sin(altR);
+const dotRear = sx * Math.sin(29.1 * rad) + sy * Math.cos(29.1 * rad);
+const dotWest = sx * Math.sin(299.1 * rad) + sy * Math.cos(299.1 * rad);
+const dotFront = sx * Math.sin(209.1 * rad) + sy * Math.cos(209.1 * rad);
+let impact = "Ánh sáng dịu — Hiên sau 29,1° BĐB mát tự nhiên";
+if (altDeg <= 0.5) {
+impact = "Chạng vạng / Chưa mọc — Đèn ấm 2700K toàn dinh thự";
+} else if (dotWest > 0.42 && altDeg < 48) {
+impact = "☀️ Nắng xiên chiếu thẳng Hông trái 299,1° TTB (M13–17) — Cần cây tán cao che chiều";
+} else if (dotFront > 0.45 && altDeg < 58) {
+impact = "🌤️ Nắng ấm chiếu Mặt tiền đường 209,1° NTN — Hiên sau 29,1° BĐB râm mát";
+} else if (altDeg >= 72) {
+impact = "☀️ Mặt trời đỉnh đầu — Mái đua Veranda che mát 100% vách kính";
+} else if (dotRear > 0.45 && altDeg < 45) {
+impact = "🌅 Nắng sớm dịu chiếu Hiên sau 29,1° BĐB & Thung lũng suối";
+}
+return {
+season: cfg.label,
+hour: hourDecimal,
+altDeg: Math.round(altDeg * 100) / 100,
+azDeg: Math.round(azDeg * 100) / 100,
+sunVec: [sx, sy, sz],
+isDay: altDeg > 0.5,
+impact,
+};
+}
+const SON_24 = [
+"Tý (Bắc)", "Quý (Bắc)", "Sửu (ĐB)", "Cấn (ĐB)", "Dần (ĐB)", "Giáp (Đông)",
+"Mão (Đông)", "Ất (Đông)", "Thìn (ĐN)", "Tốn (ĐN)", "Tỵ (ĐN)", "Bính (Nam)",
+"Ngọ (Nam)", "Đinh (Nam)", "Mùi (TN)", "Khôn (TN)", "Thân (TN)", "Canh (Tây)",
+"Dậu (Tây)", "Tân (Tây)", "Tuất (TB)", "Càn (TB)", "Hợi (TB)", "Nhâm (Bắc)"
+];
+const HEX64_MATRIX = [
+["Thuần Khôn", "Sơn Địa Bác", "Thủy Địa Tỉ", "Phong Địa Quan", "Lôi Địa Dự", "Hỏa Địa Tấn", "Trạch Địa Tụy", "Thiên Địa Bĩ"],
+["Địa Sơn Khiêm", "Thuần Cấn", "Thủy Sơn Kiển", "Phong Sơn Tiệm", "Lôi Sơn Tiểu Quá", "Hỏa Sơn Lữ", "Trạch Sơn Hàm", "Thiên Sơn Độn"],
+["Địa Thủy Sư", "Sơn Thủy Mông", "Thuần Khảm", "Phong Thủy Hoán", "Lôi Thủy Giải", "Hỏa Thủy Vị Tế", "Trạch Thủy Khốn", "Thiên Thủy Tụng"],
+["Địa Phong Thăng", "Sơn Phong Cổ", "Thủy Phong Tỉnh", "Thuần Tốn", "Lôi Phong Hằng", "Hỏa Phong Đỉnh", "Trạch Phong Đại Quá", "Thiên Phong Cấu"],
+["Địa Lôi Phục", "Sơn Lôi Di", "Thủy Lôi Truân", "Phong Lôi Ích", "Thuần Chấn", "Hỏa Lôi Phệ Hạp", "Trạch Lôi Tùy", "Thiên Lôi Vô Vọng"],
+["Địa Hỏa Minh Di", "Sơn Hỏa Bí", "Thủy Hỏa Ký Tế", "Phong Hỏa Gia Nhân", "Lôi Hỏa Phong", "Thuần Ly", "Trạch Hỏa Cách", "Thiên Hỏa Đồng Nhân"],
+["Địa Trạch Lâm", "Sơn Trạch Tổn", "Thủy Trạch Tiết", "Phong Trạch Trung Phu", "Lôi Trạch Quy Muội", "Hỏa Trạch Khuê", "Thuần Đoài", "Thiên Trạch Lý"],
+["Địa Thiên Thái", "Sơn Thiên Đại Súc", "Thủy Thiên Nhu", "Phong Thiên Tiểu Súc", "Lôi Thiên Đại Tráng", "Hỏa Thiên Đại Hữu", "Trạch Thiên Quải", "Thuần Càn"]
+];
+const QUAI_VAN_XOR = [1, 6, 7, 2, 8, 3, 4, 9];
+function lookupHex64(deg) {
+const d = ((deg % 360) + 360) % 360;
+const idx = Math.min(63, Math.floor(d / 5.625));
+let lower, upper;
+if (idx < 32) {
+lower = 4 + Math.floor(idx / 8);
+upper = idx % 8;
+} else {
+const k = idx - 32;
+lower = 3 - Math.floor(k / 8);
+upper = 7 - (k % 8);
+}
+return {
+idx,
+a0: idx * 5.625,
+a1: (idx + 1) * 5.625,
+name: HEX64_MATRIX[lower][upper],
+van: QUAI_VAN_XOR[lower ^ upper],
+};
+}
+function evalFengShuiAzimuth(faceDegRaw) {
+const faceDeg = (((Number(faceDegRaw) || 0) % 360) + 360) % 360;
+const sitDeg = (faceDeg + 180) % 360;
+const sonFace = SON_24[Math.floor(((faceDeg + 7.5) % 360) / 15) % 24];
+const sonSit = SON_24[Math.floor(((sitDeg + 7.5) % 360) / 15) % 24];
+const qF = lookupHex64(faceDeg);
+const qS = lookupHex64(sitDeg);
+const rem45 = Math.abs((((faceDeg - 22.5) % 45) + 45 + 22.5) % 45 - 22.5);
+const rem15 = Math.abs((((faceDeg - 7.5) % 15) + 15 + 7.5) % 15 - 7.5);
+const remHex = Math.min(faceDeg - qF.a0, qF.a1 - faceDeg);
+const isDaiKV = rem45 < 1.0;
+const isTieuKV = !isDaiKV && (rem15 < 0.7 || remHex < 0.35);
+let icon = "•", verdict = "", warn = false;
+if (isDaiKV) {
+icon = "!"; warn = true;
+verdict = `CẢNH BÁO ĐẠI KHÔNG VONG (${faceDeg.toFixed(1).replace(".", ",")}° sát vạch phân cung Bát Quái) — Bắt buộc xoay lệch ≥ 1,5°`;
+} else if (isTieuKV) {
+icon = "!"; warn = true;
+verdict = `SÁT VẠCH GIAO QUẺ / KHÔNG VONG (${faceDeg.toFixed(1).replace(".", ",")}°) — Nên nhích ±1,5° vào giữa cung (${qF.name})`;
+} else if (faceDeg >= 16.9 && faceDeg <= 22.0) {
+icon = "★";
+verdict = `ĐẠI CÁT KÉP VẬN 9: Hướng ${qF.name} (Vận 9) · Tọa ${qS.name} (Vận 9) · Song Tinh 9–9 Ôm Suối`;
+} else if (faceDeg >= 8.2 && faceDeg < 16.9) {
+icon = "★";
+verdict = `ĐẮC PHI TINH VẬN 9: Sơn Quý đắc Song Tinh 9–9 đáo hướng ôm suối (Đại Quái: ${qF.name} · Vận ${qF.van})`;
+} else if (faceDeg >= 135 && faceDeg <= 265) {
+icon = "!"; warn = true;
+verdict = `NGƯỢC ĐỊA HÌNH ĐỒI SUỐI: Mặt quay vào đồi/đường, lưng quay ra vực suối (Nên xoay về 15°–29° Bắc–ĐB)`;
+} else if (Math.abs(faceDeg - 29.06) <= 1.2) {
+icon = "★";
+verdict = `NGOẠI CHÍNH 0° (29,1° Chính Tâm Sơn Sửu · Vận 9 Sơn Tinh 9 Vượng Đinh): Nhà & kè vuông đét theo đường 0%, đón Thủy Khẩu 18,5° qua hốc sảnh & đá bước dạo! (Quẻ ${qF.name})`;
+} else if (qF.van === 9 && (faceDeg <= 75 || faceDeg >= 315)) {
+icon = "★";
+verdict = `ĐẮC ĐẠI QUÁI VẬN 9: Hướng ${qF.name} (Vận 9 Đương Vượng) · Tọa ${qS.name} (Vận 9) nhìn thung lũng`;
+} else {
+icon = "•";
+verdict = `Hướng ${sonFace}: Quẻ ${qF.name} (Vận ${qF.van}) · Tọa ${sonSit}: Quẻ ${qS.name} (Vận ${qS.van})`;
+}
+return {
+faceDeg, sitDeg, sonFace, sonSit,
+queFace: qF.name, vanFace: qF.van, hexA0: qF.a0, hexA1: qF.a1,
+queSit: qS.name, vanSit: qS.van, sitA0: qS.a0, sitA1: qS.a1,
+icon, verdict, warn,
+};
+}
+const M = SSOT.meta;
+const PARCEL_POLY = SSOT.vertices.map((v) => [v[1], v[2]]);
+function smoothstep(e0, e1, x) {
+const t = Math.max(0.0, Math.min(1.0, (x - e0) / (e1 - e0 || 1.0)));
+return t * t * (3.0 - 2.0 * t);
+}
+function ptInPoly(x, y, poly) {
+let ins = false;
+for (let i = 0, j = poly.length - 1; i < poly.length; j = i++) {
+const xi = poly[i][0], yi = poly[i][1];
+const xj = poly[j][0], yj = poly[j][1];
+if ((yi > y) !== (yj > y) && x < ((xj - xi) * (y - yi)) / (yj - yi || 1e-12) + xi) {
+ins = !ins;
+}
+}
+return ins;
+}
+function toUV(x, y) {
+const dx = x - M.p13[0], dy = y - M.p13[1];
+return [dx * M.road_dir[0] + dy * M.road_dir[1], dx * M.road_in[0] + dy * M.road_in[1]];
+}
+function uvToXY(u, v) {
+return [
+M.p13[0] + u * M.road_dir[0] + v * M.road_in[0],
+M.p13[1] + u * M.road_dir[1] + v * M.road_in[1],
+];
+}
+SSOT.modes.forEach((m) => {
+if (!m.path_xy && m.path_uv) m.path_xy = m.path_uv.map((p) => uvToXY(p[0], p[1]));
+});
+function naturalZ(x, y) {
+const uv = toUV(x, y);
+const dr = uv[1];
+const s = (x - M.mid_road[0]) * M.ax_v[0] + (y - M.mid_road[1]) * M.ax_v[1];
+if (dr <= 0.0) return 0.12 * smoothstep(0.0, -5.0, dr);
+let z;
+if (s < 12.5) {
+z = -0.95 - 1.95 * (Math.max(0.0, s) / 12.5);
+} else if (s < 37.5) {
+const t = (s - 12.5) / 25.0;
+z = -2.90 - 5.30 * (0.88 * t + 0.12 * t * t);
+} else if (s < M.l_axis) {
+const t = (s - 37.5) / Math.max(1.0, M.l_axis - 37.5);
+z = -8.20 - 5.40 * (0.72 * t + 0.28 * Math.sin(t * Math.PI * 0.5));
+} else if (s < M.l_axis + 4.5) {
+const t = (s - M.l_axis) / 4.5;
+z = -13.60 - 0.60 * Math.sin(t * Math.PI);
+} else {
+z = -13.60 + 0.20 * (s - (M.l_axis + 4.5));
+}
+if (dr < 2.2) z *= smoothstep(-0.2, 2.2, dr);
+const cross = 0.020 * (x - M.mid_road[0]) * smoothstep(2.0, 20.0, s);
+return z + cross;
+}
+function rectBlend(u, v, u0, u1, v0, v1, mg) {
+const du = Math.max(0.0, u0 - u, u - u1);
+const dv = Math.max(0.0, v0 - v, v - v1);
+const d = Math.hypot(du, dv);
+if (d <= 0.0) return 1.0;
+if (d >= mg) return 0.0;
+return 1.0 - smoothstep(0.0, mg, d);
+}
+function ptInPolyUV(u, v, poly) {
+let ins = false;
+for (let i = 0, j = poly.length - 1; i < poly.length; j = i++) {
+const ui = poly[i][0], vi = poly[i][1], uj = poly[j][0], vj = poly[j][1];
+if ((vi > v) !== (vj > v) && u < ((uj - ui) * (v - vi)) / (vj - vi + 1e-12) + ui) ins = !ins;
+}
+return ins;
+}
+function polyBlendUV(u, v, poly, mg) {
+if (ptInPolyUV(u, v, poly)) return 1.0;
+let md = 1e9;
+for (let i = 0; i < poly.length; i++) {
+const a = poly[i], b = poly[(i + 1) % poly.length];
+const du = b[0] - a[0], dv = b[1] - a[1], l2 = du * du + dv * dv || 1e-9;
+const t = Math.max(0, Math.min(1, ((u - a[0]) * du + (v - a[1]) * dv) / l2));
+md = Math.min(md, Math.hypot(u - (a[0] + t * du), v - (a[1] + t * dv)));
+}
+return md >= mg ? 0.0 : 1.0 - smoothstep(0.0, mg, md);
+}
+function gradedZ(x, y, mode, wallMode) {
+const uv = toUV(x, y);
+const u = uv[0], v = uv[1];
+if (v >= -3.6 && v <= 0.0 && u >= -4.0 && u <= 42.0) return 0.0;
+const rw = mode.road_widen_u;
+if (v > 0.0 && v <= rw[2] && u >= rw[0] && u <= rw[1]) return 0.0;
+let z = naturalZ(x, y);
+for (let i = 0; i < mode.parking.length; i++) {
+const pk = mode.parking[i];
+const w = rectBlend(u, v, pk[0], pk[1], pk[2], pk[3], 1.1);
+if (w > 0) z = w * pk[5] + (1 - w) * z;
+}
+const isPostTalus = wallMode === "post";
+const padMg = mode.skydeck ? 0.65 : (isPostTalus ? 2.85 : 1.5);
+if (mode.poly_pad) {
+const wp = polyBlendUV(u, v, mode.poly_pad, padMg);
+if (wp > 0) z = wp * mode.pads[0][4] + (1 - wp) * z;
+} else {
+for (let i = 0; i < mode.pads.length; i++) {
+const pd = mode.pads[i];
+const w = rectBlend(u, v, pd[0], pd[1], pd[2], pd[3], padMg);
+if (w > 0) z = w * pd[4] + (1 - w) * z;
+}
+}
+if (mode.skydeck) {
+const sd = mode.skydeck;
+const wsb = rectBlend(u, v, sd.u0 + 0.6, sd.u1 - 0.6, sd.v0 + 0.2, sd.v1 + 2.2, 1.4);
+if (wsb > 0 && v > sd.v0) z = wsb * sd.cellar_z + (1 - wsb) * z;
+}
+if (mode.tea_piazza) {
+const tp = mode.tea_piazza;
+const hw = tp[2] * 0.5, hd = tp[3] * 0.5;
+let lu = u - tp[0], lv = v - tp[1];
+if (tp[6]) {
+const ta = ((29.06 - tp[6]) * Math.PI) / 180.0, ca = Math.cos(ta), sa = Math.sin(ta);
+const ru = lu * ca + lv * sa, rv = -lu * sa + lv * ca;
+lu = ru; lv = rv;
+}
+const wt = rectBlend(lu, lv, -hw, hw, -hd, hd, 1.8);
+if (wt > 0) z = wt * tp[4] + (1 - wt) * z;
+}
+if (mode.pool) {
+const pl = mode.pool;
+if (u >= pl[0] && u <= pl[1] && v >= pl[2] && v <= pl[3]) {
+z = pl[4] - 1.35;
+}
+}
+return z;
+}
+function stageZ(x, y, mode, stageVal, wallMode) {
+const st = Math.max(0.0, Math.min(5.0, stageVal === undefined ? 4.0 : stageVal));
+const uv = toUV(x, y);
+const u = uv[0], v = uv[1];
+if (v >= -3.6 && v <= 0.0 && u >= -4.0 && u <= 42.0) return 0.0;
+const tFill = Math.max(0.0, Math.min(1.0, st - 1.0));
+const tInfra = Math.max(0.0, Math.min(1.0, st - 2.0));
+const rw = mode.road_widen_u;
+if (v > 0.0 && v <= rw[2] && u >= rw[0] && u <= rw[1]) {
+const wRoad = Math.max(tFill * 0.85, tInfra);
+return (1.0 - wRoad) * naturalZ(x, y);
+}
+const zn = naturalZ(x, y);
+if (tFill <= 0.0001) return zn;
+const zg = gradedZ(x, y, mode, wallMode);
+return zn + tFill * (zg - zn);
+}
+const Mat4 = {
+mul(a, b) {
+const o = new Float32Array(16);
+for (let c = 0; c < 4; c++) {
+for (let r = 0; r < 4; r++) {
+o[c * 4 + r] = a[r] * b[c * 4] + a[4 + r] * b[c * 4 + 1] + a[8 + r] * b[c * 4 + 2] + a[12 + r] * b[c * 4 + 3];
+}
+}
+return o;
+},
+perspective(fovy, aspect, near, far) {
+const f = 1.0 / Math.tan(fovy * 0.5);
+const nf = 1.0 / (near - far);
+return new Float32Array([
+f / aspect, 0, 0, 0,
+0, f, 0, 0,
+0, 0, (far + near) * nf, -1,
+0, 0, 2 * far * near * nf, 0,
+]);
+},
+ortho(l, r, b, t, n, f) {
+const lr = 1 / (l - r), bt = 1 / (b - t), nf = 1 / (n - f);
+return new Float32Array([
+-2 * lr, 0, 0, 0,
+0, -2 * bt, 0, 0,
+0, 0, 2 * nf, 0,
+(l + r) * lr, (t + b) * bt, (f + n) * nf, 1,
+]);
+},
+lookAt(eye, ctr, up) {
+let zx = eye[0] - ctr[0], zy = eye[1] - ctr[1], zz = eye[2] - ctr[2];
+let len = Math.hypot(zx, zy, zz) || 1;
+zx /= len; zy /= len; zz /= len;
+let xx = up[1] * zz - up[2] * zy;
+let xy = up[2] * zx - up[0] * zz;
+let xz = up[0] * zy - up[1] * zx;
+len = Math.hypot(xx, xy, xz) || 1;
+xx /= len; xy /= len; xz /= len;
+const yx = zy * xz - zz * xy;
+const yy = zz * xx - zx * xz;
+const yz = zx * xy - zy * xx;
+return new Float32Array([
+xx, yx, zx, 0,
+xy, yy, zy, 0,
+xz, yz, zz, 0,
+-(xx * eye[0] + xy * eye[1] + xz * eye[2]),
+-(yx * eye[0] + yy * eye[1] + yz * eye[2]),
+-(zx * eye[0] + zy * eye[1] + zz * eye[2]),
+1,
+]);
+},
+};
+function projectPoint(pt, mvp, w, h) {
+const x = pt[0], y = pt[1], z = pt[2];
+const cx = mvp[0] * x + mvp[4] * y + mvp[8] * z + mvp[12];
+const cy = mvp[1] * x + mvp[5] * y + mvp[9] * z + mvp[13];
+const cz = mvp[2] * x + mvp[6] * y + mvp[10] * z + mvp[14];
+const cw = mvp[3] * x + mvp[7] * y + mvp[11] * z + mvp[15];
+if (cw <= 0.05) return null;
+const ndcX = cx / cw, ndcY = cy / cw, ndcZ = cz / cw;
+if (ndcZ < -1 || ndcZ > 1.2) return null;
+return [(ndcX * 0.5 + 0.5) * w, (0.5 - ndcY * 0.5) * h, cw];
+}
+function getCameraFovY(w, h) {
+const aspect = w / (h || 1);
+if (aspect >= 1.0) return 0.76;
+const baseTanHalfX = Math.tan(0.38) * 1.18;
+return 2.0 * Math.atan(baseTanHalfX / Math.max(0.42, aspect));
+}
+function computeDefaultRoadView() {
+const yaw = -Math.atan2(M.road_in[0], M.road_in[1]);
+const ctrXY = uvToXY(M.road_len * 0.5 - 7.0, 20.0);
+return {
+yaw: Math.round(yaw * 1000000) / 1000000,
+pitch: 0.88,
+dist: 88.0,
+target: [Math.round(ctrXY[0] * 1000) / 1000, Math.round(ctrXY[1] * 1000) / 1000, -5.0],
+};
+}
+function buildSceneBuffers(mode, showTrees, compareSunken, opts) {
+const cfg = opts || {};
+const stage = cfg.stage === undefined ? 5.0 : Math.max(0.0, Math.min(5.0, cfg.stage));
+const xrayCut = Boolean(cfg.xrayCut);
+const wallBrick = Boolean(cfg.wallBrick);
+const wallMode = cfg.wallMode || (wallBrick ? "brick" : "stone");
+const fengShui = Boolean(cfg.fengShui);
+const fengShuiDeg = cfg.fengShuiDeg === undefined ? 18.5 : Number(cfg.fengShuiDeg);
+const tWall = Math.max(0.0, Math.min(1.0, stage));
+const tFill = Math.max(0.0, Math.min(1.0, stage - 1.0));
+const tInfra = Math.max(0.0, Math.min(1.0, stage - 2.0));
+const tLand = Math.max(0.0, Math.min(1.0, stage - 3.0));
+const tHouse = Math.max(0.0, Math.min(1.0, stage - 4.0));
+const cutU = (mode.pads[0][0] + mode.pads[0][1]) * 0.5;
+const pos = [];
+const norm = [];
+const col = [];
+const kind = [];
+function pushTri(a, b, c, n, rgb, k) {
+pos.push(a[0], a[1], a[2], b[0], b[1], b[2], c[0], c[1], c[2]);
+for (let i = 0; i < 3; i++) {
+norm.push(n[0], n[1], n[2]);
+col.push(rgb[0], rgb[1], rgb[2]);
+kind.push(k);
+}
+}
+function pushQuadSmooth(a, b, c, d, na, nb, nc, nd, ca, cb, cc, cd, k) {
+pos.push(a[0], a[1], a[2], b[0], b[1], b[2], c[0], c[1], c[2]);
+norm.push(na[0], na[1], na[2], nb[0], nb[1], nb[2], nc[0], nc[1], nc[2]);
+col.push(ca[0], ca[1], ca[2], cb[0], cb[1], cb[2], cc[0], cc[1], cc[2]);
+kind.push(k, k, k);
+pos.push(a[0], a[1], a[2], c[0], c[1], c[2], d[0], d[1], d[2]);
+norm.push(na[0], na[1], na[2], nc[0], nc[1], nc[2], nd[0], nd[1], nd[2]);
+col.push(ca[0], ca[1], ca[2], cc[0], cc[1], cc[2], cd[0], cd[1], cd[2]);
+kind.push(k, k, k);
+}
+function pushBoxRawUV(u0, u1, v0, v1, z0, z1, rgb, k) {
+const p00 = uvToXY(u0, v0), p10 = uvToXY(u1, v0), p11 = uvToXY(u1, v1), p01 = uvToXY(u0, v1);
+const b00 = [p00[0], p00[1], z0], b10 = [p10[0], p10[1], z0], b11 = [p11[0], p11[1], z0], b01 = [p01[0], p01[1], z0];
+const t00 = [p00[0], p00[1], z1], t10 = [p10[0], p10[1], z1], t11 = [p11[0], p11[1], z1], t01 = [p01[0], p01[1], z1];
+function face(p1, p2, p3, p4) {
+const ux = p2[0] - p1[0], uy = p2[1] - p1[1], uz = p2[2] - p1[2];
+const vx = p4[0] - p1[0], vy = p4[1] - p1[1], vz = p4[2] - p1[2];
+let nx = uy * vz - uz * vy, ny = uz * vx - ux * vz, nz = ux * vy - uy * vx;
+const ln = Math.hypot(nx, ny, nz) || 1;
+const n = [nx / ln, ny / ln, nz / ln];
+pushTri(p1, p2, p3, n, rgb, k);
+pushTri(p1, p3, p4, n, rgb, k);
+}
+face(t00, t10, t11, t01);
+face(b00, b10, t10, t00);
+face(b10, b11, t11, t10);
+face(b11, b01, t01, t11);
+face(b01, b00, t00, t01);
+}
+function pushBoxUV(u0, u1, v0, v1, z0, z1, rgb, k) {
+if (xrayCut) {
+if (u1 <= cutU + 0.02) return;
+u0 = Math.max(u0, cutU);
+}
+pushBoxRawUV(u0, u1, v0, v1, z0, z1, rgb, k);
+}
+function pushSegBoxUV(uA, vA, uB, vB, hw, z0, z1, rgb, k) {
+if (xrayCut && uA <= cutU && uB <= cutU) return;
+const pA = uvToXY(uA, vA), pB = uvToXY(uB, vB);
+const dx = pB[0] - pA[0], dy = pB[1] - pA[1], ln = Math.hypot(dx, dy) || 1;
+const nx = (-dy / ln) * hw, ny = (dx / ln) * hw;
+const q0 = [pA[0] - nx, pA[1] - ny], q1 = [pB[0] - nx, pB[1] - ny], q2 = [pB[0] + nx, pB[1] + ny], q3 = [pA[0] + nx, pA[1] + ny];
+const b0 = [q0[0], q0[1], z0], b1 = [q1[0], q1[1], z0], b2 = [q2[0], q2[1], z0], b3 = [q3[0], q3[1], z0];
+const t0 = [q0[0], q0[1], z1], t1 = [q1[0], q1[1], z1], t2 = [q2[0], q2[1], z1], t3 = [q3[0], q3[1], z1];
+function fc(p1, p2, p3, p4) {
+const ux = p2[0] - p1[0], uy = p2[1] - p1[1], uz = p2[2] - p1[2];
+const vx = p4[0] - p1[0], vy = p4[1] - p1[1], vz = p4[2] - p1[2];
+const cx = uy * vz - uz * vy, cy = uz * vx - ux * vz, cz = ux * vy - uy * vx;
+const cl = Math.hypot(cx, cy, cz) || 1;
+const n = [cx / cl, cy / cl, cz / cl];
+pushTri(p1, p2, p3, n, rgb, k);
+pushTri(p1, p3, p4, n, rgb, k);
+}
+fc(t0, t1, t2, t3); fc(b0, b1, t1, t0); fc(b1, b2, t2, t1); fc(b2, b3, t3, t2); fc(b3, b0, t0, t3);
+}
+function hexRgb(hex) {
+const v = parseInt(hex.slice(1), 16);
+return [((v >> 16) & 255) / 255, ((v >> 8) & 255) / 255, (v & 255) / 255];
+}
+const UMIN = -25.0, UMAX = 44.0, VMIN = -5.0, VMAX = 54.0;
+const NX = 72, NY = 78;
+const du = (UMAX - UMIN) / (NX - 1);
+const dv = (VMAX - VMIN) / (NY - 1);
+const iCut = Math.max(1, Math.min(NX - 2, Math.round((cutU - UMIN) / du)));
+const gx = [], gy = [], gz = [], gc = [], gn = [];
+const rw = mode.road_widen_u;
+const earthTintWeight = tFill > 0.01 ? 1.0 - smoothstep(2.4, 3.6, stage) : 0.0;
+for (let j = 0; j < NY; j++) {
+const v = VMIN + j * dv;
+gx[j] = []; gy[j] = []; gz[j] = []; gc[j] = []; gn[j] = [];
+for (let i = 0; i < NX; i++) {
+const u = xrayCut && i === iCut ? cutU : UMIN + i * du;
+const xy = uvToXY(u, v);
+const x = xy[0], y = xy[1];
+const zn = naturalZ(x, y);
+const z = stageZ(x, y, mode, stage, wallMode);
+const dz = z - zn;
+gx[j][i] = x; gy[j][i] = y; gz[j][i] = z;
+let c;
+if (v >= -3.6 && v <= 0.0 && u >= -4.0 && u <= 42.0) {
+c = [0.22, 0.25, 0.31];
+} else if (tInfra > 0.2 && v > 0.0 && v <= rw[2] && u >= rw[0] && u <= rw[1]) {
+c = [0.39, 0.44, 0.51];
+} else if (ptInPoly(x, y, PARCEL_POLY)) {
+if (z < -8.2) c = [0.09, 0.34, 0.26];
+else if (z < -2.9) c = [0.15 + 0.06 * tLand, 0.49 + 0.06 * tLand, 0.33 - 0.03 * tLand];
+else c = [0.36 - 0.08 * tLand, 0.52 + 0.06 * tLand, 0.25];
+if (tFill > 0.02) {
+if (mode.poly_pad) {
+if (ptInPolyUV(u, v, mode.poly_pad)) {
+c = tLand > 0.2 ? [0.76, 0.65, 0.43] : [0.84, 0.36, 0.16];
+}
+} else {
+for (let p = 0; p < mode.pads.length; p++) {
+const pd = mode.pads[p];
+if (u >= pd[0] && u <= pd[1] && v >= pd[2] && v <= pd[3]) {
+c = tLand > 0.2
+? [0.76, 0.65, 0.43]
+: [0.84, 0.36, 0.16];
+}
+}
+}
+if (earthTintWeight > 0.02) {
+if (dz > 0.06) {
+c = [
+c[0] * (1 - earthTintWeight) + 0.86 * earthTintWeight,
+c[1] * (1 - earthTintWeight) + 0.34 * earthTintWeight,
+c[2] * (1 - earthTintWeight) + 0.14 * earthTintWeight,
+];
+} else if (dz < -0.06) {
+c = [
+c[0] * (1 - earthTintWeight) + 0.18 * earthTintWeight,
+c[1] * (1 - earthTintWeight) + 0.54 * earthTintWeight,
+c[2] * (1 - earthTintWeight) + 0.70 * earthTintWeight,
+];
+}
+}
+}
+if (tInfra > 0.5 && mode.pool && u >= mode.pool[0] && u <= mode.pool[1] && v >= mode.pool[2] && v <= mode.pool[3]) {
+c = [0.06, 0.66, 0.90];
+}
+} else {
+c = [0.06, 0.18, 0.14];
+}
+gc[j][i] = c;
+}
+}
+for (let j = 0; j < NY; j++) {
+for (let i = 0; i < NX; i++) {
+const il = Math.max(0, i - 1), ir = Math.min(NX - 1, i + 1);
+const jd = Math.max(0, j - 1), ju = Math.min(NY - 1, j + 1);
+const dzdu = (gz[j][ir] - gz[j][il]) / ((ir - il) * du || 1);
+const dzdv = (gz[ju][i] - gz[jd][i]) / ((ju - jd) * dv || 1);
+const dzdx = dzdu * M.road_dir[0] + dzdv * M.road_in[0];
+const dzdy = dzdu * M.road_dir[1] + dzdv * M.road_in[1];
+const ln = Math.hypot(-dzdx, -dzdy, 1.0);
+gn[j][i] = [-dzdx / ln, -dzdy / ln, 1.0 / ln];
+}
+}
+const startI = xrayCut ? iCut : 0;
+for (let j = 0; j < NY - 1; j++) {
+for (let i = startI; i < NX - 1; i++) {
+const a = [gx[j][i], gy[j][i], gz[j][i]];
+const b = [gx[j][i + 1], gy[j][i + 1], gz[j][i + 1]];
+const c = [gx[j + 1][i + 1], gy[j + 1][i + 1], gz[j + 1][i + 1]];
+const d = [gx[j + 1][i], gy[j + 1][i], gz[j + 1][i]];
+pushQuadSmooth(a, b, c, d, gn[j][i], gn[j][i + 1], gn[j + 1][i + 1], gn[j + 1][i], gc[j][i], gc[j][i + 1], gc[j + 1][i + 1], gc[j + 1][i], 0);
+}
+}
+const ZBASE = -17.0;
+function addSkirt(ptsArr) {
+for (let k = 0; k < ptsArr.length - 1; k++) {
+const p1 = ptsArr[k], p2 = ptsArr[k + 1];
+const zm1 = p1[2] - 2.6, zm2 = p2[2] - 2.6;
+const ux = p2[0] - p1[0], uy = p2[1] - p1[1];
+const ln = Math.hypot(ux, uy) || 1;
+const n = [uy / ln, -ux / ln, 0];
+pushTri([p1[0], p1[1], zm1], [p2[0], p2[1], zm2], [p2[0], p2[1], p2[2]], n, [0.32, 0.21, 0.13], 2);
+pushTri([p1[0], p1[1], zm1], [p2[0], p2[1], p2[2]], [p1[0], p1[1], p1[2]], n, [0.32, 0.21, 0.13], 2);
+pushTri([p1[0], p1[1], ZBASE], [p2[0], p2[1], ZBASE], [p2[0], p2[1], zm2], n, [0.14, 0.19, 0.22], 2);
+pushTri([p1[0], p1[1], ZBASE], [p2[0], p2[1], zm2], [p1[0], p1[1], zm1], n, [0.14, 0.19, 0.22], 2);
+}
+}
+const iSeq = [];
+for (let i = startI; i < NX; i++) iSeq.push(i);
+addSkirt(iSeq.map((i) => [gx[0][i], gy[0][i], gz[0][i]]));
+addSkirt(gy.map((_, j) => [gx[j][NX - 1], gy[j][NX - 1], gz[j][NX - 1]]));
+addSkirt([...iSeq].reverse().map((i) => [gx[NY - 1][i], gy[NY - 1][i], gz[NY - 1][i]]));
+if (!xrayCut) {
+addSkirt([...Array(NY).keys()].reverse().map((j) => [gx[j][0], gy[j][0], gz[j][0]]));
+} else {
+const nCut = [-M.road_dir[0], -M.road_dir[1], 0];
+for (let j = 0; j < NY - 1; j++) {
+const xA = gx[j][iCut], yA = gy[j][iCut], zcA = gz[j][iCut], znA = naturalZ(xA, yA);
+const xB = gx[j + 1][iCut], yB = gy[j + 1][iCut], zcB = gz[j + 1][iCut], znB = naturalZ(xB, yB);
+const zlA = Math.min(zcA, znA), zlB = Math.min(zcB, znB);
+const zbA = zlA - 2.4, zbB = zlB - 2.4;
+pushTri([xB, yB, ZBASE], [xA, yA, ZBASE], [xA, yA, zbA], nCut, [0.14, 0.19, 0.23], 2);
+pushTri([xB, yB, ZBASE], [xA, yA, zbA], [xB, yB, zbB], nCut, [0.14, 0.19, 0.23], 2);
+pushTri([xB, yB, zbB], [xA, yA, zbA], [xA, yA, zlA], nCut, [0.36, 0.24, 0.15], 2);
+pushTri([xB, yB, zbB], [xA, yA, zlA], [xB, yB, zlB], nCut, [0.36, 0.24, 0.15], 2);
+if (zcA > znA + 0.015 || zcB > znB + 0.015) {
+const ztA = Math.max(zcA, znA), ztB = Math.max(zcB, znB);
+pushTri([xB, yB, znB], [xA, yA, znA], [xA, yA, ztA], nCut, [0.93, 0.34, 0.13], 2);
+pushTri([xB, yB, znB], [xA, yA, ztA], [xB, yB, ztB], nCut, [0.93, 0.34, 0.13], 2);
+}
+if (znA > zcA + 0.03 || znB > zcB + 0.03) {
+const zhA = Math.max(znA, zcA), zhB = Math.max(znB, zcB);
+pushTri([xB, yB, zhB - 0.16], [xA, yA, zhA - 0.16], [xA, yA, zhA], nCut, [0.15, 0.78, 0.96], 2);
+pushTri([xB, yB, zhB - 0.16], [xA, yA, zhA], [xB, yB, zhB], nCut, [0.15, 0.78, 0.96], 2);
+}
+}
+}
+const vMap = {};
+SSOT.vertices.forEach((v) => (vMap[v[0].replace("M", "")] = [v[1], v[2]]));
+const stMocs = SSOT.stream_mocs;
+for (let i = 0; i < stMocs.length - 1; i++) {
+const a = vMap[stMocs[i]], b = vMap[stMocs[i + 1]];
+if (xrayCut && toUV(a[0], a[1])[0] < cutU && toUV(b[0], b[1])[0] < cutU) continue;
+const ddx = b[0] - a[0], ddy = b[1] - a[1], ln = Math.hypot(ddx, ddy) || 1;
+let nx = ddy / ln, ny = -ddx / ln;
+if (ptInPoly((a[0] + b[0]) * 0.5 + nx * 2.0, (a[1] + b[1]) * 0.5 + ny * 2.0, PARCEL_POLY)) {
+nx = -nx; ny = -ny;
+}
+const za = naturalZ(a[0], a[1]) + 0.34, zb = naturalZ(b[0], b[1]) + 0.34;
+const p1 = [a[0], a[1], za], p2 = [b[0], b[1], zb];
+const p3 = [b[0] + nx * 3.8, b[1] + ny * 3.8, zb], p4 = [a[0] + nx * 3.8, a[1] + ny * 3.8, za];
+pushTri(p1, p2, p3, [0, 0, 1], [0.06, 0.65, 0.94], 1);
+pushTri(p1, p3, p4, [0, 0, 1], [0.06, 0.65, 0.94], 1);
+}
+pushBoxUV(-3.5, 41.5, -3.5, 0.0, -0.35, 0.05, [0.23, 0.26, 0.32], 2);
+if (tInfra > 0.02) {
+const rwEnd = rw[0] + (rw[1] - rw[0]) * tInfra;
+pushBoxUV(rw[0], rwEnd, 0.0, rw[2], -0.35, 0.05, [0.40, 0.45, 0.52], 2);
+}
+if (tWall > 0.02) {
+if (mode.poly_pad) {
+const pp = mode.poly_pad, tz = mode.pads[0][4];
+for (let e = 1; e < pp.length; e++) {
+const a = pp[e], b = pp[(e + 1) % pp.length];
+const segLen = Math.hypot(b[0] - a[0], b[1] - a[1]);
+if (wallMode === "post") {
+const zRimBase = stage < 1.05 ? tz - 0.12 : tz - 0.04;
+const zCurbTop = zRimBase + 0.22 * tWall, postTop = zCurbTop + 1.02 * tWall;
+pushSegBoxUV(a[0], a[1], b[0], b[1], 0.12, zRimBase, zCurbTop, [0.84, 0.28, 0.16], 2);
+const nP = Math.max(2, Math.round(segLen / 2.0));
+for (let k = 0; k <= nP; k++) {
+const pu = a[0] + (b[0] - a[0]) * (k / nP), pv = a[1] + (b[1] - a[1]) * (k / nP);
+pushBoxUV(pu - 0.10, pu + 0.10, pv - 0.10, pv + 0.10, zCurbTop, postTop, [0.97, 0.98, 1.0], 2);
+}
+if (tWall > 0.5) {
+for (const ch of [0.42, 0.76]) {
+const zc = zCurbTop + ch * tWall;
+pushSegBoxUV(a[0], a[1], b[0], b[1], 0.02, zc - 0.018, zc + 0.018, [0.85, 0.89, 0.94], 2);
+}
+}
+} else {
+const zBot = tz - 3.6, zTopCur = zBot + tWall * (tz - 0.02 - zBot);
+if (wallMode === "brick") {
+const zWallTop = Math.max(zBot + 0.1, zTopCur - 0.12);
+pushSegBoxUV(a[0], a[1], b[0], b[1], 0.13, zBot, zWallTop, [0.78, 0.25, 0.16], 2);
+if (tWall > 0.85) pushSegBoxUV(a[0], a[1], b[0], b[1], 0.15, zWallTop, zTopCur + 0.01, [0.76, 0.78, 0.80], 2);
+const nB = Math.max(2, Math.round(segLen / 2.8));
+for (let k = 0; k <= nB; k++) {
+const pu = a[0] + (b[0] - a[0]) * (k / nB), pv = a[1] + (b[1] - a[1]) * (k / nB);
+pushBoxUV(pu - 0.18, pu + 0.18, pv - 0.18, pv + 0.18, zBot, zTopCur + 0.02, [0.60, 0.17, 0.11], 2);
+}
+} else {
+pushSegBoxUV(a[0], a[1], b[0], b[1], 0.24, zBot, zTopCur, [0.45, 0.44, 0.40], 2);
+}
+}
+}
+if (tFill > 0.92) {
+const padCol = tLand > 0.25 ? [0.27, 0.56, 0.30] : [0.85, 0.40, 0.18];
+let cu = 0, cv = 0;
+for (let k = 0; k < pp.length; k++) { cu += pp[k][0]; cv += pp[k][1]; }
+cu /= pp.length; cv /= pp.length;
+const cxy = uvToXY(cu, cv);
+for (let k = 0; k < pp.length; k++) {
+const p1 = uvToXY(pp[k][0], pp[k][1]), p2 = uvToXY(pp[(k + 1) % pp.length][0], pp[(k + 1) % pp.length][1]);
+if (xrayCut && pp[k][0] <= cutU && pp[(k + 1) % pp.length][0] <= cutU) continue;
+pushTri([cxy[0], cxy[1], tz + 0.05], [p1[0], p1[1], tz + 0.05], [p2[0], p2[1], tz + 0.05], [0, 0, 1], padCol, 2);
+}
+}
+} else for (let i = 0; i < mode.pads.length; i++) {
+const pd = mode.pads[i];
+const pu0 = pd[0], pu1 = pd[1], pv0 = pd[2], pv1 = pd[3], tz = pd[4];
+if (wallMode === "post") {
+const zRimBase = stage < 1.05 ? tz - 0.12 : tz - 0.04;
+const zCurbTop = zRimBase + 0.22 * tWall;
+const curbCol = [0.84, 0.28, 0.16];
+pushBoxUV(pu0 - 0.12, pu1 + 0.12, pv1 - 0.11, pv1 + 0.11, zRimBase, zCurbTop, curbCol, 2);
+pushBoxUV(pu0 - 0.11, pu0 + 0.11, pv0, pv1, zRimBase, zCurbTop, curbCol, 2);
+pushBoxUV(pu1 - 0.11, pu1 + 0.11, pv0, pv1, zRimBase, zCurbTop, curbCol, 2);
+const postTop = zCurbTop + 1.02 * tWall;
+const postCol = [0.97, 0.98, 1.0];
+const cableCol = [0.85, 0.89, 0.94];
+for (let bu = pu0; bu <= pu1 + 0.05; bu += 2.0) {
+const cu = Math.min(pu1, bu);
+pushBoxUV(cu - 0.10, cu + 0.10, pv1 - 0.10, pv1 + 0.10, zCurbTop, postTop, postCol, 2);
+}
+for (let bv = pv0 + 2.0; bv < pv1 - 0.4; bv += 2.0) {
+pushBoxUV(pu0 - 0.10, pu0 + 0.10, bv - 0.10, bv + 0.10, zCurbTop, postTop, postCol, 2);
+pushBoxUV(pu1 - 0.10, pu1 + 0.10, bv - 0.10, bv + 0.10, zCurbTop, postTop, postCol, 2);
+}
+if (tWall > 0.5) {
+for (const ch of [0.42, 0.76]) {
+const zc = zCurbTop + ch * tWall;
+pushBoxUV(pu0, pu1, pv1 - 0.02, pv1 + 0.02, zc - 0.018, zc + 0.018, cableCol, 2);
+pushBoxUV(pu0 - 0.02, pu0 + 0.02, pv0, pv1, zc - 0.018, zc + 0.018, cableCol, 2);
+pushBoxUV(pu1 - 0.02, pu1 + 0.02, pv0, pv1, zc - 0.018, zc + 0.018, cableCol, 2);
+}
+}
+} else {
+const zBot = tz - 3.6;
+const zTopCur = zBot + tWall * (tz - 0.02 - zBot);
+if (wallMode === "brick") {
+const bCol = [0.78, 0.25, 0.16];
+const pilCol = [0.60, 0.17, 0.11];
+const capCol = [0.76, 0.78, 0.80];
+const zWallTop = Math.max(zBot + 0.1, zTopCur - 0.12);
+pushBoxUV(pu0 - 0.22, pu1 + 0.22, pv1 - 0.02, pv1 + 0.22, zBot, zWallTop, bCol, 2);
+pushBoxUV(pu0 - 0.22, pu0 + 0.02, pv0, pv1, zBot, zWallTop, bCol, 2);
+pushBoxUV(pu1 - 0.02, pu1 + 0.22, pv0, pv1, zBot, zWallTop, bCol, 2);
+if (tWall > 0.85) {
+pushBoxUV(pu0 - 0.24, pu1 + 0.24, pv1 - 0.03, pv1 + 0.24, zWallTop, zTopCur + 0.01, capCol, 2);
+pushBoxUV(pu0 - 0.24, pu0 + 0.03, pv0, pv1, zWallTop, zTopCur + 0.01, capCol, 2);
+pushBoxUV(pu1 - 0.03, pu1 + 0.24, pv0, pv1, zWallTop, zTopCur + 0.01, capCol, 2);
+}
+for (let bu = pu0; bu <= pu1 + 0.05; bu += 2.8) {
+const cu = Math.min(pu1, bu);
+pushBoxUV(cu - 0.18, cu + 0.18, pv1 - 0.06, pv1 + 0.36, zBot, zTopCur + 0.02, pilCol, 2);
+}
+for (let bv = pv0 + 2.8; bv < pv1 - 0.6; bv += 2.8) {
+pushBoxUV(pu0 - 0.36, pu0 + 0.06, bv - 0.18, bv + 0.18, zBot, zTopCur + 0.02, pilCol, 2);
+pushBoxUV(pu1 - 0.06, pu1 + 0.36, bv - 0.18, bv + 0.18, zBot, zTopCur + 0.02, pilCol, 2);
+}
+} else {
+const wCol = [0.45, 0.44, 0.40];
+pushBoxUV(pu0 - 0.35, pu1 + 0.35, pv1 - 0.05, pv1 + 0.45, zBot, zTopCur, wCol, 2);
+pushBoxUV(pu0 - 0.35, pu0 + 0.05, pv0, pv1, zBot, zTopCur, wCol, 2);
+pushBoxUV(pu1 - 0.05, pu1 + 0.35, pv0, pv1, zBot, zTopCur, wCol, 2);
+}
+const pipeOutV = wallMode === "brick" ? pv1 + 0.48 : pv1 + 0.72;
+for (let wu = pu0 + 1.0; wu <= pu1 - 1.0; wu += 2.0) {
+const wxy = uvToXY(wu, pv1 + 0.25);
+const wz = Math.min(tz - 0.45, naturalZ(wxy[0], wxy[1]) + 0.32);
+if (zTopCur > wz + 0.15) {
+pushBoxUV(wu - 0.09, wu + 0.09, pv1 + 0.20, pipeOutV, wz - 0.09, wz + 0.09, [0.96, 0.48, 0.12], 2);
+}
+}
+}
+if (tFill > 0.92) {
+const padCol = tLand > 0.25 ? [0.27, 0.56, 0.30] : [0.85, 0.40, 0.18];
+pushBoxUV(pu0, pu1, pv0, pv1, tz - 0.04, tz + 0.05, padCol, 2);
+}
+}
+}
+if (tInfra > 0.05) {
+if (mode.pool) {
+const pl = mode.pool;
+pushBoxUV(pl[0], pl[1], pl[2], pl[3], pl[4] - 0.25, pl[4] + 0.08, [0.07, 0.72, 0.95], 1);
+}
+if (mode.tea_piazza) {
+const tp = mode.tea_piazza;
+const hw = tp[2] * 0.5 * tInfra, hd = tp[3] * 0.5 * tInfra, tz = tp[4], rin = (tp[5] || 1.2) * tInfra;
+const tAng = tp[6] ? ((29.06 - tp[6]) * Math.PI) / 180.0 : 0.0;
+const tCos = Math.cos(tAng), tSin = Math.sin(tAng), cxy = uvToXY(tp[0], tp[1]);
+function pushTeaBox(lx0, lx1, ly0, ly1, z0, z1, rgb, k) {
+if (!tp[6]) { pushBoxUV(tp[0] + lx0, tp[0] + lx1, tp[1] + ly0, tp[1] + ly1, z0, z1, rgb, k); return; }
+function rt(lx, ly) {
+const xy = uvToXY(tp[0] + lx, tp[1] + ly);
+const dx = xy[0] - cxy[0], dy = xy[1] - cxy[1];
+return [cxy[0] + dx * tCos - dy * tSin, cxy[1] + dx * tSin + dy * tCos];
+}
+const q0 = rt(lx0, ly0), q1 = rt(lx1, ly0), q2 = rt(lx1, ly1), q3 = rt(lx0, ly1);
+if (xrayCut && toUV(q0[0], q0[1])[0] <= cutU && toUV(q1[0], q1[1])[0] <= cutU) return;
+const b0 = [q0[0], q0[1], z0], b1 = [q1[0], q1[1], z0], b2 = [q2[0], q2[1], z0], b3 = [q3[0], q3[1], z0];
+const t0 = [q0[0], q0[1], z1], t1 = [q1[0], q1[1], z1], t2 = [q2[0], q2[1], z1], t3 = [q3[0], q3[1], z1];
+function fc(p1, p2, p3, p4) {
+const ux = p2[0] - p1[0], uy = p2[1] - p1[1], uz = p2[2] - p1[2];
+const vx = p4[0] - p1[0], vy = p4[1] - p1[1], vz = p4[2] - p1[2];
+const cx = uy * vz - uz * vy, cy = uz * vx - ux * vz, cz = ux * vy - uy * vx, cl = Math.hypot(cx, cy, cz) || 1;
+pushTri(p1, p2, p3, [cx / cl, cy / cl, cz / cl], rgb, k);
+pushTri(p1, p3, p4, [cx / cl, cy / cl, cz / cl], rgb, k);
+}
+fc(t0, t1, t2, t3); fc(b0, b1, t1, t0); fc(b1, b2, t2, t1); fc(b2, b3, t3, t2); fc(b3, b0, t0, t3);
+}
+pushTeaBox(-hw - 0.22, hw + 0.22, -hd - 0.15, hd + 0.22, tz - 1.35, tz + 0.02, [0.42, 0.41, 0.38], 2);
+pushTeaBox(-hw, hw, -hd, hd, tz + 0.02, tz + 0.10, [0.87, 0.79, 0.63], 2);
+if (tLand > 0.25) {
+const hc = [0.11, 0.46, 0.21];
+pushTeaBox(-hw + 0.12, -1.2, hd - 0.46, hd - 0.08, tz + 0.10, tz + 0.52, hc, 3);
+pushTeaBox(1.2, hw - 0.12, hd - 0.46, hd - 0.08, tz + 0.10, tz + 0.52, hc, 3);
+pushTeaBox(-hw + 0.08, -hw + 0.46, -hd + 0.15, -1.0, tz + 0.10, tz + 0.52, hc, 3);
+pushTeaBox(-hw + 0.08, -hw + 0.46, 1.0, hd - 0.15, tz + 0.10, tz + 0.52, hc, 3);
+pushTeaBox(hw - 0.46, hw - 0.08, -hd + 0.15, -1.0, tz + 0.10, tz + 0.52, hc, 3);
+pushTeaBox(hw - 0.46, hw - 0.08, 1.0, hd - 0.15, tz + 0.10, tz + 0.52, hc, 3);
+pushTeaBox(-4.1, -2.3, -0.35, 0.35, tz + 0.10, tz + 0.54, [0.48, 0.28, 0.14], 2);
+pushTeaBox(2.3, 4.1, -0.35, 0.35, tz + 0.10, tz + 0.54, [0.48, 0.28, 0.14], 2);
+}
+const segs = 20;
+for (let s = 0; s < segs; s++) {
+const a0 = (s / segs) * Math.PI * 2, a1 = ((s + 1) / segs) * Math.PI * 2;
+const p0 = [cxy[0] + Math.cos(a0) * rin, cxy[1] + Math.sin(a0) * rin, tz + 0.12];
+const p1 = [cxy[0] + Math.cos(a1) * rin, cxy[1] + Math.sin(a1) * rin, tz + 0.12];
+if (xrayCut && toUV(p0[0], p0[1])[0] < cutU && toUV(p1[0], p1[1])[0] < cutU) continue;
+pushTri([cxy[0], cxy[1], tz + 0.12], p0, p1, [0, 0, 1], [0.96, 0.78, 0.25], 2);
+const f0 = [cxy[0] + Math.cos(a0) * (rin * 0.48), cxy[1] + Math.sin(a0) * (rin * 0.48), tz + 0.56];
+const f1 = [cxy[0] + Math.cos(a1) * (rin * 0.48), cxy[1] + Math.sin(a1) * (rin * 0.48), tz + 0.56];
+pushTri([cxy[0], cxy[1], tz + 0.58], f0, f1, [0, 0, 1], [0.98, 0.58, 0.16], 2);
+}
+if (tLand > 0.25) {
+for (let ks = 1; ks <= 9; ks++) {
+const ts = ks / 9.5;
+const su = tp[0] + (-4.8 - tp[0]) * Math.pow(ts, 1.15);
+const sv = (tp[1] + hd + 0.6) + (42.8 - (tp[1] + hd + 0.6)) * ts;
+const sxy = uvToXY(su, sv);
+if (ptInPoly(sxy[0], sxy[1], PARCEL_POLY)) {
+const sz = stageZ(sxy[0], sxy[1], mode, stage, wallMode);
+pushBoxUV(su - 0.52, su + 0.52, sv - 0.36, sv + 0.36, sz + 0.04, sz + 0.22, [0.92, 0.86, 0.72], 2);
+}
+}
+}
+}
+for (let i = 0; i < mode.parking.length; i++) {
+const pk = mode.parking[i];
+const pu0 = pk[0], pu1 = pk[1], pv0 = pk[2], pv1 = pk[3], pz = pk[5];
+const zTop = pz + 0.06;
+pushBoxUV(pu0 - 0.18, pu1 + 0.18, pv0, pv1 + 0.18, pz - 2.1, zTop - 0.06, [0.44, 0.43, 0.39], 2);
+pushBoxUV(pu0, pu1, pv0, pv1, zTop - 0.06, zTop, [0.52, 0.57, 0.66], 2);
+const lineCol = [0.98, 0.80, 0.18];
+pushBoxUV(pu0 + 0.08, pu0 + 0.22, pv0 + 0.15, pv1 - 0.12, zTop, zTop + 0.03, lineCol, 2);
+pushBoxUV(pu1 - 0.22, pu1 - 0.08, pv0 + 0.15, pv1 - 0.12, zTop, zTop + 0.03, lineCol, 2);
+pushBoxUV(pu0 + 0.08, pu1 - 0.08, pv1 - 0.24, pv1 - 0.08, zTop, zTop + 0.16, [0.95, 0.62, 0.12], 2);
+const bayW = pu1 - pu0;
+const nCars = bayW >= 4.7 ? 2 : 1;
+if (nCars === 2) {
+const midBayU = (pu0 + pu1) * 0.5;
+pushBoxUV(midBayU - 0.06, midBayU + 0.06, pv0 + 0.25, pv1 - 0.35, zTop, zTop + 0.03, lineCol, 2);
+}
+const cv = (pv0 + pv1) * 0.5;
+for (let cIdx = 0; cIdx < nCars; cIdx++) {
+const cu = nCars === 2 ? pu0 + bayW * (0.26 + 0.48 * cIdx) : (pu0 + pu1) * 0.5;
+if (tHouse > 0.2) {
+pushBoxUV(cu - 0.92, cu + 0.92, cv - 2.05, cv + 2.05, zTop + 0.16, zTop + 0.16 + 0.82 * tHouse, [0.92, 0.94, 0.97], 2);
+pushBoxUV(cu - 0.80, cu + 0.80, cv - 1.05, cv + 1.15, zTop + 0.98 * tHouse, zTop + 1.52 * tHouse, [0.18, 0.25, 0.34], 2);
+} else {
+pushBoxUV(cu - 0.88, cu + 0.88, cv - 1.95, cv + 1.95, zTop, zTop + 0.025, [0.36, 0.44, 0.54], 2);
+}
+}
+}
+if (mode.in_yard_ramp) {
+const rp = mode.in_yard_ramp;
+const zPad = mode.pads[0][4];
+for (let rs = 0; rs < 6; rs++) {
+const t0 = rs / 6, t1 = (rs + 1) / 6;
+const rv0 = rp[2] + (rp[3] - rp[2]) * t0;
+const rv1 = rp[2] + (rp[3] - rp[2]) * t1;
+const rz = 0.02 + (zPad + 0.06 - 0.02) * ((t0 + t1) * 0.5);
+pushBoxUV(rp[0], rp[1], rv0, rv1, rz - 0.12, rz + 0.04, [0.58, 0.63, 0.70], 2);
+}
+if (tHouse > 0.2) {
+pushBoxUV(4.2, 6.05, 7.2, 11.3, zPad + 0.12, zPad + 0.12 + 0.82 * tHouse, [0.92, 0.94, 0.97], 2);
+pushBoxUV(4.32, 5.93, 8.2, 10.4, zPad + 0.94 * tHouse, zPad + 1.48 * tHouse, [0.18, 0.25, 0.34], 2);
+pushBoxUV(24.5, 28.6, 0.45, 2.30, 0.12, 0.12 + 0.82 * tHouse, [0.92, 0.94, 0.97], 2);
+pushBoxUV(25.5, 27.7, 0.57, 2.18, 0.94 * tHouse, 1.48 * tHouse, [0.18, 0.25, 0.34], 2);
+}
+}
+if (mode.privacy_wall) {
+const pw = mode.privacy_wall;
+const midU = (pw[0] + pw[1]) * 0.5;
+const wh = -0.2 + (pw[4] + 0.2) * tInfra;
+pushBoxUV(pw[0], midU - 2.2, pw[2], pw[3], -0.2, wh, [0.55, 0.51, 0.44], 2);
+pushBoxUV(midU + 2.2, pw[1], pw[2], pw[3], -0.2, wh, [0.55, 0.51, 0.44], 2);
+pushBoxUV(midU - 2.5, midU - 1.9, pw[2] - 0.15, pw[3] + 0.15, -0.2, wh + 0.5 * tInfra, [0.88, 0.70, 0.26], 2);
+pushBoxUV(midU + 1.9, midU + 2.5, pw[2] - 0.15, pw[3] + 0.15, -0.2, wh + 0.5 * tInfra, [0.88, 0.70, 0.26], 2);
+}
+if (mode.stair) {
+const st = mode.stair;
+const zTop = mode.pads[0][4];
+const xySt = uvToXY((st[0] + st[1]) * 0.5, st[3]);
+const zBot = naturalZ(xySt[0], xySt[1]);
+for (let k = 0; k < 5; k++) {
+const t0 = k / 5, t1 = (k + 1) / 5;
+const sv0 = st[2] + (st[3] - st[2]) * t0;
+const sv1 = st[2] + (st[3] - st[2]) * t1;
+const sz = zTop + (zBot - zTop) * t0;
+if (mode.base_az_deg) {
+const sa = ((29.06 - mode.base_az_deg) * Math.PI) / 180.0;
+const smu = (st[0] + st[1]) * 0.5, smv = (sv0 + sv1) * 0.5;
+pushSegBoxUV(smu - 2.0 * Math.cos(sa), smv - 2.0 * Math.sin(sa), smu + 2.0 * Math.cos(sa), smv + 2.0 * Math.sin(sa), 0.22, sz - 0.4, sz + 0.18, [0.88, 0.74, 0.38], 2);
+} else {
+pushBoxUV(st[0], st[1], sv0, sv1, sz - 0.4, sz + 0.18, [0.88, 0.74, 0.38], 2);
+}
+}
+}
+const pxy = mode.path_xy || (mode.path_uv || []).map((p) => uvToXY(p[0], p[1]));
+const pathLimit = Math.max(1, Math.floor((pxy.length - 1) * tInfra));
+for (let i = 0; i < pathLimit; i++) {
+const a = pxy[i], b = pxy[i + 1];
+if (xrayCut && toUV(a[0], a[1])[0] < cutU && toUV(b[0], b[1])[0] < cutU) continue;
+const ddx = b[0] - a[0], ddy = b[1] - a[1], ln = Math.hypot(ddx, ddy) || 1;
+const nx = (-ddy / ln) * 0.72, ny = (ddx / ln) * 0.72;
+const za = stageZ(a[0], a[1], mode, stage) + 0.24, zb = stageZ(b[0], b[1], mode, stage) + 0.24;
+pushTri([a[0] - nx, a[1] - ny, za], [b[0] - nx, b[1] - ny, zb], [b[0] + nx, b[1] + ny, zb], [0, 0, 1], [0.92, 0.75, 0.32], 2);
+pushTri([a[0] - nx, a[1] - ny, za], [b[0] + nx, b[1] + ny, zb], [a[0] + nx, a[1] + ny, za], [0, 0, 1], [0.92, 0.75, 0.32], 2);
+}
+}
+const pdMain = mode.pads[0];
+const padMidU = (pdMain[0] + pdMain[1]) * 0.5, padMidV = (pdMain[2] + pdMain[3]) * 0.5;
+const padW = pdMain[1] - pdMain[0], padD = pdMain[3] - pdMain[2];
+const luopanR = Math.max(2.8, Math.min(4.75, Math.min(padW, padD) * 0.42));
+const fsBoxW = luopanR * 1.36;
+const fsBoxD = luopanR * 1.08;
+const baseZ = (mode.skydeck && !fengShui ? mode.skydeck.slab_z : pdMain[4]) + 0.06;
+let rMinU = 999, rMaxU = -999, rMinV = 999, rMaxV = -999, maxRoofH = 0;
+for (let i = 0; i < mode.rooms.length; i++) {
+const rm = mode.rooms[i];
+rMinU = Math.min(rMinU, rm[0]); rMaxU = Math.max(rMaxU, rm[1]);
+rMinV = Math.min(rMinV, rm[2]); rMaxV = Math.max(rMaxV, rm[3]);
+maxRoofH = Math.max(maxRoofH, rm[6]);
+}
+const cuVilla = (rMinU + rMaxU) * 0.5, cvVilla = (rMinV + rMaxV) * 0.5;
+const hPivU = fengShui ? padMidU : (mode.base_az_deg ? cuVilla : padMidU);
+const hPivV = fengShui ? padMidV : (mode.base_az_deg ? cvVilla : padMidV);
+const hPivXY = uvToXY(hPivU, hPivV);
+const fsAng = fengShui ? ((29.06 - fengShuiDeg) * Math.PI) / 180.0 : (mode.base_az_deg ? ((29.06 - mode.base_az_deg) * Math.PI) / 180.0 : 0.0);
+const fsCos = Math.cos(fsAng), fsSin = Math.sin(fsAng);
+const rawSpanU = Math.max(1.0, rMaxU - rMinU + 0.9), rawSpanV = Math.max(1.0, rMaxV - rMinV + 0.9);
+const fsScaleU = fsBoxW / rawSpanU, fsScaleV = fsBoxD / rawSpanV;
+function pushRotLocalBox(lx0, lx1, ly0, ly1, z0, z1, rgb, k) {
+function rotLocal(lx, ly) {
+const xy = uvToXY(hPivU + lx, hPivV + ly);
+const dx = xy[0] - hPivXY[0], dy = xy[1] - hPivXY[1];
+return [hPivXY[0] + dx * fsCos - dy * fsSin, hPivXY[1] + dx * fsSin + dy * fsCos];
+}
+const p00 = rotLocal(lx0, ly0), p10 = rotLocal(lx1, ly0), p11 = rotLocal(lx1, ly1), p01 = rotLocal(lx0, ly1);
+if (xrayCut && !fengShui && toUV(p00[0], p00[1])[0] <= cutU && toUV(p10[0], p10[1])[0] <= cutU) return;
+const b00 = [p00[0], p00[1], z0], b10 = [p10[0], p10[1], z0], b11 = [p11[0], p11[1], z0], b01 = [p01[0], p01[1], z0];
+const t00 = [p00[0], p00[1], z1], t10 = [p10[0], p10[1], z1], t11 = [p11[0], p11[1], z1], t01 = [p01[0], p01[1], z1];
+function face(p1, p2, p3, p4) {
+const ux = p2[0] - p1[0], uy = p2[1] - p1[1], uz = p2[2] - p1[2];
+const vx = p4[0] - p1[0], vy = p4[1] - p1[1], vz = p4[2] - p1[2];
+const nx = uy * vz - uz * vy, ny = uz * vx - ux * vz, nz = ux * vy - uy * vx;
+const ln = Math.hypot(nx, ny, nz) || 1;
+const n = [nx / ln, ny / ln, nz / ln];
+pushTri(p1, p2, p3, n, rgb, k);
+pushTri(p1, p3, p4, n, rgb, k);
+}
+face(t00, t10, t11, t01);
+face(b00, b10, t10, t00);
+face(b10, b11, t11, t10);
+face(b11, b01, t01, t11);
+face(b01, b00, t00, t01);
+}
+function pushBoxHouseUV(u0, u1, v0, v1, z0, z1, rgb, k) {
+if (!fengShui && !mode.base_az_deg) {
+pushBoxUV(u0, u1, v0, v1, z0, z1, rgb, k);
+return;
+}
+const su = fengShui ? fsScaleU : 1.0, sv = fengShui ? fsScaleV : 1.0;
+pushRotLocalBox((u0 - cuVilla) * su, (u1 - cuVilla) * su, (v0 - cvVilla) * sv, (v1 - cvVilla) * sv, z0, z1, rgb, k);
+}
+if ((tLand > 0.05 || fengShui) && tHouse < 0.98) {
+const fz = stageZ(hPivXY[0], hPivXY[1], mode, stage, wallMode) + 0.06;
+if (fengShui) {
+const hw = fsBoxW * 0.5, hd = fsBoxD * 0.5, bw = 0.22;
+pushRotLocalBox(-hw, hw, -hd, hd, fz, fz + 0.025, [0.52, 0.24, 0.09], 2);
+pushRotLocalBox(-hw, hw, -hd, -hd + bw, fz, fz + 0.16, [1.0, 0.46, 0.08], 2);
+pushRotLocalBox(-hw, hw, hd - bw, hd, fz, fz + 0.16, [1.0, 0.46, 0.08], 2);
+pushRotLocalBox(-hw, -hw + bw, -hd, hd, fz, fz + 0.16, [1.0, 0.46, 0.08], 2);
+pushRotLocalBox(hw - bw, hw, -hd, hd, fz, fz + 0.16, [1.0, 0.46, 0.08], 2);
+pushRotLocalBox(-0.05, 0.05, -hd + bw, hd - bw, fz + 0.02, fz + 0.07, [0.96, 0.72, 0.22], 2);
+pushRotLocalBox(-hw + bw, hw - bw, -0.05, 0.05, fz + 0.02, fz + 0.07, [0.96, 0.72, 0.22], 2);
+pushRotLocalBox(-hw * 0.44, hw * 0.44, hd - 0.02, hd + 0.30, fz, fz + 0.19, [0.16, 0.92, 0.64], 2);
+pushRotLocalBox(-hw * 0.55, hw * 0.55, -hd - 0.14, -hd + 0.06, fz, fz + 0.26, [0.96, 0.62, 0.14], 2);
+} else {
+const tapeCol = [0.98, 0.82, 0.22];
+pushBoxHouseUV(rMinU, rMaxU, rMinV, rMinV + 0.22, fz, fz + 0.08, tapeCol, 2);
+pushBoxHouseUV(rMinU, rMaxU, rMaxV - 0.22, rMaxV, fz, fz + 0.08, tapeCol, 2);
+pushBoxHouseUV(rMinU, rMinU + 0.22, rMinV, rMaxV, fz, fz + 0.08, tapeCol, 2);
+pushBoxHouseUV(rMaxU - 0.22, rMaxU, rMinV, rMaxV, fz, fz + 0.08, tapeCol, 2);
+}
+}
+if (tLand > 0.2) {
+const pxy = mode.path_xy || (mode.path_uv || []).map((p) => uvToXY(p[0], p[1]));
+const stepLamp = Math.max(1, Math.floor(pxy.length / 10));
+for (let li = 4; li < pxy.length - 4; li += stepLamp) {
+const lp = pxy[li];
+const luv = toUV(lp[0], lp[1]);
+const lz = stageZ(lp[0], lp[1], mode, stage, wallMode);
+pushBoxUV(luv[0] - 0.12, luv[0] + 0.12, luv[1] - 0.12, luv[1] + 0.12, lz, lz + 0.75 * tLand, [0.99, 0.86, 0.42], 2);
+}
+}
+if (tHouse > 0.02) {
+if (mode.skydeck && !fengShui) {
+const sd = mode.skydeck;
+pushBoxUV(sd.u0 + 0.6, sd.u1 - 0.6, sd.v0 + 0.1, sd.v1 + 1.8, sd.cellar_z - 0.3, sd.cellar_z + 0.05, [0.84, 0.77, 0.63], 2);
+pushBoxUV(sd.u0 + 1.2, sd.u1 - 1.2, sd.v0 + 0.1, sd.v1 - 0.6, sd.cellar_z + 0.05, sd.slab_z - 0.28, [0.44, 0.42, 0.39], 2);
+pushBoxUV(sd.u0 + 2.0, sd.u1 - 2.0, sd.v1 - 0.65, sd.v1 - 0.50, sd.cellar_z + 0.25, sd.slab_z - 0.45, [1.0, 0.78, 0.32], 2);
+pushBoxUV(sd.u0, sd.u1, 1.8, sd.v1, sd.slab_z - 0.26, sd.slab_z + 0.06, [0.88, 0.83, 0.72], 2);
+pushBoxUV(sd.u0 - 0.05, sd.u1 + 0.05, sd.v1 - 0.22, sd.v1 + 0.05, sd.slab_z - 0.32, sd.slab_z + 0.10, [0.14, 0.17, 0.22], 2);
+for (let k = 0; k < 6; k++) {
+const cu = sd.u0 + 0.4 + k * ((sd.u1 - sd.u0 - 0.8) / 5.0);
+pushBoxUV(cu - 0.22, cu + 0.22, sd.v1 - 0.45, sd.v1 - 0.05, sd.cellar_z - 0.3, sd.slab_z - 0.26, [0.13, 0.16, 0.20], 2);
+}
+}
+const zHouseScale = fengShui ? 0.72 : 1.0;
+for (let i = 0; i < mode.rooms.length; i++) {
+const rm = mode.rooms[i];
+const h = rm[6] * tHouse * zHouseScale;
+const c = hexRgb(rm[5]);
+const isTerrace = rm[4].includes("Hiên") || rm[4].includes("Ban Công") || rm[4].includes("Sân Trà");
+if (isTerrace) {
+pushBoxHouseUV(rm[0], rm[1], rm[2], rm[3], baseZ, baseZ + 0.22 * tHouse, c, 2);
+if (tHouse > 0.6) {
+pushBoxHouseUV(rm[0] - 0.3, rm[1] + 0.3, rm[2], rm[3] + 0.45, baseZ + 3.45 * tHouse, baseZ + 3.72 * tHouse, [0.36, 0.27, 0.18], 2);
+}
+} else {
+pushBoxHouseUV(rm[0] + 0.08, rm[1] - 0.08, rm[2] + 0.08, rm[3] - 0.08, baseZ, baseZ + Math.max(0.2, h - 0.35), [0.96, 0.93, 0.84], 2);
+pushBoxHouseUV(rm[0] - 0.45, rm[1] + 0.45, rm[2] - 0.45, rm[3] + 0.45, baseZ + Math.max(0.2, h - 0.35), baseZ + h + 0.08, [0.32, 0.24, 0.17], 2);
+if (h > 1.4) {
+pushBoxHouseUV(rm[0] + 0.35, rm[1] - 0.35, rm[3] - 0.12, rm[3] + 0.05, baseZ + 0.4, baseZ + h - 0.5, [0.99, 0.85, 0.45], 2);
+}
+}
+}
+}
+if (compareSunken) {
+const gMidU = M.road_len * 0.5 - 0.5;
+pushBoxUV(gMidU - 7.5, gMidU + 7.5, 16.0, 23.0, -4.60, -0.35, [0.85, 0.22, 0.20], 2);
+pushBoxUV(gMidU - 8.0, gMidU + 8.0, 15.6, 23.4, -0.35, -0.05, [0.98, 0.35, 0.30], 2);
+}
+for (let i = 0; i < PARCEL_POLY.length; i++) {
+const a = PARCEL_POLY[i], b = PARCEL_POLY[(i + 1) % PARCEL_POLY.length];
+if (xrayCut && toUV(a[0], a[1])[0] < cutU && toUV(b[0], b[1])[0] < cutU) continue;
+const ddx = b[0] - a[0], ddy = b[1] - a[1], ln = Math.hypot(ddx, ddy) || 1;
+const nx = (-ddy / ln) * 0.16, ny = (ddx / ln) * 0.16;
+const za = naturalZ(a[0], a[1]) + 0.18, zb = naturalZ(b[0], b[1]) + 0.18;
+pushTri([a[0] - nx, a[1] - ny, za], [b[0] - nx, b[1] - ny, zb], [b[0] + nx, b[1] + ny, zb], [0, 0, 1], [0.98, 0.84, 0.24], 2);
+pushTri([a[0] - nx, a[1] - ny, za], [b[0] + nx, b[1] + ny, zb], [a[0] + nx, a[1] + ny, za], [0, 0, 1], [0.98, 0.84, 0.24], 2);
+pushBoxUV(toUV(a[0], a[1])[0] - 0.14, toUV(a[0], a[1])[0] + 0.14, toUV(a[0], a[1])[1] - 0.14, toUV(a[0], a[1])[1] + 0.14, za - 0.2, za + 1.05, [0.96, 0.78, 0.22], 2);
+}
+if (showTrees && tLand > 0.05) {
+const treeSpecs = [
+{ u: 2.5, v: 3.8, h: 5.2, r: 1.5, c: [0.96, 0.78, 0.14] },
+{ u: 5.2, v: 9.2, h: 6.0, r: 1.8, c: [0.94, 0.74, 0.14] },
+{ u: 3.5, v: 15.5, h: 5.8, r: 1.8, c: [0.95, 0.76, 0.15] },
+{ u: -3.5, v: 21.5, h: 5.6, r: 1.8, c: [0.94, 0.74, 0.14] },
+{ u: 34.8, v: 4.5, h: 5.2, r: 1.6, c: [0.95, 0.76, 0.15] },
+{ u: 32.5, v: 15.5, h: 5.2, r: 1.6, c: [0.14, 0.48, 0.22] },
+{ u: 7.5, v: 21.5, h: 4.2, r: 1.7, c: [0.16, 0.54, 0.25] },
+{ u: 1.5, v: 27.5, h: 4.3, r: 1.7, c: [0.18, 0.56, 0.26] },
+{ u: -6.5, v: 31.0, h: 4.4, r: 1.8, c: [0.16, 0.54, 0.25] },
+{ u: 25.5, v: 21.0, h: 4.2, r: 1.7, c: [0.16, 0.54, 0.25] },
+{ u: 19.5, v: 26.5, h: 4.3, r: 1.7, c: [0.18, 0.56, 0.26] },
+{ u: 11.5, v: 32.0, h: 4.2, r: 1.7, c: [0.16, 0.54, 0.25] },
+{ u: -13.5, v: 30.0, h: 5.4, r: 1.7, c: [0.22, 0.64, 0.28] },
+{ u: -15.5, v: 39.0, h: 5.8, r: 1.8, c: [0.22, 0.64, 0.28] },
+{ u: -9.5, v: 43.2, h: 5.2, r: 1.6, c: [0.22, 0.64, 0.28] },
+{ u: -2.0, v: 44.2, h: 5.2, r: 1.6, c: [0.22, 0.64, 0.28] },
+{ u: 5.5, v: 38.0, h: 5.2, r: 1.6, c: [0.22, 0.64, 0.28] },
+{ u: 14.5, v: 30.2, h: 5.0, r: 1.6, c: [0.22, 0.64, 0.28] },
+];
+for (let t = 0; t < treeSpecs.length; t++) {
+const tr = treeSpecs[t];
+if (xrayCut && tr.u < cutU) continue;
+let blocked = false;
+for (let pi = 0; pi < mode.parking.length; pi++) {
+const pk = mode.parking[pi];
+if (tr.u >= pk[0] - 1.3 && tr.u <= pk[1] + 1.3 && tr.v <= pk[3] + 1.3) blocked = true;
+}
+for (let di = 0; di < mode.pads.length; di++) {
+const pd = mode.pads[di];
+if (tr.u >= pd[0] - 1.0 && tr.u <= pd[1] + 1.0 && tr.v >= pd[2] - 1.0 && tr.v <= pd[3] + 1.0) blocked = true;
+}
+if (mode.poly_pad && polyBlendUV(tr.u, tr.v, mode.poly_pad, 1.2) > 0.05) blocked = true;
+if (mode.tea_piazza && Math.abs(tr.u - mode.tea_piazza[0]) < mode.tea_piazza[2] * 0.5 + 1.2 && Math.abs(tr.v - mode.tea_piazza[1]) < mode.tea_piazza[3] * 0.5 + 1.2) blocked = true;
+if (blocked) continue;
+const xy = uvToXY(tr.u, tr.v);
+if (!ptInPoly(xy[0], xy[1], PARCEL_POLY)) continue;
+const z0 = stageZ(xy[0], xy[1], mode, stage);
+const th = tr.h * tLand;
+const trRad = tr.r * (0.35 + 0.65 * tLand);
+const tu = tr.u, tv = tr.v;
+pushBoxRawUV(tu - 0.18, tu + 0.18, tv - 0.18, tv + 0.18, z0, z0 + th * 0.45, [0.36, 0.22, 0.12], 3);
+const layers = 2;
+for (let ly = 0; ly < layers; ly++) {
+const zb = z0 + th * (0.35 + ly * 0.26);
+const zt = zb + th * 0.46;
+const rad = trRad * (1.0 - ly * 0.28);
+const segs = 7;
+for (let s = 0; s < segs; s++) {
+const a0 = (s / segs) * Math.PI * 2;
+const a1 = ((s + 1) / segs) * Math.PI * 2;
+const p0 = [xy[0] + Math.cos(a0) * rad, xy[1] + Math.sin(a0) * rad, zb];
+const p1 = [xy[0] + Math.cos(a1) * rad, xy[1] + Math.sin(a1) * rad, zb];
+const top = [xy[0], xy[1], zt];
+const mx = (p0[0] + p1[0]) * 0.5 - xy[0], my = (p0[1] + p1[1]) * 0.5 - xy[1];
+const ln = Math.hypot(mx, my, rad * 0.7) || 1;
+pushTri(p0, p1, top, [mx / ln, my / ln, (rad * 0.7) / ln], tr.c, 3);
+}
+}
+}
+}
+return {
+pos: new Float32Array(pos),
+norm: new Float32Array(norm),
+col: new Float32Array(col),
+kind: new Float32Array(kind),
+vertCount: pos.length / 3,
+};
+}
+function createWebGL2Renderer(canvas) {
+const gl = canvas.getContext("webgl2", { antialias: true, powerPreference: "high-performance", alpha: false });
+if (!gl) return null;
+const shVS = `#version 300 es
+in vec3 aPos;
+uniform mat4 uLightVP;
+void main() { gl_Position = uLightVP * vec4(aPos, 1.0); }`;
+const shFS = `#version 300 es
+precision highp float;
+out vec4 fragColor;
+void main() { fragColor = vec4(1.0); }`;
+const mainVS = `#version 300 es
+in vec3 aPos;
+in vec3 aNorm;
+in vec3 aCol;
+in float aKind;
+uniform mat4 uVP;
+uniform mat4 uLightVP;
+out vec3 vPos;
+out vec3 vNorm;
+out vec3 vCol;
+out float vKind;
+out vec4 vShadowPos;
+void main() {
+vPos = aPos;
+vNorm = aNorm;
+vCol = aCol;
+vKind = aKind;
+vShadowPos = uLightVP * vec4(aPos, 1.0);
+gl_Position = uVP * vec4(aPos, 1.0);
+}`;
+const mainFS = `#version 300 es
+precision highp float;
+in vec3 vPos;
+in vec3 vNorm;
+in vec3 vCol;
+in float vKind;
+in vec4 vShadowPos;
+uniform vec3 uSunDir;
+uniform float uSunAlt;
+uniform float uTime;
+uniform sampler2D uShadowMap;
+out vec4 fragColor;
+float calcShadow(vec4 sp, float ndotl) {
+vec3 proj = sp.xyz / sp.w;
+proj = proj * 0.5 + 0.5;
+if (proj.z > 1.0 || proj.x < 0.0 || proj.x > 1.0 || proj.y < 0.0 || proj.y > 1.0) return 1.0;
+float bias = max(0.0045 * (1.0 - ndotl), 0.0014);
+float texel = 1.0 / 1024.0;
+float lit = 0.0;
+for (int x = -1; x <= 1; x++) {
+for (int y = -1; y <= 1; y++) {
+float d = texture(uShadowMap, proj.xy + vec2(float(x), float(y)) * texel).r;
+lit += (proj.z - bias <= d) ? 1.0 : 0.0;
+}
+}
+return lit / 9.0;
+}
+void main() {
+vec3 N = normalize(vNorm);
+vec3 L = normalize(uSunDir);
+float dayFactor = smoothstep(0.0, 12.0, uSunAlt);
+float ndotl = max(dot(N, L), 0.0);
+float shadow = (uSunAlt > 1.5) ? calcShadow(vShadowPos, ndotl) : 0.25;
+float warmFactor = smoothstep(32.0, 4.0, uSunAlt) * dayFactor;
+vec3 sunCol = mix(vec3(1.0, 0.97, 0.90), vec3(1.0, 0.72, 0.42), warmFactor);
+vec3 skyAmb = mix(vec3(0.08, 0.14, 0.22), vec3(0.28, 0.36, 0.42), dayFactor);
+vec3 gndAmb = vec3(0.08, 0.14, 0.11);
+float hemi = N.z * 0.5 + 0.5;
+vec3 ambient = mix(gndAmb, skyAmb, hemi) * 0.78;
+vec3 baseCol = vCol;
+if (vKind < 0.5) {
+float f1 = abs(fract(vPos.z) - 0.5);
+float w1 = fwidth(vPos.z) * 1.1;
+float c1 = 1.0 - smoothstep(0.0, max(w1, 0.025), 0.5 - f1);
+float f5 = abs(fract(vPos.z * 0.2) - 0.5);
+float w5 = fwidth(vPos.z * 0.2) * 1.2;
+float c5 = 1.0 - smoothstep(0.0, max(w5, 0.015), 0.5 - f5);
+baseCol = mix(baseCol, baseCol * 0.65 + vec3(0.18, 0.32, 0.22), c1 * 0.35);
+baseCol = mix(baseCol, vec3(0.95, 0.80, 0.30), c5 * 0.42);
+}
+if (vKind > 0.5 && vKind < 1.5) {
+float rip = sin(vPos.x * 1.8 + uTime * 2.4) * cos(vPos.y * 1.8 - uTime * 1.9);
+baseCol += vec3(0.05, 0.10, 0.14) * rip;
+}
+vec3 litCol = baseCol * (ambient + sunCol * ndotl * shadow * (0.95 * dayFactor + 0.12));
+if (vCol.r > 0.94 && vCol.g > 0.80 && vCol.b < 0.55 && vKind > 1.5 && vKind < 2.5) {
+litCol += vec3(0.55, 0.35, 0.08) * (1.0 - dayFactor * 0.65);
+}
+fragColor = vec4(pow(max(litCol, vec3(0.0)), vec3(1.0 / 1.08)), 1.0);
+}`;
+function compile(type, src) {
+const s = gl.createShader(type);
+gl.shaderSource(s, src);
+gl.compileShader(s);
+if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(s));
+return s;
+}
+function link(vs, fs) {
+const p = gl.createProgram();
+gl.attachShader(p, compile(gl.VERTEX_SHADER, vs));
+gl.attachShader(p, compile(gl.FRAGMENT_SHADER, fs));
+gl.linkProgram(p);
+if (!gl.getProgramParameter(p, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(p));
+return p;
+}
+let shProg, mainProg;
+try {
+shProg = link(shVS, shFS);
+mainProg = link(mainVS, mainFS);
+} catch (e) {
+return null;
+}
+const S_RES = 1024;
+const depthTex = gl.createTexture();
+gl.bindTexture(gl.TEXTURE_2D, depthTex);
+gl.texImage2D(gl.TEXTURE_2D, 0, gl.DEPTH_COMPONENT24, S_RES, S_RES, 0, gl.DEPTH_COMPONENT, gl.UNSIGNED_INT, null);
+gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.NEAREST);
+gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.NEAREST);
+gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+const fbo = gl.createFramebuffer();
+gl.bindFramebuffer(gl.FRAMEBUFFER, fbo);
+gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.DEPTH_ATTACHMENT, gl.TEXTURE_2D, depthTex, 0);
+gl.drawBuffers([gl.NONE]);
+gl.readBuffer(gl.NONE);
+if (gl.checkFramebufferStatus(gl.FRAMEBUFFER) !== gl.FRAMEBUFFER_COMPLETE) {
+gl.bindFramebuffer(gl.FRAMEBUFFER, null);
+return null;
+}
+gl.bindFramebuffer(gl.FRAMEBUFFER, null);
+const shVao = gl.createVertexArray();
+const mainVao = gl.createVertexArray();
+const bPos = gl.createBuffer(), bNorm = gl.createBuffer(), bCol = gl.createBuffer(), bKind = gl.createBuffer();
+let vertCount = 0;
+function uploadBuffers(mesh) {
+vertCount = mesh.vertCount;
+gl.bindBuffer(gl.ARRAY_BUFFER, bPos); gl.bufferData(gl.ARRAY_BUFFER, mesh.pos, gl.STATIC_DRAW);
+gl.bindBuffer(gl.ARRAY_BUFFER, bNorm); gl.bufferData(gl.ARRAY_BUFFER, mesh.norm, gl.STATIC_DRAW);
+gl.bindBuffer(gl.ARRAY_BUFFER, bCol); gl.bufferData(gl.ARRAY_BUFFER, mesh.col, gl.STATIC_DRAW);
+gl.bindBuffer(gl.ARRAY_BUFFER, bKind); gl.bufferData(gl.ARRAY_BUFFER, mesh.kind, gl.STATIC_DRAW);
+gl.bindVertexArray(shVao);
+const shPosLoc = gl.getAttribLocation(shProg, "aPos");
+if (shPosLoc >= 0) {
+gl.bindBuffer(gl.ARRAY_BUFFER, bPos);
+gl.enableVertexAttribArray(shPosLoc);
+gl.vertexAttribPointer(shPosLoc, 3, gl.FLOAT, false, 0, 0);
+}
+gl.bindVertexArray(mainVao);
+const bindAttr = (buf, name, size) => {
+const loc = gl.getAttribLocation(mainProg, name);
+if (loc >= 0) {
+gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+gl.enableVertexAttribArray(loc);
+gl.vertexAttribPointer(loc, size, gl.FLOAT, false, 0, 0);
+}
+};
+bindAttr(bPos, "aPos", 3);
+bindAttr(bNorm, "aNorm", 3);
+bindAttr(bCol, "aCol", 3);
+bindAttr(bKind, "aKind", 1);
+gl.bindVertexArray(null);
+}
+function render(vp, sun, timeSec, w, h) {
+const sv = sun.sunVec;
+const lEye = [sv[0] * 68, -2 + sv[1] * 68, -5 + Math.max(0.15, sv[2]) * 68];
+const lView = Mat4.lookAt(lEye, [0, -2, -5], [0, 0, 1]);
+const lProj = Mat4.ortho(-39, 39, -39, 39, 8, 150);
+const lightVP = Mat4.mul(lProj, lView);
+gl.enable(gl.DEPTH_TEST);
+gl.bindFramebuffer(gl.FRAMEBUFFER, fbo);
+gl.viewport(0, 0, S_RES, S_RES);
+gl.clear(gl.DEPTH_BUFFER_BIT);
+gl.enable(gl.POLYGON_OFFSET_FILL);
+gl.polygonOffset(2.0, 4.0);
+gl.useProgram(shProg);
+gl.uniformMatrix4fv(gl.getUniformLocation(shProg, "uLightVP"), false, lightVP);
+gl.bindVertexArray(shVao);
+gl.drawArrays(gl.TRIANGLES, 0, vertCount);
+gl.disable(gl.POLYGON_OFFSET_FILL);
+gl.bindFramebuffer(gl.FRAMEBUFFER, null);
+gl.viewport(0, 0, w, h);
+gl.clearColor(0.025, 0.088, 0.068, 1.0);
+gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
+gl.useProgram(mainProg);
+gl.uniformMatrix4fv(gl.getUniformLocation(mainProg, "uVP"), false, vp);
+gl.uniformMatrix4fv(gl.getUniformLocation(mainProg, "uLightVP"), false, lightVP);
+gl.uniform3f(gl.getUniformLocation(mainProg, "uSunDir"), sv[0], sv[1], sv[2]);
+gl.uniform1f(gl.getUniformLocation(mainProg, "uSunAlt"), sun.altDeg);
+gl.uniform1f(gl.getUniformLocation(mainProg, "uTime"), timeSec);
+gl.activeTexture(gl.TEXTURE0);
+gl.bindTexture(gl.TEXTURE_2D, depthTex);
+gl.uniform1i(gl.getUniformLocation(mainProg, "uShadowMap"), 0);
+gl.bindVertexArray(mainVao);
+gl.drawArrays(gl.TRIANGLES, 0, vertCount);
+gl.bindVertexArray(null);
+}
+return { kind: "WebGL2", uploadBuffers, render };
+}
+function createCanvasFallbackRenderer(canvas) {
+const ctx = canvas.getContext("2d");
+let tris = [];
+let shadowBoxes = [];
+function uploadBuffers(mesh, activeMode) {
+tris = [];
+shadowBoxes = [];
+const p = mesh.pos, n = mesh.norm, c = mesh.col;
+for (let i = 0; i < mesh.vertCount; i += 3) {
+const i3 = i * 3;
+const cx = (p[i3] + p[i3 + 3] + p[i3 + 6]) / 3;
+const cy = (p[i3 + 1] + p[i3 + 4] + p[i3 + 7]) / 3;
+const cz = (p[i3 + 2] + p[i3 + 5] + p[i3 + 8]) / 3;
+tris.push({
+a: [p[i3], p[i3 + 1], p[i3 + 2]],
+b: [p[i3 + 3], p[i3 + 4], p[i3 + 5]],
+c: [p[i3 + 6], p[i3 + 7], p[i3 + 8]],
+ctr: [cx, cy, cz],
+n: [n[i3], n[i3 + 1], n[i3 + 2]],
+col: [c[i3], c[i3 + 1], c[i3 + 2]],
+});
+}
+if (activeMode && activeMode.pads && activeMode.pads.length > 0) {
+const bz = activeMode.pads[0][4];
+activeMode.rooms.forEach((rm) => {
+if (!rm[4].includes("Sân Trà")) {
+shadowBoxes.push({ u0: rm[0], u1: rm[1], v0: rm[2], v1: rm[3], z0: bz, z1: bz + rm[6] });
+}
+});
+}
+}
+function render(vp, sun, _timeSec, w, h) {
+ctx.fillStyle = '#061611';
+ctx.fillRect(0, 0, w, h);
+const sv = sun.sunVec;
+const projected = [];
+for (let i = 0; i < tris.length; i++) {
+const t = tris[i];
+const pc = projectPoint(t.ctr, vp, w, h);
+if (!pc) continue;
+const pa = projectPoint(t.a, vp, w, h);
+const pb = projectPoint(t.b, vp, w, h);
+const pd = projectPoint(t.c, vp, w, h);
+if (!pa || !pb || !pd) continue;
+projected.push({ t, pa, pb, pd, depth: pc[2] });
+}
+projected.sort((u, v) => v.depth - u.depth);
+const dayF = Math.max(0.25, Math.min(1.0, sun.altDeg / 25.0));
+for (let i = 0; i < projected.length; i++) {
+const it = projected[i], t = it.t;
+const ndotl = Math.max(0, t.n[0] * sv[0] + t.n[1] * sv[1] + t.n[2] * sv[2]);
+const lit = 0.35 + 0.65 * ndotl * dayF;
+const r = Math.min(255, Math.round(t.col[0] * lit * 255));
+const g = Math.min(255, Math.round(t.col[1] * lit * 255));
+const b = Math.min(255, Math.round(t.col[2] * lit * 255));
+ctx.fillStyle = `rgb(${r},${g},${b})`;
+ctx.beginPath();
+ctx.moveTo(it.pa[0], it.pa[1]);
+ctx.lineTo(it.pb[0], it.pb[1]);
+ctx.lineTo(it.pd[0], it.pd[1]);
+ctx.closePath();
+ctx.fill();
+}
+if (sun.altDeg > 3.0 && sv[2] > 0.05) {
+const szClamped = Math.max(0.22, sv[2]);
+ctx.fillStyle = 'rgba(3, 12, 9, 0.38)';
+shadowBoxes.forEach((sb) => {
+const corners = [
+uvToXY(sb.u0, sb.v0), uvToXY(sb.u1, sb.v0),
+uvToXY(sb.u1, sb.v1), uvToXY(sb.u0, sb.v1),
+];
+const dh = sb.z1 - sb.z0;
+const shPts = corners.map((xy) => {
+const sx = xy[0] - (sv[0] / szClamped) * dh;
+const sy = xy[1] - (sv[1] / szClamped) * dh;
+return projectPoint([sx, sy, Math.max(sb.z0 - 0.8, naturalZ(sx, sy)) + 0.18], vp, w, h);
+}).filter(Boolean);
+if (shPts.length >= 3) {
+ctx.beginPath();
+ctx.moveTo(shPts[0][0], shPts[0][1]);
+for (let k = 1; k < shPts.length; k++) ctx.lineTo(shPts[k][0], shPts[k][1]);
+ctx.closePath();
+ctx.fill();
+}
+});
+}
+}
+return { kind: "Canvas2D", uploadBuffers, render };
+}
+function initApp() {
+const glCanvas = document.getElementById("glCanvas");
+const fbCanvas = document.getElementById("fbCanvas");
+const hudCanvas = document.getElementById("hudCanvas");
+const hctx = hudCanvas.getContext("2d");
+const engineBadgeTxt = document.getElementById("engineBadgeTxt");
+let renderer = createWebGL2Renderer(glCanvas);
+if (!renderer) {
+glCanvas.classList.add("is-hidden");
+fbCanvas.classList.remove("is-hidden");
+renderer = createCanvasFallbackRenderer(fbCanvas);
+if (engineBadgeTxt) engineBadgeTxt.textContent = "120Hz CANVAS 3D OFFLINE";
+} else {
+if (engineBadgeTxt) engineBadgeTxt.textContent = "120Hz WEBGL2 SHADOW OFFLINE";
+}
+const ROAD_VIEW_BASE = computeDefaultRoadView();
+const prefersReducedMotion = () =>
+typeof window !== "undefined" &&
+window.matchMedia &&
+window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+const state = {
+modeIdx: 0,
+dockTab: "stage",
+dockFolded: false,
+stageVal: 4,
+playingStage: false,
+xrayCut: false,
+wallMode: "post",
+wallBrick: false,
+showFengShui: false,
+fengShuiDeg: 18.5,
+_fsHit: null,
+showDims: true,
+season: "summer",
+hour: 16.5,
+playingSun: false,
+showHydro: true,
+showViewshed: false,
+compareSunken: false,
+showStaking: false,
+showTrees: true,
+detailMode: false,
+camPreset: 0,
+yaw: ROAD_VIEW_BASE.yaw,
+pitch: ROAD_VIEW_BASE.pitch,
+dist: ROAD_VIEW_BASE.dist,
+target: [...ROAD_VIEW_BASE.target],
+tYaw: ROAD_VIEW_BASE.yaw,
+tPitch: ROAD_VIEW_BASE.pitch,
+tDist: ROAD_VIEW_BASE.dist,
+tTarget: [...ROAD_VIEW_BASE.target],
+rulerPts: [],
+selectedBeacon: null,
+};
+const setPlayIcon = (icoId, playing) => {
+const useEl = document.querySelector(`#${icoId} use`);
+if (useEl) useEl.setAttribute("href", playing ? "#i-pause" : "#i-play");
+};
+function getActiveMode() {
+return SSOT.modes[state.modeIdx];
+}
+const bottomDock = document.getElementById("bottomDock");
+const stageBox = document.getElementById("stageBox");
+const solarBox = document.getElementById("solarBox");
+const fengShuiBox = document.getElementById("fengShuiBox");
+const btnDockFold = document.getElementById("btnDockFold");
+const lblDockFold = document.getElementById("lblDockFold");
+const icoDockFoldUse = document.querySelector("#icoDockFold use");
+function syncOverlayBounds() {
+const tb = document.getElementById("topBar");
+const mc = document.getElementById("metricsCard");
+const tr = document.getElementById("toolRail");
+const dr = document.getElementById("drawer");
+const h = window.innerHeight || 900;
+const topBottom = tb ? tb.getBoundingClientRect().bottom : 116;
+const dockTop = bottomDock ? bottomDock.getBoundingClientRect().top : h - 160;
+const topPx = Math.round(topBottom + 8);
+const maxPanelH = Math.max(120, Math.floor(dockTop - topPx - 12));
+if (mc) {
+mc.style.top = topPx + "px";
+mc.style.maxHeight = maxPanelH + "px";
+}
+if (tr) {
+tr.style.top = topPx + "px";
+tr.style.maxHeight = maxPanelH + "px";
+}
+if (dr) {
+dr.style.bottom = Math.max(12, Math.ceil(h - dockTop + 8)) + "px";
+dr.style.maxHeight = Math.max(140, Math.floor(dockTop - topBottom - 20)) + "px";
+}
+}
+function setDockTab(tabKey, expandIfFolded = true) {
+state.dockTab = tabKey;
+if (expandIfFolded && state.dockFolded) {
+state.dockFolded = false;
+bottomDock?.classList.remove("dock-folded");
+btnDockFold?.setAttribute("aria-expanded", "true");
+if (lblDockFold) lblDockFold.textContent = "Thu gọn";
+if (icoDockFoldUse) icoDockFoldUse.setAttribute("href", "#i-chev-d");
+}
+stageBox?.classList.toggle("is-hidden", tabKey !== "stage");
+solarBox?.classList.toggle("is-hidden", tabKey !== "solar");
+fengShuiBox?.classList.toggle("is-hidden", tabKey !== "luopan");
+document.querySelectorAll("#dockTabs .dock-tab").forEach((b) => {
+b.classList.toggle("active", b.dataset.dtab === tabKey);
+});
+syncOverlayBounds();
+}
+btnDockFold?.addEventListener("click", () => {
+state.dockFolded = !state.dockFolded;
+bottomDock?.classList.toggle("dock-folded", state.dockFolded);
+btnDockFold.setAttribute("aria-expanded", String(!state.dockFolded));
+if (lblDockFold) lblDockFold.textContent = state.dockFolded ? "Mở thanh đáy" : "Thu gọn";
+if (icoDockFoldUse) icoDockFoldUse.setAttribute("href", state.dockFolded ? "#i-chev-u" : "#i-chev-d");
+syncOverlayBounds();
+});
+function updateStageUI() {
+const m = getActiveMode();
+const s = state.stageVal;
+const totalTrk = m.trucks_6m3;
+const fillM3 = m.fill_m3;
+let label = "";
+if (s < 0.05) {
+label = "Bước 0/5 · Đất trống dốc nguyên trạng (0,0m tới -13,6m · 0 xe đất)";
+} else if (s <= 1.02) {
+const pct = Math.round(Math.min(1, s) * 100);
+label =
+state.wallMode === "post"
+? `Bước 1/5 · Xây 2 hàng gạch bó vỉa + Trồng cọc bê tông thoáng @2,0m (${pct}%)`
+: state.wallMode === "brick"
+? `Bước 1/5 · Xây 2 hàng Gạch Đỏ 220 + Bổ trụ @2,8m (${pct}%) + Ống Φ90`
+: `Bước 1/5 · Dựng móng kè đá M100 (${pct}%) + Ống PVC Φ90 mỗi 2,0m`;
+} else if (s <= 2.02) {
+const tf = Math.min(1, s - 1.0);
+const curTrk = Math.round(totalTrk * tf);
+const curM3 = Math.round(fillM3 * tf);
+label =
+state.wallMode === "post"
+? `Bước 2/5 · Đổ đất cao bằng mặt đường (±0,00m) + Vuốt mái taluy cỏ: ${curTrk}/${totalTrk} xe`
+: `Bước 2/5 · Đổ đất sỏi đỏ lấp lòng kè: ${curTrk}/${totalTrk} xe 6 khối (${curM3} m³)`;
+} else if (s <= 3.02) {
+const ti = Math.round(Math.min(1, s - 2.0) * 100);
+label = `Bước 3/5 · Mở rộng bê tông đường 6,0m + 1 Cổng Chính & Lối dạo 360° (${ti}%)`;
+} else if (s <= 4.05) {
+label = `Bước 4/5 · Bàn giao Nền phẳng ${m.p1_m2}m² + Cỏ cây & Đèn 2700K (0 Nhà)`;
+} else {
+const th = Math.round(Math.min(1, s - 4.0) * 100);
+label = `Bước 5/5 · Đặt thử Khối nhà mẫu tương lai lên nền phẳng (${th}%)`;
+}
+const rdEl = document.getElementById("stageReadout");
+if (rdEl) rdEl.textContent = label;
+const slEl = document.getElementById("stageSlider");
+if (slEl && Math.abs(parseFloat(slEl.value) - s) > 0.01) slEl.value = s.toFixed(2);
+const nearStep = Math.round(s);
+document.querySelectorAll(".st-pill").forEach((b) => {
+b.classList.toggle("active", Number(b.dataset.stage) === nearStep && Math.abs(s - nearStep) < 0.45);
+});
+}
+function rebuildGeometry() {
+const am = getActiveMode();
+const mesh = buildSceneBuffers(am, state.showTrees, state.compareSunken && state.showViewshed, {
+stage: state.stageVal,
+xrayCut: state.xrayCut,
+wallBrick: state.wallBrick,
+wallMode: state.wallMode,
+fengShui: state.showFengShui,
+fengShuiDeg: state.fengShuiDeg,
+});
+renderer.uploadBuffers(mesh, am);
+updateStageUI();
+}
+const strip = document.getElementById("modeStrip");
+function refreshModeButtons() {
+strip.innerHTML = "";
+SSOT.modes.forEach((m, idx) => {
+const btn = document.createElement("button");
+btn.type = "button";
+btn.className = "mode-btn" + (idx === state.modeIdx ? " active" : "");
+const subTxt = `${m.p1_m2}m² · ${m.trucks_6m3} xe đất`;
+btn.innerHTML = `<span class="m-code">${m.code}</span><span class="m-sub">${subTxt}</span>`;
+btn.addEventListener("click", () => {
+state.modeIdx = idx;
+refreshModeButtons();
+updateModeUI();
+rebuildGeometry();
+});
+strip.appendChild(btn);
+});
+}
+refreshModeButtons();
+function updateModeUI() {
+const m = getActiveMode();
+document.getElementById("mcTitle").textContent = m.title;
+document.getElementById("mcBadge").textContent = m.rank_badge;
+document.getElementById("stP1").textContent =
+m.id === "PA_CHUAN_276"
+? "276m² + 84m² hồ"
+: m.id === "BC-18"
+? "137,2m² (Đế 223,4m² + Hầm)"
+: `${m.p1_m2} m² (Đế ${m.p2_m2}m²)`;
+document.getElementById("stTrucks").textContent =
+m.id === "PA_CHUAN_276" ? `${m.trucks_6m3} xe thềm (41 xe gộp)` : `${m.trucks_6m3} xe 6 khối`;
+document.getElementById("stWall").textContent =
+state.wallMode === "post"
+? "2 hàng gạch + Cọc thoáng"
+: state.wallMode === "brick"
+? `<= ${m.max_wall_h_m.toFixed(2)}m (Gạch 220)`
+: `<= ${m.max_wall_h_m.toFixed(2)} m`;
+document.getElementById("stFourthLabel").textContent = "Mạch Đường Dạo"; document.getElementById("stCapex").textContent = `${m.is_loop ? "Vòng 360°" : "Chữ S"} (${m.walk_len_m}m)`;
+document.getElementById("stHighlight").textContent = `${m.highlight} · Đóng cọc: ${m.stake_note}`;
+if (state.showStaking) renderDrawerStaking();
+syncOverlayBounds();
+}
+function formatHour(hr) {
+const h = Math.floor(hr);
+const mm = Math.round((hr - h) * 60);
+return `${String(h).padStart(2, "0")}:${String(mm === 60 ? 59 : mm).padStart(2, "0")}`;
+}
+function updateSolarUI() {
+const sun = computeHongNinhSun(state.season, state.hour);
+document.getElementById("solarReadout").textContent = `${formatHour(state.hour)} · Cao độ ${sun.altDeg.toFixed(1)}° (${sun.azDeg.toFixed(1)}°)`;
+document.getElementById("solarNote").textContent = sun.impact;
+return sun;
+}
+function renderDrawerStaking() {
+const m = getActiveMode();
+const dr = document.getElementById("drawer");
+document.getElementById("drTitle").textContent = `Đóng cọc thợ xây & thước đo thực địa (${m.code})`;
+let rulerHtml = `<div class="ruler-bar"><span><b>Thước đo 2 điểm trên 3D:</b> Chạm vào bất kỳ 2 cọc/mốc (M11, M13, Cọc A..D) để đo khoảng cách & chênh cốt.</span><button class="mini-btn" id="btnClearRuler" type="button">Xóa thước đo</button></div>`;
+if (state.rulerPts.length === 2) {
+const a = state.rulerPts[0], b = state.rulerPts[1];
+const dxy = Math.hypot(b.x - a.x, b.y - a.y);
+const dz = b.z - a.z;
+const d3 = Math.hypot(dxy, dz);
+const slope = dxy > 0.05 ? (Math.abs(dz) / dxy) * 100 : 0;
+rulerHtml += `<div class="ruler-bar measured"><span><b>${a.name} tới ${b.name}:</b> Ngang ΔXY = <b>${dxy.toFixed(2)} m</b> | Chênh cốt ΔZ = <b>${dz >= 0 ? "+" : ""}${dz.toFixed(2)} m</b> | Độ dốc = <b>${slope.toFixed(1)}%</b> | Thước nghiêng 3D = <b>${d3.toFixed(2)} m</b></span></div>`;
+} else if (state.rulerPts.length === 1) {
+rulerHtml += `<div class="ruler-bar"><span>Đã chọn điểm 1: <b>${state.rulerPts[0].name}</b>. Chạm điểm 2 trên sa bàn để đo.</span></div>`;
+}
+const rows = m.stakes
+.map((r) => `<tr><td><b>${r[0]}</b></td><td>${r[1]}</td><td class="td-elev">${r[2]}</td></tr>`)
+.join("");
+const vMap = {};
+SSOT.vertices.forEach((v) => { vMap[v[0]] = [v[1], v[2]]; });
+const pRows = ["M14","M15","M16","M17","M18","M19","M2","M3","M4","M5","M6","M7","M8"].map((mk, idx) => {
+const mv = vMap[mk];
+let bestD = 999, bp = mv;
+m.path_xy.forEach((p) => { const d = Math.hypot(mv[0] - p[0], mv[1] - p[1]); if (d < bestD) { bestD = d; bp = p; } });
+const zp = naturalZ(bp[0], bp[1]);
+const note = mk === "M18" || mk === "M6" ? "Đặt cống ngầm PVC Φ110" : (mk === "M2" || mk === "M3" ? "Đi phẳng bờ suối (0 bậc)" : "Cạp âm 1,5m · Bậc nghỉ 38×14cm");
+return `<tr><td><b>C${idx + 1} (${mk})</b></td><td>Kéo thước từ ${mk} vào <b>${bestD.toFixed(1)} m</b> (${note})</td><td class="td-elev">${zp.toFixed(2)} m</td></tr>`;
+}).join("");
+document.getElementById("drBody").innerHTML = `${rulerHtml}
+<div class="stake-note-line"><b>1. Cọc nền & cổng:</b> ${m.stake_note}</div><table class="stake-tbl"><thead><tr><th>Cọc</th><th>Cách Kéo Thước Từ Mốc Sổ Hồng</th><th>Cốt Cao Độ</th></tr></thead><tbody>${rows}</tbody></table><div class="stake-note-line"><b>2. Cọc đường dạo 360° (${m.walk_len_m}m · Mặt 1,2m + Rãnh sỏi 20cm):</b> Đứng tại 13 mốc ranh kéo thước vào trong đất:</div><table class="stake-tbl"><thead><tr><th>Cọc Tre</th><th>Khoảng Cách Kéo Thước & Kỹ Thuật</th><th>Cốt Tự Nhiên</th></tr></thead><tbody>${pRows}</tbody></table>`;
+document.getElementById("btnClearRuler")?.addEventListener("click", () => {
+state.rulerPts = [];
+renderDrawerStaking();
+});
+dr.classList.add("open");
+syncOverlayBounds();
+}
+document.getElementById("mcToggle").addEventListener("click", () => {
+const card = document.getElementById("metricsCard");
+card.classList.toggle("collapsed");
+const isCol = card.classList.contains("collapsed");
+const cBtn = document.getElementById("mcCollapseBtn");
+if (cBtn) {
+cBtn.textContent = isCol ? "Mở" : "Thu gọn";
+cBtn.setAttribute("aria-expanded", String(!isCol));
+}
+syncOverlayBounds();
+});
+document.getElementById("drClose").addEventListener("click", () => {
+document.getElementById("drawer").classList.remove("open");
+state.showStaking = false;
+document.getElementById("btnStaking").classList.remove("active-gold");
+});
+const btnHydro = document.getElementById("btnHydro");
+btnHydro.classList.add("active");
+btnHydro.addEventListener("click", () => {
+state.showHydro = !state.showHydro;
+btnHydro.classList.toggle("active", state.showHydro);
+});
+const btnViewshed = document.getElementById("btnViewshed");
+const btnCompareBad = document.getElementById("btnCompareBad");
+btnViewshed.addEventListener("click", () => {
+state.showViewshed = !state.showViewshed;
+btnViewshed.classList.toggle("active-emerald", state.showViewshed);
+btnCompareBad.classList.toggle("is-hidden", !state.showViewshed);
+rebuildGeometry();
+syncOverlayBounds();
+});
+btnCompareBad.addEventListener("click", () => {
+state.compareSunken = !state.compareSunken;
+btnCompareBad.classList.toggle("active-gold", state.compareSunken);
+rebuildGeometry();
+});
+const btnStaking = document.getElementById("btnStaking");
+btnStaking.addEventListener("click", () => {
+state.showStaking = !state.showStaking;
+btnStaking.classList.toggle("active-gold", state.showStaking);
+if (state.showStaking) {
+renderDrawerStaking();
+} else {
+document.getElementById("drawer").classList.remove("open");
+}
+});
+const camPresets = [
+{ name: "Đường Ngang 0°", yaw: ROAD_VIEW_BASE.yaw, pitch: ROAD_VIEW_BASE.pitch, dist: ROAD_VIEW_BASE.dist, target: [...ROAD_VIEW_BASE.target] },
+{ name: "Từ Đường 6m", yaw: ROAD_VIEW_BASE.yaw, pitch: 0.28, dist: 54, target: [ROAD_VIEW_BASE.target[0], ROAD_VIEW_BASE.target[1], -2.5] },
+{ name: "Từ Hiên 29,1°", yaw: ROAD_VIEW_BASE.yaw + Math.PI, pitch: 0.36, dist: 54, target: [ROAD_VIEW_BASE.target[0], ROAD_VIEW_BASE.target[1], -6.0] },
+{ name: "Thẳng Đứng 2D", yaw: ROAD_VIEW_BASE.yaw, pitch: 1.49, dist: 84, target: [...ROAD_VIEW_BASE.target] },
+];
+const btnAlignRoad = document.getElementById("btnAlignRoad");
+const btnHumanPov = document.getElementById("btnHumanPov");
+const btnMoreTools = document.getElementById("btnMoreTools");
+const btnMoreToolsLbl = document.getElementById("btnMoreToolsLbl");
+const toolRailEl = document.getElementById("toolRail");
+const btnCam = document.getElementById("btnCamPreset");
+const btnCamLbl = document.getElementById("btnCamLbl");
+function computeHumanEyeView() {
+const am = getActiveMode();
+const pd0 = am.pads[0];
+const uEye = (pd0[0] + pd0[1]) * 0.5;
+const vEye = pd0[3] - 0.75;
+const xyEye = uvToXY(uEye, vEye);
+const zEye = stageZ(xyEye[0], xyEye[1], am, state.stageVal) + 1.65;
+const xyTgt = uvToXY(uEye - 5.5, vEye + 19.5);
+const zTgt = zEye - 6.8;
+const dx = xyEye[0] - xyTgt[0], dy = xyEye[1] - xyTgt[1], dz = zEye - zTgt;
+const dist = Math.hypot(dx, dy, dz);
+const pitch = Math.asin(dz / (dist || 1));
+const yaw = Math.atan2(dx, -dy);
+return { yaw, pitch, dist, target: [xyTgt[0], xyTgt[1], zTgt] };
+}
+function resetToRoadHorizontal0Deg() {
+state.xrayCut = false;
+document.getElementById("btnXrayCut")?.classList.remove("active-xray");
+btnHumanPov?.classList.remove("active-emerald");
+const dv = computeDefaultRoadView();
+state.tYaw = dv.yaw;
+state.tPitch = dv.pitch;
+state.tDist = dv.dist;
+state.tTarget = [...dv.target];
+state.camPreset = 0;
+if (btnCamLbl) btnCamLbl.textContent = `Góc Nhìn: ${camPresets[0].name}`;
+btnAlignRoad.classList.add("active-gold");
+}
+btnAlignRoad.addEventListener("click", resetToRoadHorizontal0Deg);
+btnHumanPov?.addEventListener("click", () => {
+state.xrayCut = false;
+document.getElementById("btnXrayCut")?.classList.remove("active-xray");
+btnAlignRoad.classList.remove("active-gold");
+btnHumanPov.classList.add("active-emerald");
+const hv = computeHumanEyeView();
+state.tYaw = hv.yaw;
+state.tPitch = hv.pitch;
+state.tDist = hv.dist;
+state.tTarget = [...hv.target];
+if (btnCamLbl) btnCamLbl.textContent = "Góc Nhìn: Mắt Người 1,65m";
+rebuildGeometry();
+});
+const btnFengShui = document.getElementById("btnFengShui");
+const btnFengShuiLbl = document.getElementById("btnFengShuiLbl");
+const dtabLuopanLbl = document.getElementById("dtabLuopanLbl");
+const fsSlider = document.getElementById("fsSlider");
+const fsDegReadout = document.getElementById("fsDegReadout");
+const fsVerdict = document.getElementById("fsVerdict");
+function setFengShuiDeg(degRaw) {
+const deg = Math.round(((((Number(degRaw) || 0) % 360) + 360) % 360) * 2) / 2;
+state.fengShuiDeg = deg >= 360 ? 0 : deg;
+const info = evalFengShuiAzimuth(state.fengShuiDeg);
+const fStr = info.faceDeg.toFixed(1).replace(".", ",");
+const sStr = info.sitDeg.toFixed(1).replace(".", ",");
+if (fsSlider && Math.abs(parseFloat(fsSlider.value) - state.fengShuiDeg) > 0.05) {
+fsSlider.value = String(state.fengShuiDeg);
+}
+if (fsDegReadout) fsDegReadout.textContent = `Hướng ${fStr}° / Tọa ${sStr}°`;
+if (fsVerdict) {
+fsVerdict.textContent = info.verdict;
+fsVerdict.classList.toggle("warn", Boolean(info.warn));
+}
+const lbTxt = `La Bàn Vận 9 (${fStr}°)`;
+if (btnFengShuiLbl) btnFengShuiLbl.textContent = lbTxt;
+if (dtabLuopanLbl) dtabLuopanLbl.textContent = `${fStr}°`;
+document.querySelectorAll(".fs-pill").forEach((b) => {
+b.classList.toggle("active", Math.abs(parseFloat(b.dataset.deg) - state.fengShuiDeg) < 0.35);
+});
+rebuildGeometry();
+}
+function enableLuopanOverlay(enable) {
+state.showFengShui = Boolean(enable);
+btnFengShui?.classList.toggle("active-gold", state.showFengShui);
+if (state.showFengShui) {
+state.xrayCut = false;
+document.getElementById("btnXrayCut")?.classList.remove("active-xray");
+setDockTab("luopan");
+const pd0 = getActiveMode().pads[0];
+const padFocus = uvToXY((pd0[0] + pd0[1]) * 0.5, (pd0[2] + pd0[3]) * 0.5 - 3.5);
+state.tPitch = Math.max(state.tPitch, 0.62);
+state.tDist = Math.min(state.tDist, 48.0);
+state.tTarget = [padFocus[0], padFocus[1], pd0[4] - 2.2];
+setFengShuiDeg(state.fengShuiDeg);
+} else {
+state._fsHit = null;
+if (state.dockTab === "luopan") setDockTab("stage", false);
+resetToRoadHorizontal0Deg();
+rebuildGeometry();
+}
+syncOverlayBounds();
+}
+btnFengShui?.addEventListener("click", () => enableLuopanOverlay(!state.showFengShui));
+document.getElementById("dockTabs")?.addEventListener("click", (e) => {
+const t = e.target.closest(".dock-tab");
+if (!t) return;
+const key = t.dataset.dtab;
+if (key === "luopan" && !state.showFengShui) {
+enableLuopanOverlay(true);
+} else {
+setDockTab(key);
+}
+});
+fsSlider?.addEventListener("input", () => setFengShuiDeg(parseFloat(fsSlider.value)));
+document.getElementById("btnFsMinus")?.addEventListener("click", () => setFengShuiDeg(state.fengShuiDeg - 0.5));
+document.getElementById("btnFsPlus")?.addEventListener("click", () => setFengShuiDeg(state.fengShuiDeg + 0.5));
+document.getElementById("fsPresets")?.addEventListener("click", (e) => {
+const p = e.target.closest(".fs-pill");
+if (p) setFengShuiDeg(parseFloat(p.dataset.deg));
+});
+const btnDims = document.getElementById("btnDims");
+const btnDimsLbl = document.getElementById("btnDimsLbl");
+btnDims?.addEventListener("click", () => {
+state.showDims = !state.showDims;
+btnDims.classList.toggle("active-gold", state.showDims);
+if (btnDimsLbl) btnDimsLbl.textContent = state.showDims ? "Kích Thước: BẬT" : "Kích Thước: TẮT";
+});
+const btnWallMode = document.getElementById("btnWallMode");
+const wallChkText = document.getElementById("wallChkText");
+const chkBrickWall = document.getElementById("chkBrickWall");
+const pillB1 = document.getElementById("pillB1");
+function syncWallModeUI() {
+state.wallBrick = state.wallMode === "brick";
+if (chkBrickWall) chkBrickWall.checked = state.wallBrick;
+btnWallMode?.classList.toggle("mode-brick", state.wallMode === "brick");
+btnWallMode?.classList.toggle("mode-stone", state.wallMode === "stone");
+if (state.wallMode === "post") {
+if (wallChkText) wallChkText.textContent = "Mép Sau: 2 Hàng Gạch + Cọc Bê Tông Thoáng";
+if (pillB1) pillB1.textContent = "B1: 2 Hàng Gạch + Cọc";
+} else if (state.wallMode === "brick") {
+if (wallChkText) wallChkText.textContent = "Mép Sau: Tường Đôi Gạch Đỏ 220 (+Bổ Trụ)";
+if (pillB1) pillB1.textContent = "B1: Gạch Đỏ 220";
+} else {
+if (wallChkText) wallChkText.textContent = "Mép Sau: Kè Đá Hộc M100 Kiên Cố";
+if (pillB1) pillB1.textContent = "B1: Kè Đá Φ90";
+}
+refreshModeButtons();
+updateModeUI();
+rebuildGeometry();
+}
+btnWallMode?.addEventListener("click", () => {
+state.wallMode = state.wallMode === "post" ? "brick" : state.wallMode === "brick" ? "stone" : "post";
+syncWallModeUI();
+});
+chkBrickWall?.addEventListener("change", () => {
+state.wallMode = chkBrickWall.checked ? "brick" : "post";
+syncWallModeUI();
+});
+btnMoreTools?.addEventListener("click", () => {
+toolRailEl.classList.toggle("expanded");
+const exp = toolRailEl.classList.contains("expanded");
+if (btnMoreToolsLbl) btnMoreToolsLbl.textContent = exp ? "Thu Gọn Kỹ Thuật" : "Kỹ Thuật (6)";
+btnMoreTools.setAttribute("aria-expanded", String(exp));
+btnMoreTools.classList.toggle("active", exp);
+syncOverlayBounds();
+});
+if (typeof window !== "undefined" && (window.innerWidth <= 860 || window.innerHeight <= 760)) {
+const mCard = document.getElementById("metricsCard");
+if (mCard) {
+mCard.classList.add("collapsed");
+const cBtn = document.getElementById("mcCollapseBtn");
+if (cBtn) {
+cBtn.textContent = "Mở";
+cBtn.setAttribute("aria-expanded", "false");
+}
+}
+}
+btnCam.addEventListener("click", () => {
+btnHumanPov?.classList.remove("active-emerald");
+state.camPreset = (state.camPreset + 1) % camPresets.length;
+const cp = camPresets[state.camPreset];
+state.tYaw = cp.yaw; state.tPitch = cp.pitch; state.tDist = cp.dist; state.tTarget = [...cp.target];
+if (btnCamLbl) btnCamLbl.textContent = `Góc Nhìn: ${cp.name}`;
+});
+const btnXrayCut = document.getElementById("btnXrayCut");
+btnXrayCut.addEventListener("click", () => {
+btnHumanPov?.classList.remove("active-emerald");
+state.xrayCut = !state.xrayCut;
+btnXrayCut.classList.toggle("active-xray", state.xrayCut);
+if (state.xrayCut) {
+if (state.stageVal < 1.5) state.stageVal = 2.0;
+const cutCtr = uvToXY((getActiveMode().pads[0][0] + getActiveMode().pads[0][1]) * 0.5, 16.0);
+state.tYaw = ROAD_VIEW_BASE.yaw - 1.08;
+state.tPitch = 0.30;
+state.tDist = 62.0;
+state.tTarget = [cutCtr[0], cutCtr[1], -4.2];
+} else {
+resetToRoadHorizontal0Deg();
+}
+rebuildGeometry();
+});
+const stageSlider = document.getElementById("stageSlider");
+const btnPlayStage = document.getElementById("btnPlayStage");
+stageSlider.addEventListener("input", () => {
+state.playingStage = false;
+setPlayIcon("icoPlayStage", false);
+state.stageVal = parseFloat(stageSlider.value);
+rebuildGeometry();
+});
+document.getElementById("stagePills").addEventListener("click", (e) => {
+const pill = e.target.closest(".st-pill");
+if (!pill) return;
+state.playingStage = false;
+setPlayIcon("icoPlayStage", false);
+state.stageVal = parseFloat(pill.dataset.stage);
+rebuildGeometry();
+});
+btnPlayStage.addEventListener("click", () => {
+state.playingStage = !state.playingStage;
+if (state.playingStage && state.stageVal >= 4.95) state.stageVal = 0.0;
+setPlayIcon("icoPlayStage", state.playingStage);
+});
+const btnTrees = document.getElementById("btnTrees");
+btnTrees.addEventListener("click", () => {
+state.showTrees = !state.showTrees;
+btnTrees.classList.toggle("active-emerald", state.showTrees);
+rebuildGeometry();
+});
+
+document.getElementById("seasonGroup").addEventListener("click", (e) => {
+const btn = e.target.closest(".s-btn");
+if (!btn) return;
+state.season = btn.dataset.season;
+document.querySelectorAll(".s-btn").forEach((b) => b.classList.toggle("active", b === btn));
+updateSolarUI();
+});
+const sunSlider = document.getElementById("sunSlider");
+sunSlider.addEventListener("input", () => {
+state.hour = parseFloat(sunSlider.value);
+updateSolarUI();
+});
+const btnPlaySun = document.getElementById("btnPlaySun");
+btnPlaySun.addEventListener("click", () => {
+state.playingSun = !state.playingSun;
+setPlayIcon("icoPlaySun", state.playingSun);
+});
+let dragMode = null;
+let lastPts = [];
+let downPos = null;
+let movedDist = 0;
+const touchCanvas = renderer.kind === "WebGL2" ? glCanvas : fbCanvas;
+function pickMarkerAt(cx, cy) {
+const w = hudCanvas.clientWidth, h = hudCanvas.clientHeight;
+const eye = getCamEye();
+const view = Mat4.lookAt(eye, state.target, [0, 0, 1]);
+const proj = Mat4.perspective(getCameraFovY(w, h), w / (h || 1), 0.5, 320);
+const vp = Mat4.mul(proj, view);
+const candidates = [];
+SSOT.vertices.forEach((v) => candidates.push({ name: v[0], x: v[1], y: v[2], z: naturalZ(v[1], v[2]) + 0.3 }));
+const m = getActiveMode();
+m.stake_pts_xy.forEach((s) => candidates.push({ name: s[0], x: s[1], y: s[2], z: s[3] + 0.3 }));
+if (state.showHydro) {
+SSOT.hydro.hotspots.forEach((hs) => candidates.push({ name: `PVC Φ90 #${hs.id} (${hs.moc})`, x: hs.x, y: hs.y, z: naturalZ(hs.x, hs.y) + 0.4, hydro: hs }));
+}
+let best = null, bestD = 36;
+for (let i = 0; i < candidates.length; i++) {
+const c = candidates[i];
+const pr = projectPoint([c.x, c.y, c.z], vp, w, h);
+if (!pr) continue;
+const d = Math.hypot(pr[0] - cx, pr[1] - cy);
+if (d < bestD) { bestD = d; best = c; }
+}
+if (!best) return;
+if (best.hydro) {
+state.selectedBeacon = best.hydro;
+document.getElementById("drTitle").textContent = `Hạng mục thoát nước D-Infinity #${best.hydro.id} (${best.hydro.moc})`;
+document.getElementById("drBody").innerHTML = `
+<div class="hydro-box"><div><b>Vị trí:</b> ${best.hydro.zone}</div><div><b>Lưu vực tụ thủy D-Infinity:</b> <span class="txt-cyan">${best.hydro.sca} m²/m</span></div><div><b>Giải pháp kỹ thuật:</b> ${best.hydro.spec}</div></div>`;
+document.getElementById("drawer").classList.add("open");
+syncOverlayBounds();
+return;
+}
+if (state.rulerPts.length >= 2) state.rulerPts = [];
+state.rulerPts.push(best);
+state.showStaking = true;
+btnStaking.classList.add("active-gold");
+renderDrawerStaking();
+}
+function hitCompassHandle(cx, cy) {
+if (!state.showFengShui || state.xrayCut || !state._fsHit) return false;
+const hObj = state._fsHit;
+if (hObj.knob && Math.hypot(cx - hObj.knob[0], cy - hObj.knob[1]) <= 36) return true;
+if (hObj.tip && Math.hypot(cx - hObj.tip[0], cy - hObj.tip[1]) <= 32) return true;
+return false;
+}
+function dragCompassTo(cx, cy) {
+const hObj = state._fsHit;
+if (!hObj || !hObj.ctr) return;
+const vx = cx - hObj.ctr[0], vy = cy - hObj.ctr[1];
+const vLen = Math.hypot(vx, vy);
+if (vLen < 6) return;
+const ux = vx / vLen, uy = vy / vLen;
+let bestD = state.fengShuiDeg, bestDot = -2.0;
+for (let d = 0; d < 360; d += 0.5) {
+const rd = (d * Math.PI) / 180.0;
+const pr = projectPoint(
+[hObj.ctrXY[0] + Math.sin(rd) * hObj.radOut, hObj.ctrXY[1] + Math.cos(rd) * hObj.radOut, hObj.cz],
+hObj.vp,
+hObj.w,
+hObj.h
+);
+if (!pr) continue;
+const rx = pr[0] - hObj.ctr[0], ry = pr[1] - hObj.ctr[1];
+const rLen = Math.hypot(rx, ry) || 1;
+const dot = (rx / rLen) * ux + (ry / rLen) * uy;
+if (dot > bestDot) {
+bestDot = dot;
+bestD = d;
+}
+}
+setFengShuiDeg(bestD);
+}
+touchCanvas.addEventListener("mousedown", (e) => {
+if (e.button === 0 && hitCompassHandle(e.clientX, e.clientY)) {
+dragMode = "compass";
+touchCanvas.style.cursor = "grabbing";
+} else {
+dragMode = e.button === 2 || e.shiftKey ? "pan" : "orbit";
+}
+lastPts = [{ x: e.clientX, y: e.clientY }];
+downPos = { x: e.clientX, y: e.clientY };
+movedDist = 0;
+});
+window.addEventListener("mousemove", (e) => {
+if (!dragMode) {
+touchCanvas.style.cursor = hitCompassHandle(e.clientX, e.clientY) ? "grab" : "";
+return;
+}
+const dx = e.clientX - lastPts[0].x, dy = e.clientY - lastPts[0].y;
+movedDist += Math.hypot(dx, dy);
+if (dragMode === "compass") {
+dragCompassTo(e.clientX, e.clientY);
+} else if (dragMode === "orbit") {
+state.tYaw -= dx * 0.0075;
+state.tPitch = Math.max(0.05, Math.min(1.50, state.tPitch + dy * 0.0075));
+} else {
+const s = state.tDist * 0.0014;
+state.tTarget[0] -= (Math.cos(state.yaw) * -dx + Math.sin(state.yaw) * dy) * s;
+state.tTarget[1] -= (-Math.sin(state.yaw) * -dx + Math.cos(state.yaw) * dy) * s;
+}
+lastPts = [{ x: e.clientX, y: e.clientY }];
+});
+window.addEventListener("mouseup", (e) => {
+if (dragMode && dragMode !== "compass" && movedDist < 7 && downPos) pickMarkerAt(e.clientX, e.clientY);
+dragMode = null;
+touchCanvas.style.cursor = hitCompassHandle(e.clientX, e.clientY) ? "grab" : "";
+});
+touchCanvas.addEventListener("contextmenu", (e) => e.preventDefault());
+touchCanvas.addEventListener("wheel", (e) => {
+e.preventDefault();
+state.tDist = Math.max(12, Math.min(130, state.tDist * (1 + e.deltaY * 0.0011)));
+}, { passive: false });
+touchCanvas.addEventListener("touchstart", (e) => {
+e.preventDefault();
+lastPts = Array.from(e.touches).map((t) => ({ x: t.clientX, y: t.clientY }));
+downPos = lastPts[0];
+movedDist = 0;
+dragMode = e.touches.length === 1 && downPos && hitCompassHandle(downPos.x, downPos.y) ? "compass" : null;
+}, { passive: false });
+touchCanvas.addEventListener("touchmove", (e) => {
+e.preventDefault();
+const pts = Array.from(e.touches).map((t) => ({ x: t.clientX, y: t.clientY }));
+if (pts.length === 1 && lastPts.length === 1) {
+const dx = pts[0].x - lastPts[0].x, dy = pts[0].y - lastPts[0].y;
+movedDist += Math.hypot(dx, dy);
+if (dragMode === "compass") {
+dragCompassTo(pts[0].x, pts[0].y);
+} else {
+state.tYaw -= dx * 0.008;
+state.tPitch = Math.max(0.05, Math.min(1.50, state.tPitch + dy * 0.008));
+}
+} else if (pts.length >= 2 && lastPts.length >= 2) {
+dragMode = null;
+movedDist += 20;
+const d0 = Math.hypot(lastPts[1].x - lastPts[0].x, lastPts[1].y - lastPts[0].y);
+const d1 = Math.hypot(pts[1].x - pts[0].x, pts[1].y - pts[0].y);
+if (d0 > 5) state.tDist = Math.max(12, Math.min(130, state.tDist * (d0 / d1)));
+const mx = (pts[0].x + pts[1].x - lastPts[0].x - lastPts[1].x) * 0.5;
+const my = (pts[0].y + pts[1].y - lastPts[0].y - lastPts[1].y) * 0.5;
+const sc = state.tDist * 0.0014;
+state.tTarget[0] -= (Math.cos(state.yaw) * -mx + Math.sin(state.yaw) * my) * sc;
+state.tTarget[1] -= (-Math.sin(state.yaw) * -mx + Math.cos(state.yaw) * my) * sc;
+}
+lastPts = pts;
+}, { passive: false });
+touchCanvas.addEventListener("touchend", (e) => {
+if (e.touches.length === 0 && dragMode !== "compass" && movedDist < 10 && downPos) {
+pickMarkerAt(downPos.x, downPos.y);
+}
+if (e.touches.length === 0) dragMode = null;
+lastPts = Array.from(e.touches).map((t) => ({ x: t.clientX, y: t.clientY }));
+});
+function getCamEye() {
+const ch = Math.cos(state.pitch) * state.dist;
+return [
+state.target[0] + Math.sin(state.yaw) * ch,
+state.target[1] - Math.cos(state.yaw) * ch,
+state.target[2] + Math.sin(state.pitch) * state.dist,
+];
+}
+function resizeCanvases() {
+const dpr = Math.min(window.devicePixelRatio || 1, 2.0);
+const w = window.innerWidth, h = window.innerHeight;
+let changed = false;
+[glCanvas, fbCanvas, hudCanvas].forEach((c) => {
+if (c.width !== Math.round(w * dpr) || c.height !== Math.round(h * dpr)) {
+c.width = Math.round(w * dpr);
+c.height = Math.round(h * dpr);
+changed = true;
+}
+});
+if (changed) syncOverlayBounds();
+}
+function drawHud(vp, sun, timeSec) {
+const dpr = Math.min(window.devicePixelRatio || 1, 2.0);
+const w = hudCanvas.clientWidth, h = hudCanvas.clientHeight;
+hctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+hctx.clearRect(0, 0, w, h);
+const arcPts = [];
+for (let hr = 6.0; hr <= 18.5; hr += 0.5) {
+const sp = computeHongNinhSun(state.season, hr);
+if (sp.altDeg > -2) {
+arcPts.push(projectPoint([sp.sunVec[0] * 28, sp.sunVec[1] * 28 - 2, sp.sunVec[2] * 28 - 2], vp, w, h));
+}
+}
+hctx.save();
+hctx.strokeStyle = 'rgba(254, 240, 138, 0.45)';
+hctx.lineWidth = 2;
+hctx.setLineDash([6, 5]);
+hctx.beginPath();
+let started = false;
+arcPts.forEach((p) => {
+if (!p) return;
+if (!started) { hctx.moveTo(p[0], p[1]); started = true; } else hctx.lineTo(p[0], p[1]);
+});
+hctx.stroke();
+hctx.setLineDash([]);
+const sunWorld = [sun.sunVec[0] * 28, sun.sunVec[1] * 28 - 2, sun.sunVec[2] * 28 - 2];
+const sunP = projectPoint(sunWorld, vp, w, h);
+const ctrP = projectPoint([0, -6, -1], vp, w, h);
+if (sunP && sun.altDeg > 0) {
+if (ctrP) {
+hctx.strokeStyle = 'rgba(250, 204, 21, 0.35)';
+hctx.lineWidth = 1.6;
+hctx.beginPath(); hctx.moveTo(sunP[0], sunP[1]); hctx.lineTo(ctrP[0], ctrP[1]); hctx.stroke();
+}
+const grad = hctx.createRadialGradient(sunP[0], sunP[1], 2, sunP[0], sunP[1], 20);
+grad.addColorStop(0, '#fffbeb');
+grad.addColorStop(0.45, '#facc15');
+grad.addColorStop(1, 'rgba(250,204,21,0)');
+hctx.fillStyle = grad;
+hctx.beginPath(); hctx.arc(sunP[0], sunP[1], 20, 0, Math.PI * 2); hctx.fill();
+hctx.font = '700 11px sans-serif';
+hctx.fillStyle = '#fef08a';
+hctx.fillText(`☀️ ${formatHour(state.hour)} (${sun.altDeg.toFixed(0)}°)`, sunP[0] + 14, sunP[1] + 4);
+}
+const activeMode = getActiveMode();
+const xrayCutU = state.xrayCut ? (activeMode.pads[0][0] + activeMode.pads[0][1]) * 0.5 : -1e9;
+if (state.showHydro) {
+hctx.strokeStyle = 'rgba(56, 189, 248, 0.85)';
+hctx.lineWidth = 2.6;
+SSOT.hydro.streamlines.forEach((line, lIdx) => {
+if (state.xrayCut && line.length > 0 && toUV(line[0][0], line[0][1])[0] < xrayCutU + 1.5) return;
+hctx.beginPath();
+let ok = false;
+const pArr = [];
+line.forEach((pt) => {
+const pr = projectPoint(pt, vp, w, h);
+pArr.push(pr);
+if (pr) {
+if (!ok) { hctx.moveTo(pr[0], pr[1]); ok = true; } else hctx.lineTo(pr[0], pr[1]);
+}
+});
+hctx.stroke();
+if (!prefersReducedMotion() && pArr.length > 1) {
+const uT = ((timeSec * 0.45 + lIdx * 0.23) % 1.0) * (pArr.length - 1);
+const i0 = Math.floor(uT), fT = uT - i0;
+const a = pArr[i0], b = pArr[Math.min(pArr.length - 1, i0 + 1)];
+if (a && b) {
+const dx = a[0] + (b[0] - a[0]) * fT, dy = a[1] + (b[1] - a[1]) * fT;
+hctx.fillStyle = '#e0f2fe';
+hctx.beginPath(); hctx.arc(dx, dy, 3.2, 0, Math.PI * 2); hctx.fill();
+}
+}
+});
+SSOT.hydro.hotspots.forEach((hs) => {
+if (state.xrayCut && toUV(hs.x, hs.y)[0] < xrayCutU + 2.5) return;
+const hz = naturalZ(hs.x, hs.y) + 0.6;
+const p = projectPoint([hs.x, hs.y, hz], vp, w, h);
+if (!p) return;
+const pulse = prefersReducedMotion() ? 7 : 7 + Math.sin(timeSec * 4.5 + hs.id) * 2.5;
+hctx.strokeStyle = 'rgba(249, 115, 22, 0.9)';
+hctx.lineWidth = 2;
+hctx.beginPath(); hctx.arc(p[0], p[1], pulse, 0, Math.PI * 2); hctx.stroke();
+hctx.fillStyle = '#ea580c';
+hctx.beginPath(); hctx.arc(p[0], p[1], 5, 0, Math.PI * 2); hctx.fill();
+const tag = `#${hs.id} PVC Φ90 (${hs.moc})`;
+hctx.font = '700 11px sans-serif';
+const tw = hctx.measureText(tag).width + 12;
+hctx.fillStyle = 'rgba(12, 34, 48, 0.92)';
+hctx.strokeStyle = '#38bdf8';
+hctx.lineWidth = 1.2;
+const bx = p[0] + 10, by = p[1] - 11, bw = tw, bh = 20, br = 6;
+hctx.beginPath();
+hctx.moveTo(bx + br, by);
+hctx.lineTo(bx + bw - br, by);
+hctx.quadraticCurveTo(bx + bw, by, bx + bw, by + br);
+hctx.lineTo(bx + bw, by + bh - br);
+hctx.quadraticCurveTo(bx + bw, by + bh, bx + bw - br, by + bh);
+hctx.lineTo(bx + br, by + bh);
+hctx.quadraticCurveTo(bx, by + bh, bx, by + bh - br);
+hctx.lineTo(bx, by + br);
+hctx.quadraticCurveTo(bx, by, bx + br, by);
+hctx.closePath();
+hctx.fill(); hctx.stroke();
+hctx.fillStyle = '#bae6fd';
+hctx.fillText(tag, p[0] + 16, p[1] + 3);
+});
+}
+if (state.showViewshed) {
+const m = getActiveMode();
+const padFrontV = m.pads[0][2];
+const roofTop = m.pads[0][4] + 4.8;
+SSOT.viewshed_observers.forEach((obs) => {
+const po = projectPoint(obs, vp, w, h);
+if (!po) return;
+hctx.fillStyle = state.compareSunken ? '#ef4444' : '#10b981';
+hctx.beginPath(); hctx.arc(po[0], po[1], 5.5, 0, Math.PI * 2); hctx.fill();
+const targetPool = uvToXY(M.road_len * 0.5 - 1.0, 20.0);
+const stopXY = uvToXY(M.road_len * 0.5 - 1.0, padFrontV + 0.5);
+const endPt = state.compareSunken
+? [targetPool[0], targetPool[1], -3.6]
+: [stopXY[0], stopXY[1], Math.min(2.1, roofTop)];
+const pe = projectPoint(endPt, vp, w, h);
+if (pe) {
+hctx.strokeStyle = state.compareSunken ? 'rgba(239, 68, 68, 0.85)' : 'rgba(52, 211, 153, 0.92)';
+hctx.lineWidth = 2.2;
+hctx.setLineDash([5, 4]);
+hctx.beginPath(); hctx.moveTo(po[0], po[1]); hctx.lineTo(pe[0], pe[1]); hctx.stroke();
+hctx.setLineDash([]);
+if (!state.compareSunken) {
+hctx.fillStyle = '#34d399';
+hctx.fillText('CHẮN 100%', pe[0] + 6, pe[1] - 4);
+} else {
+hctx.fillStyle = '#fca5a5';
+hctx.fillText('LỘ 92,79%', pe[0] + 6, pe[1] + 4);
+}
+}
+});
+SSOT.veranda_observers.forEach((vo, idx) => {
+const pv = projectPoint(vo, vp, w, h);
+const farXY = uvToXY(12.0 + idx * 7.0, 42.0);
+const pf = projectPoint([farXY[0], farXY[1], naturalZ(farXY[0], farXY[1]) + 0.5], vp, w, h);
+if (pv && pf) {
+hctx.strokeStyle = 'rgba(250, 204, 21, 0.65)';
+hctx.lineWidth = 1.8;
+hctx.beginPath(); hctx.moveTo(pv[0], pv[1]); hctx.lineTo(pf[0], pf[1]); hctx.stroke();
+}
+});
+}
+hctx.font = '700 10.5px sans-serif';
+SSOT.vertices.forEach((v) => {
+if (state.xrayCut && toUV(v[1], v[2])[0] < xrayCutU - 0.3) return;
+const z = naturalZ(v[1], v[2]) + 1.25;
+const p = projectPoint([v[1], v[2], z], vp, w, h);
+if (!p) return;
+const isKey = ['M13', 'M12', 'M11', 'M19', 'M3', 'M6', 'M18', 'M15'].includes(v[0]);
+hctx.fillStyle = isKey ? '#fef08a' : 'rgba(254, 240, 138, 0.78)';
+hctx.beginPath(); hctx.arc(p[0], p[1], isKey ? 3.5 : 2.5, 0, Math.PI * 2); hctx.fill();
+hctx.fillStyle = 'rgba(5, 22, 17, 0.82)';
+hctx.fillRect(p[0] + 4, p[1] - 9, hctx.measureText(v[0]).width + 5, 13);
+hctx.fillStyle = isKey ? '#fde047' : '#d1fae5';
+hctx.fillText(v[0], p[0] + 6, p[1] + 1);
+});
+if (state.showStaking) {
+activeMode.stake_pts_xy.forEach((sp) => {
+const p = projectPoint([sp[1], sp[2], sp[3] + 0.8], vp, w, h);
+if (!p) return;
+hctx.fillStyle = '#f97316';
+hctx.strokeStyle = '#fbfdf9';
+hctx.lineWidth = 1.5;
+hctx.beginPath(); hctx.arc(p[0], p[1], 5, 0, Math.PI * 2); hctx.fill(); hctx.stroke();
+hctx.font = '800 11px sans-serif';
+hctx.fillStyle = '#ffedd5';
+hctx.fillText(sp[0], p[0] + 7, p[1] - 3);
+});
+}
+if (state.rulerPts.length > 0) {
+const rp = state.rulerPts.map((pt) => projectPoint([pt.x, pt.y, pt.z], vp, w, h));
+rp.forEach((p, idx) => {
+if (!p) return;
+hctx.fillStyle = '#22d3ee';
+hctx.beginPath(); hctx.arc(p[0], p[1], 6, 0, Math.PI * 2); hctx.fill();
+hctx.fillStyle = '#cffafe';
+hctx.fillText(`#${idx + 1} ${state.rulerPts[idx].name}`, p[0] + 8, p[1] + 4);
+});
+if (rp[0] && rp[1]) {
+hctx.strokeStyle = '#22d3ee';
+hctx.lineWidth = 2.6;
+hctx.beginPath(); hctx.moveTo(rp[0][0], rp[0][1]); hctx.lineTo(rp[1][0], rp[1][1]); hctx.stroke();
+}
+}
+function drawDim3D(ptA, ptB, label, col, dyOff) {
+const pA = projectPoint(ptA, vp, w, h);
+const pB = projectPoint(ptB, vp, w, h);
+if (!pA || !pB) return;
+const dx = pB[0] - pA[0], dy = pB[1] - pA[1];
+const len = Math.hypot(dx, dy);
+if (len < 28) return;
+const ux = dx / len, uy = dy / len;
+const nx = -uy * (dyOff || 0), ny = ux * (dyOff || 0);
+const x1 = pA[0] + nx, y1 = pA[1] + ny, x2 = pB[0] + nx, y2 = pB[1] + ny;
+hctx.save();
+hctx.strokeStyle = col;
+hctx.fillStyle = col;
+hctx.lineWidth = 1.8;
+if (Math.abs(dyOff || 0) > 2) {
+hctx.setLineDash([3, 3]);
+hctx.beginPath(); hctx.moveTo(pA[0], pA[1]); hctx.lineTo(x1, y1); hctx.moveTo(pB[0], pB[1]); hctx.lineTo(x2, y2); hctx.stroke();
+hctx.setLineDash([]);
+}
+hctx.beginPath(); hctx.moveTo(x1, y1); hctx.lineTo(x2, y2); hctx.stroke();
+const ah = 6.5, aw = 3.6;
+hctx.beginPath();
+hctx.moveTo(x1, y1); hctx.lineTo(x1 + ux * ah - uy * aw, y1 + uy * ah + ux * aw); hctx.lineTo(x1 + ux * ah + uy * aw, y1 + uy * ah - ux * aw); hctx.closePath(); hctx.fill();
+hctx.beginPath();
+hctx.moveTo(x2, y2); hctx.lineTo(x2 - ux * ah - uy * aw, y2 - uy * ah + ux * aw); hctx.lineTo(x2 - ux * ah + uy * aw, y2 - uy * ah - ux * aw); hctx.closePath(); hctx.fill();
+hctx.font = '800 10.5px sans-serif';
+const tw = hctx.measureText(label).width + 12;
+const mx = (x1 + x2) * 0.5, my = (y1 + y2) * 0.5;
+hctx.fillStyle = 'rgba(6, 22, 17, 0.92)';
+hctx.strokeStyle = col;
+hctx.lineWidth = 1.3;
+hctx.fillRect(mx - tw * 0.5, my - 10, tw, 19);
+hctx.strokeRect(mx - tw * 0.5, my - 10, tw, 19);
+hctx.fillStyle = col;
+hctx.fillText(label, mx - tw * 0.5 + 6, my + 3.5);
+hctx.restore();
+}
+if (state.showDims && !state.xrayCut) {
+const pd0 = activeMode.pads[0];
+const pu0 = pd0[0], pu1 = pd0[1], pv0 = pd0[2], pv1 = pd0[3], pz = pd0[4];
+const padW = (pu1 - pu0).toFixed(1), padD = (pv1 - pv0).toFixed(1);
+const rw = activeMode.road_widen_u;
+const s = state.stageVal;
+if (s < 0.55) {
+const m13 = uvToXY(0, 0), m11 = uvToXY(M.road_len, 0);
+drawDim3D([m13[0], m13[1], 0.3], [m11[0], m11[1], 0.3], 'Mặt tiền M13 tới M11: 38,09m (22,14m + 15,95m)', '#fde047', 18);
+const topMid = uvToXY(19.0, 0.5), botStream = uvToXY(-5.0, 46.5);
+drawDim3D([topMid[0], topMid[1], 0.2], [botStream[0], botStream[1], -13.2], 'Sâu dốc tự nhiên: 55,6m (Hạ cốt -13,6m)', '#6ee7b7', 0);
+} else if (s < 1.55) {
+const cBL = uvToXY(pu0, pv1), cBR = uvToXY(pu1, pv1), cFR = uvToXY(pu1, pv0);
+const wMat = state.wallBrick ? 'Gạch đôi 220 + Bổ trụ @2,8m' : 'Kè đá hộc M100';
+drawDim3D([cBL[0], cBL[1], pz + 0.2], [cBR[0], cBR[1], pz + 0.2], `Dài tường lưng: ${padW}m · Cao <=${activeMode.max_wall_h_m}m (${wMat})`, '#fb923c', -16);
+drawDim3D([cFR[0], cFR[1], pz + 0.2], [cBR[0], cBR[1], pz + 0.2], `Hồi sâu: ${padD}m`, '#fde047', 16);
+} else if (s < 2.55) {
+const cBL = uvToXY(pu0, pv1), cBR = uvToXY(pu1, pv1), cFR = uvToXY(pu1, pv0);
+drawDim3D([cBL[0], cBL[1], pz + 0.25], [cBR[0], cBR[1], pz + 0.25], `Ngang nền đắp: ${padW}m (${activeMode.trucks_6m3} xe đất · Cốt ${pz}m)`, '#fed7aa', -16);
+drawDim3D([cFR[0], cFR[1], pz + 0.25], [cBR[0], cBR[1], pz + 0.25], `Sâu: ${padD}m (= ${activeMode.p1_m2}m²)`, '#fde047', 16);
+if (pu0 > 2.2) {
+const lEdge = uvToXY(0.4, (pv0 + pv1) * 0.5), lPad = uvToXY(pu0, (pv0 + pv1) * 0.5);
+drawDim3D([lEdge[0], lEdge[1], pz], [lPad[0], lPad[1], pz], `Chừa trái ${(pu0 - 0.4).toFixed(1)}m`, '#86efac', 0);
+}
+if (pu1 < 32.2) {
+const rPad = uvToXY(pu1, (pv0 + pv1) * 0.5), rEdge = uvToXY(35.0, (pv0 + pv1) * 0.5);
+drawDim3D([rPad[0], rPad[1], pz], [rEdge[0], rEdge[1], pz], `Chừa phải ${(35.0 - pu1).toFixed(1)}m`, '#86efac', 0);
+}
+} else if (!state.showFengShui) {
+const rA = uvToXY(rw[0], 1.3), rB = uvToXY(rw[1], 1.3);
+drawDim3D([rA[0], rA[1], 0.18], [rB[0], rB[1], 0.18], `Đường bê tông 6,0m: Dài ${(rw[1] - rw[0]).toFixed(1)}m (Cạp rộng +${rw[2]}m)`, '#bae6fd', -8);
+const cBL = uvToXY(pu0, pv1), cBR = uvToXY(pu1, pv1), cFR = uvToXY(pu1, pv0);
+const zDim = s > 4.3 ? pz + 4.9 : pz + 0.3;
+drawDim3D([cBL[0], cBL[1], zDim], [cBR[0], cBR[1], zDim], `Ngang nền: ${padW}m`, '#fde047', -12);
+drawDim3D([cFR[0], cFR[1], pz + 0.3], [cBR[0], cBR[1], pz + 0.3], `Sâu: ${padD}m`, '#fde047', 36);
+if (activeMode.tea_piazza && w >= 640) {
+const tp = activeMode.tea_piazza;
+const tL = uvToXY(tp[0] - tp[2] * 0.5, tp[1] + tp[3] * 0.5), tR = uvToXY(tp[0] + tp[2] * 0.5, tp[1] + tp[3] * 0.5);
+drawDim3D([tL[0], tL[1], tp[4] + 0.25], [tR[0], tR[1], tp[4] + 0.25], `Đài trà ${tp[2].toFixed(1)}×${tp[3].toFixed(1)}m · Tâm Ø${((tp[5]||1.2)*2).toFixed(1)}m (${tp[4]}m)`, '#fde68a', -12);
+} else if (activeMode.pool && w >= 640) {
+const pl = activeMode.pool;
+const pL = uvToXY(pl[0], pl[3]), pR = uvToXY(pl[1], pl[3]);
+drawDim3D([pL[0], pL[1], pl[4] + 0.25], [pR[0], pR[1], pl[4] + 0.25], `Hồ bơi ${(pl[1] - pl[0]).toFixed(1)}×${(pl[3] - pl[2]).toFixed(1)}m`, '#7dd3fc', -12);
+}
+if (w >= 680) {
+["M15","M17","M18","M2","M4","M6","M8"].forEach((mk) => {
+const vt = SSOT.vertices.find((v) => v[0] === mk);
+if (!vt) return;
+let bd = 999, bp = null;
+activeMode.path_xy.forEach((p) => { const d = Math.hypot(vt[1] - p[0], vt[2] - p[1]); if (d < bd) { bd = d; bp = p; } });
+if (bp) drawDim3D([vt[1], vt[2], naturalZ(vt[1], vt[2]) + 0.35], [bp[0], bp[1], naturalZ(bp[0], bp[1]) + 0.35], `${mk}->Lối: ${bd.toFixed(1)}m`, '#22d3ee', 0);
+});
+}
+}
+}
+if (state.stageVal >= 2.2 && !state.xrayCut) {
+hctx.font = '800 10.5px sans-serif';
+activeMode.parking.forEach((pk) => {
+const pMid = uvToXY((pk[0] + pk[1]) * 0.5, (pk[2] + pk[3]) * 0.5);
+const ppk = projectPoint([pMid[0], pMid[1], pk[5] + (state.stageVal > 4.2 ? 1.85 : 0.45)], vp, w, h);
+if (!ppk) return;
+const dimSuffix = state.showDims && w >= 600 ? ` (${(pk[1] - pk[0]).toFixed(1)}×${(pk[3] - pk[2]).toFixed(1)}m)` : '';
+const pTag = `🅿️ ${pk[4]}${dimSuffix}`;
+const ptw = hctx.measureText(pTag).width + 12;
+hctx.fillStyle = 'rgba(10, 32, 46, 0.92)';
+hctx.strokeStyle = '#38bdf8';
+hctx.lineWidth = 1.4;
+hctx.fillRect(ppk[0] - ptw * 0.5, ppk[1] - 18, ptw, 19);
+hctx.strokeRect(ppk[0] - ptw * 0.5, ppk[1] - 18, ptw, 19);
+hctx.fillStyle = '#e0f2fe';
+hctx.fillText(pTag, ppk[0] - ptw * 0.5 + 6, ppk[1] - 5);
+});
+if (activeMode.in_yard_ramp && !state.showFengShui && w >= 560) {
+const rp = activeMode.in_yard_ramp;
+const rMid = uvToXY((rp[0] + rp[1]) * 0.5, rp[2] + 1.4);
+const prp = projectPoint([rMid[0], rMid[1], activeMode.pads[0][4] + (state.stageVal > 4.2 ? 1.75 : 0.45)], vp, w, h);
+if (prp) {
+const rTag = '1 Cổng Chính giữa (±0,00m bằng đường): Xe vào thẳng sân 364m²';
+const rtw = hctx.measureText(rTag).width + 14;
+hctx.fillStyle = 'rgba(10, 38, 28, 0.92)';
+hctx.strokeStyle = '#34d399';
+hctx.lineWidth = 1.4;
+hctx.fillRect(prp[0] - rtw * 0.5, prp[1] - 18, rtw, 20);
+hctx.strokeRect(prp[0] - rtw * 0.5, prp[1] - 18, rtw, 20);
+hctx.fillStyle = '#d1fae5';
+hctx.fillText(rTag, prp[0] - rtw * 0.5 + 7, prp[1] - 4);
+}
+}
+}
+if (state.showFengShui && !state.xrayCut) {
+const pd0 = activeMode.pads[0];
+const padW = pd0[1] - pd0[0], padD = pd0[3] - pd0[2];
+const ctrXY = uvToXY((pd0[0] + pd0[1]) * 0.5, (pd0[2] + pd0[3]) * 0.5);
+const cz = stageZ(ctrXY[0], ctrXY[1], activeMode, state.stageVal, state.wallMode) + 0.16;
+const radOut = Math.max(2.8, Math.min(4.75, Math.min(padW, padD) * 0.42));
+const radIn = radOut * 0.76;
+const info = evalFengShuiAzimuth(state.fengShuiDeg);
+const fDeg = info.faceDeg, sDeg = info.sitDeg;
+hctx.save();
+function azPt(deg, r, zOff) {
+const rd = (deg * Math.PI) / 180.0;
+return [ctrXY[0] + Math.sin(rd) * r, ctrXY[1] + Math.cos(rd) * r, cz + (zOff || 0)];
+}
+function drawWedge(a0, a1, rMax, fillRgba, strokeHex) {
+const pc = projectPoint([ctrXY[0], ctrXY[1], cz], vp, w, h);
+if (!pc) return;
+hctx.beginPath();
+hctx.moveTo(pc[0], pc[1]);
+for (let a = a0; a <= a1 + 0.05; a += 0.9) {
+const pp = projectPoint(azPt(Math.min(a1, a), rMax, 0), vp, w, h);
+if (pp) hctx.lineTo(pp[0], pp[1]);
+}
+hctx.closePath();
+hctx.fillStyle = fillRgba;
+hctx.strokeStyle = strokeHex;
+hctx.lineWidth = 1.4;
+hctx.fill();
+hctx.stroke();
+}
+drawWedge(16.875, 22.5, radOut, 'rgba(16, 185, 129, 0.30)', '#34d399');
+drawWedge(196.875, 202.5, radOut, 'rgba(245, 158, 11, 0.24)', '#fbbf24');
+if (fDeg < 16.875 || fDeg > 22.5) {
+drawWedge(
+info.hexA0,
+info.hexA1,
+radOut,
+info.warn ? 'rgba(239, 68, 68, 0.36)' : 'rgba(56, 189, 248, 0.34)',
+info.warn ? '#f87171' : '#38bdf8'
+);
+}
+for (const rr of [radOut, radIn]) {
+hctx.beginPath();
+let okR = false;
+for (let d = 0; d <= 360; d += 5) {
+const pr = projectPoint(azPt(d, rr, 0), vp, w, h);
+if (!pr) continue;
+if (!okR) { hctx.moveTo(pr[0], pr[1]); okR = true; } else hctx.lineTo(pr[0], pr[1]);
+}
+hctx.strokeStyle = rr === radOut ? 'rgba(250, 204, 21, 0.94)' : 'rgba(253, 224, 71, 0.55)';
+hctx.lineWidth = rr === radOut ? 2.2 : 1.3;
+hctx.stroke();
+}
+for (let d = 0; d < 360; d += 15) {
+const pIn = projectPoint(azPt(d + 7.5, radIn, 0), vp, w, h);
+const pOut = projectPoint(azPt(d + 7.5, radOut, 0), vp, w, h);
+if (pIn && pOut) {
+hctx.strokeStyle = 'rgba(254, 240, 138, 0.52)';
+hctx.lineWidth = 1.1;
+hctx.beginPath(); hctx.moveTo(pIn[0], pIn[1]); hctx.lineTo(pOut[0], pOut[1]); hctx.stroke();
+}
+}
+const ringLabels = [
+[0, '0° TÝ (BẮC)', '#7dd3fc'],
+[90, '90° MÃO', '#cbd5e1'],
+[180, '180° NGỌ (NAM)', '#fca5a5'],
+[270, '270° DẬU', '#cbd5e1'],
+];
+hctx.font = '800 10px sans-serif';
+ringLabels.forEach((rl) => {
+const dAngF = Math.min(Math.abs(fDeg - rl[0]), 360 - Math.abs(fDeg - rl[0]));
+const dAngS = Math.min(Math.abs(sDeg - rl[0]), 360 - Math.abs(sDeg - rl[0]));
+if (dAngF < 13 || dAngS < 11) return;
+const pr = projectPoint(azPt(rl[0], radOut + 1.15, 0.08), vp, w, h);
+if (!pr) return;
+const tw = hctx.measureText(rl[1]).width + 8;
+hctx.fillStyle = 'rgba(6, 20, 16, 0.90)';
+hctx.strokeStyle = rl[2];
+hctx.lineWidth = 1.1;
+hctx.fillRect(pr[0] - tw * 0.5, pr[1] - 8, tw, 16);
+hctx.strokeRect(pr[0] - tw * 0.5, pr[1] - 8, tw, 16);
+hctx.fillStyle = rl[2];
+hctx.fillText(rl[1], pr[0] - tw * 0.5 + 4, pr[1] + 3.5);
+});
+const pRdS = projectPoint(azPt(209.06, radOut + 0.4, 0.05), vp, w, h);
+const pRdN = projectPoint(azPt(29.06, radOut + 2.6, 0.05), vp, w, h);
+if (pRdS && pRdN) {
+hctx.strokeStyle = 'rgba(226, 232, 240, 0.58)';
+hctx.lineWidth = 1.5;
+hctx.setLineDash([4, 4]);
+hctx.beginPath(); hctx.moveTo(pRdS[0], pRdS[1]); hctx.lineTo(pRdN[0], pRdN[1]); hctx.stroke();
+hctx.setLineDash([]);
+hctx.fillStyle = '#cbd5e1';
+hctx.fillText('Vuông đường 29,1°', pRdN[0] + 5, pRdN[1] + 3);
+}
+const pSit = projectPoint(azPt(sDeg, radOut + 1.1, 0.14), vp, w, h);
+const pCtr = projectPoint([ctrXY[0], ctrXY[1], cz + 0.12], vp, w, h);
+const pKnob = projectPoint(azPt(fDeg, radOut, 0.14), vp, w, h);
+const pFace = projectPoint(azPt(fDeg, radOut + 2.4, 0.14), vp, w, h);
+state._fsHit = pCtr ? { ctr: pCtr, knob: pKnob, tip: pFace, vp, ctrXY, cz, radOut, w, h } : null;
+if (pSit && pCtr && pFace) {
+const rayCol = info.warn ? '#fb923c' : '#facc15';
+hctx.strokeStyle = rayCol;
+hctx.lineWidth = 3.4;
+hctx.beginPath(); hctx.moveTo(pSit[0], pSit[1]); hctx.lineTo(pCtr[0], pCtr[1]); hctx.lineTo(pFace[0], pFace[1]); hctx.stroke();
+const ax = pFace[0] - pCtr[0], ay = pFace[1] - pCtr[1], al = Math.hypot(ax, ay) || 1;
+const ux = ax / al, uy = ay / al;
+hctx.fillStyle = rayCol;
+hctx.beginPath();
+hctx.moveTo(pFace[0], pFace[1]);
+hctx.lineTo(pFace[0] - ux * 12 - uy * 6, pFace[1] - uy * 12 + ux * 6);
+hctx.lineTo(pFace[0] - ux * 12 + uy * 6, pFace[1] - uy * 12 - ux * 6);
+hctx.closePath();
+hctx.fill();
+if (pKnob) {
+hctx.beginPath();
+hctx.arc(pKnob[0], pKnob[1], 8.5, 0, Math.PI * 2);
+hctx.fillStyle = '#ea580c';
+hctx.fill();
+hctx.lineWidth = 2.2;
+hctx.strokeStyle = '#fef08a';
+hctx.stroke();
+hctx.beginPath();
+hctx.arc(pKnob[0], pKnob[1], 3.0, 0, Math.PI * 2);
+hctx.fillStyle = '#fbfdf9';
+hctx.fill();
+}
+const dockTopY = bottomDock ? bottomDock.getBoundingClientRect().top : h - 180;
+const maxBadgeY = dockTopY - 28;
+const fStr = fDeg.toFixed(1).replace('.', ',');
+const sStr = sDeg.toFixed(1).replace('.', ',');
+const fTxt = w < 640
+? `HƯỚNG ${fStr}° (${info.sonFace} · ${info.queFace} V${info.vanFace})`
+: `HƯỚNG ${fStr}° · Sơn ${info.sonFace} · Quẻ ${info.queFace} (Vận ${info.vanFace}) [Kéo nút cam để xoay]`;
+hctx.font = '800 11px sans-serif';
+const ftw = hctx.measureText(fTxt).width + 16;
+const fx = Math.max(12, Math.min(w - ftw - 12, pFace[0] - ftw * 0.5));
+const fy = Math.max(128, Math.min(maxBadgeY, pFace[1] + (pFace[1] < pCtr[1] ? -28 : 8)));
+hctx.fillStyle = info.warn ? 'rgba(76, 20, 14, 0.95)' : 'rgba(6, 46, 34, 0.95)';
+hctx.strokeStyle = rayCol;
+hctx.lineWidth = 1.9;
+hctx.fillRect(fx, fy, ftw, 22);
+hctx.strokeRect(fx, fy, ftw, 22);
+hctx.fillStyle = '#fef08a';
+hctx.fillText(fTxt, fx + 8, fy + 15);
+const sTxt = w < 640
+? `TỌA ${sStr}° (${info.sonSit} · ${info.queSit} V${info.vanSit})`
+: `TỌA LƯNG ${sStr}° · Sơn ${info.sonSit} · Quẻ ${info.queSit} (Vận ${info.vanSit})`;
+const stw = hctx.measureText(sTxt).width + 16;
+const sx = Math.max(12, Math.min(w - stw - 12, pSit[0] - stw * 0.5));
+const sy = Math.max(128, Math.min(maxBadgeY, pSit[1] + (pSit[1] >= pCtr[1] ? 8 : -26)));
+hctx.fillStyle = 'rgba(58, 22, 12, 0.94)';
+hctx.strokeStyle = '#fb923c';
+hctx.lineWidth = 1.6;
+hctx.fillRect(sx, sy, stw, 21);
+hctx.strokeRect(sx, sy, stw, 21);
+hctx.fillStyle = '#fed7aa';
+hctx.fillText(sTxt, sx + 8, sy + 14.5);
+}
+hctx.restore();
+} else {
+state._fsHit = null;
+}
+if (state.stageVal >= 3.2 && state.stageVal <= 4.35 && !state.xrayCut && !state.showFengShui) {
+const pd0 = activeMode.pads[0];
+const padMid = uvToXY((pd0[0] + pd0[1]) * 0.5, pd0[2] + (pd0[3] - pd0[2]) * 0.56);
+const pp = projectPoint([padMid[0], padMid[1], pd0[4] + 0.5], vp, w, h);
+if (pp) {
+const tag = w < 560
+? `NỀN PHẲNG ${activeMode.p1_m2}m² (${pd0[4]}m · 0 Nhà)`
+: `NỀN PHẲNG ${activeMode.p1_m2}m² (Cốt ${pd0[4]}m · Căng dây khuôn nhà · 0 Nhà)`;
+hctx.font = '800 11.5px sans-serif';
+const tw = hctx.measureText(tag).width + 16;
+hctx.fillStyle = 'rgba(8, 30, 23, 0.90)';
+hctx.strokeStyle = '#facc15';
+hctx.lineWidth = 1.6;
+hctx.fillRect(pp[0] - tw * 0.5, pp[1] - 12, tw, 22);
+hctx.strokeRect(pp[0] - tw * 0.5, pp[1] - 12, tw, 22);
+hctx.fillStyle = '#fef08a';
+hctx.fillText(tag, pp[0] - tw * 0.5 + 8, pp[1] + 3);
+}
+}
+if (state.xrayCut) {
+const pd0 = activeMode.pads[0];
+const cutU = (pd0[0] + pd0[1]) * 0.5;
+hctx.save();
+hctx.strokeStyle = '#fbfdf9';
+hctx.lineWidth = 2.4;
+hctx.setLineDash([7, 5]);
+hctx.beginPath();
+let startedCut = false;
+for (let vv = -3.0; vv <= 48.0; vv += 1.0) {
+const xy = uvToXY(cutU, vv);
+const pr = projectPoint([xy[0], xy[1], naturalZ(xy[0], xy[1]) + 0.04], vp, w, h);
+if (!pr) continue;
+if (!startedCut) { hctx.moveTo(pr[0], pr[1]); startedCut = true; }
+else hctx.lineTo(pr[0], pr[1]);
+}
+hctx.stroke();
+hctx.setLineDash([]);
+const backXY = uvToXY(cutU, pd0[3] - 0.8);
+const zNatBack = naturalZ(backXY[0], backXY[1]);
+const zCurBack = stageZ(backXY[0], backXY[1], activeMode, state.stageVal);
+const callouts = [
+{ u: cutU, v: -0.4, z: 0.25, dx: -175, dy: -28, txt: 'Đường bê tông 6,0m (±0,00m)', col: '#bae6fd' },
+{ u: cutU, v: (pd0[2] + pd0[3]) * 0.45, z: (zNatBack + zCurBack) * 0.5, dx: -220, dy: -34, txt: `Cốt nền ${pd0[4]}m · Nêm đất sỏi đỏ đầm lớp 30cm`, col: '#fed7aa' },
+{
+u: cutU,
+v: pd0[3] + 0.35,
+z: pd0[4] - 0.75,
+dx: 18,
+dy: 20,
+txt: state.wallBrick
+? `Tường đôi Gạch Đỏ 220 + Bổ trụ @2,8m (<= ${activeMode.max_wall_h_m}m) + Ống Φ90`
+: `Kè đá M100 (Cao <=${activeMode.max_wall_h_m}m) + Ống PVC Φ90/2m`,
+col: state.wallBrick ? '#fca5a5' : '#fde68a',
+},
+{ u: cutU, v: 29.5, z: naturalZ(uvToXY(cutU, 29.5)[0], uvToXY(cutU, 29.5)[1]), dx: 16, dy: -26, txt: 'Đường đồi tự nhiên gốc (Nét đứt sáng)', col: '#fbfdf9' },
+];
+hctx.font = '800 11px sans-serif';
+callouts.forEach((co) => {
+const cxy = uvToXY(co.u, co.v);
+const p = projectPoint([cxy[0], cxy[1], co.z], vp, w, h);
+if (!p) return;
+const bx = p[0] + co.dx, by = p[1] + co.dy;
+const tw = hctx.measureText(co.txt).width + 12;
+hctx.strokeStyle = co.col;
+hctx.lineWidth = 1.4;
+hctx.beginPath(); hctx.moveTo(p[0], p[1]); hctx.lineTo(bx + (co.dx < 0 ? tw : 0), by); hctx.stroke();
+hctx.fillStyle = co.col;
+hctx.beginPath(); hctx.arc(p[0], p[1], 3.2, 0, Math.PI * 2); hctx.fill();
+hctx.fillStyle = 'rgba(6, 20, 16, 0.92)';
+hctx.fillRect(bx, by - 10, tw, 20);
+hctx.strokeRect(bx, by - 10, tw, 20);
+hctx.fillStyle = co.col;
+hctx.fillText(co.txt, bx + 6, by + 4);
+});
+hctx.restore();
+}
+const cp0 = projectPoint([0, -2, 2], vp, w, h);
+const cpN = projectPoint([0, 6, 2], vp, w, h);
+if (cp0 && cpN && w >= 640) {
+const ang = Math.atan2(cpN[1] - cp0[1], cpN[0] - cp0[0]);
+const dockTopY = bottomDock ? bottomDock.getBoundingClientRect().top : h - 180;
+const cx = w - 40, cy = dockTopY - 36;
+hctx.translate(cx, cy);
+hctx.fillStyle = 'rgba(8, 30, 23, 0.88)';
+hctx.strokeStyle = 'rgba(245, 198, 78, 0.65)';
+hctx.lineWidth = 1.5;
+hctx.beginPath(); hctx.arc(0, 0, 22, 0, Math.PI * 2); hctx.fill(); hctx.stroke();
+hctx.rotate(ang + Math.PI * 0.5);
+hctx.fillStyle = '#ef4444';
+hctx.beginPath(); hctx.moveTo(0, -16); hctx.lineTo(-5, 0); hctx.lineTo(5, 0); hctx.closePath(); hctx.fill();
+hctx.fillStyle = '#fde68a';
+hctx.font = '800 10px sans-serif';
+hctx.fillText('B', -3.5, -17);
+}
+hctx.restore();
+}
+updateModeUI();
+updateSolarUI();
+setFengShuiDeg(state.fengShuiDeg);
+setDockTab("stage", false);
+rebuildGeometry();
+resizeCanvases();
+syncOverlayBounds();
+window.addEventListener("resize", () => {
+resizeCanvases();
+syncOverlayBounds();
+});
+let lastTs = performance.now();
+function frame(now) {
+const dt = Math.min(0.05, (now - lastTs) * 0.001);
+lastTs = now;
+resizeCanvases();
+if (state.playingStage) {
+state.stageVal += dt * 0.55;
+if (state.stageVal >= 5.0) {
+state.stageVal = 5.0;
+state.playingStage = false;
+setPlayIcon("icoPlayStage", false);
+}
+rebuildGeometry();
+}
+if (state.playingSun) {
+state.hour += dt * 1.4;
+if (state.hour > 18.5) state.hour = 6.0;
+sunSlider.value = state.hour.toFixed(2);
+updateSolarUI();
+}
+const k = prefersReducedMotion() ? 1.0 : 1 - Math.exp(-14 * dt);
+state.yaw += (state.tYaw - state.yaw) * k;
+state.pitch += (state.tPitch - state.pitch) * k;
+state.dist += (state.tDist - state.dist) * k;
+for (let i = 0; i < 3; i++) state.target[i] += (state.tTarget[i] - state.target[i]) * k;
+const cTarget = renderer.kind === "WebGL2" ? glCanvas : fbCanvas;
+const eye = getCamEye();
+const view = Mat4.lookAt(eye, state.target, [0, 0, 1]);
+const proj = Mat4.perspective(getCameraFovY(cTarget.width, cTarget.height), cTarget.width / (cTarget.height || 1), 0.5, 320);
+const vp = Mat4.mul(proj, view);
+const sun = computeHongNinhSun(state.season, state.hour);
+const yawDiff = Math.abs(Math.atan2(Math.sin(state.tYaw - ROAD_VIEW_BASE.yaw), Math.cos(state.tYaw - ROAD_VIEW_BASE.yaw)));
+btnAlignRoad.classList.toggle("active-gold", yawDiff < 0.03);
+renderer.render(vp, sun, now * 0.001, cTarget.width, cTarget.height);
+drawHud(vp, sun, now * 0.001);
+requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+const galModal = document.getElementById("galModal");
+const gmGrid = document.getElementById("gmGrid");
+const galLb = document.getElementById("galLightbox");
+const lbImg = document.getElementById("lbImg");
+let galCat = "all", galList = SSOT.gallery || [], lbIdx = 0;
+function renderGalGrid() {
+galList = (SSOT.gallery || []).filter((it) => galCat === "all" || it.cat === galCat);
+gmGrid.innerHTML = galList.map((it, idx) => `
+<article class="gm-card" data-idx="${idx}" tabindex="0" role="button"><div class="gm-thumb-wrap"><img class="gm-thumb" loading="lazy" src="${it.src}" alt="${it.title}" /><span class="gm-badge">${it.badge}</span><span class="gm-zoom-hint">Bấm phóng to</span></div><div class="gm-info"><div class="gm-ctitle">${it.title}</div><div class="gm-cdesc">${it.desc}</div></div></article>`).join("");
+gmGrid.querySelectorAll(".gm-card").forEach((el) => {
+el.addEventListener("click", () => openLb(+el.dataset.idx));
+el.addEventListener("keydown", (ev) => {
+if (ev.key === "Enter" || ev.key === " ") {
+ev.preventDefault();
+openLb(+el.dataset.idx);
+}
+});
+});
+}
+function openLb(idx) {
+if (!galList.length) return;
+lbIdx = (idx + galList.length) % galList.length;
+const it = galList[lbIdx];
+lbImg.classList.remove("zoomed");
+lbImg.src = it.src;
+document.getElementById("lbCounter").textContent = `${it.badge} · ${lbIdx + 1} / ${galList.length}`;
+document.getElementById("lbTitle").textContent = it.title;
+document.getElementById("lbDesc").textContent = it.desc;
+galLb.classList.add("open");
+}
+document.getElementById("btnGallery").addEventListener("click", () => {
+renderGalGrid();
+galModal.classList.add("open");
+});
+document.getElementById("gmClose").addEventListener("click", () => galModal.classList.remove("open"));
+document.querySelectorAll("#gmTabs .gm-tab").forEach((b) => {
+b.addEventListener("click", () => {
+document.querySelectorAll("#gmTabs .gm-tab").forEach((x) => x.classList.remove("active"));
+b.classList.add("active");
+galCat = b.dataset.cat;
+renderGalGrid();
+});
+});
+const toggleLbZoom = () => lbImg.classList.toggle("zoomed");
+lbImg.addEventListener("click", toggleLbZoom);
+document.getElementById("lbZoomBtn").addEventListener("click", toggleLbZoom);
+document.getElementById("lbClose").addEventListener("click", () => galLb.classList.remove("open"));
+document.getElementById("lbPrev").addEventListener("click", () => openLb(lbIdx - 1));
+document.getElementById("lbNext").addEventListener("click", () => openLb(lbIdx + 1));
+window.addEventListener("keydown", (ev) => {
+if (galLb.classList.contains("open")) {
+if (ev.key === "Escape") galLb.classList.remove("open");
+else if (ev.key === "ArrowLeft") openLb(lbIdx - 1);
+else if (ev.key === "ArrowRight") openLb(lbIdx + 1);
+} else if (galModal.classList.contains("open") && ev.key === "Escape") {
+galModal.classList.remove("open");
+} else if (document.getElementById("drawer")?.classList.contains("open") && ev.key === "Escape") {
+document.getElementById("drawer").classList.remove("open");
+state.showStaking = false;
+btnStaking?.classList.remove("active-gold");
+}
+});
+}
+if (typeof window !== "undefined" && typeof document !== "undefined" && !globalThis.__TEST_MODE__) {
+if (document.readyState === "loading") {
+document.addEventListener("DOMContentLoaded", initApp);
+} else {
+initApp();
+}
+}
+</script></body></html>

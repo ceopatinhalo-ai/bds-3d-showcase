@@ -1,0 +1,778 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+<title>Sa Bàn 3D Nội Thất CSG, Thước Lỗ Ban 52,2cm &amp; Tách Đôi Song Lập 1.570m²</title>
+<style>
+:root{--bg:#051611;--panel:rgba(7,27,21,.90);--border:rgba(245,198,78,.48);--gold:#f5c64e;--gold-hi:#fef08a;--emerald:#10b981;--cyan:#38bdf8;--text:#f8fafc;--muted:#a7f3d0;}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;user-select:none;}
+html,body{margin:0;padding:0;width:100%;height:100%;overflow:hidden;background:radial-gradient(circle at 50% 35%,#0c3528 0%,#051611 76%);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Segoe UI",Roboto,sans-serif;}
+#stage{position:fixed;inset:0;width:100%;height:100%;}
+#glCanvas,#fbCanvas,#hudCanvas{position:absolute;inset:0;width:100%;height:100%;display:block;}
+#glCanvas,#fbCanvas{touch-action:none;}
+#hudCanvas{pointer-events:none;z-index:5;}
+.top-bar{position:fixed;top:env(safe-area-inset-top,10px);left:10px;right:10px;z-index:20;display:flex;flex-direction:column;gap:8px;pointer-events:none;}
+.brand-row{pointer-events:auto;display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--panel);backdrop-filter:blur(12px);border:1.5px solid var(--border);border-radius:14px;padding:8px 14px;box-shadow:0 8px 24px rgba(0,0,0,.45);}
+.brand-title{font-size:13.5px;font-weight:800;color:var(--gold-hi);letter-spacing:.2px;}
+.brand-sub{font-size:11px;color:var(--muted);margin-top:2px;}
+.status-pill{padding:5px 10px;border-radius:999px;background:rgba(16,185,129,.18);border:1px solid rgba(52,211,153,.55);font-size:11px;font-weight:700;color:#6ee7b7;white-space:nowrap;}
+.action-strip{pointer-events:auto;display:flex;gap:7px;flex-wrap:wrap;}
+.act-btn{border:1.5px solid var(--border);background:rgba(7,25,19,.92);color:#e2e8f0;border-radius:12px;padding:8px 12px;font-size:12px;font-weight:800;cursor:pointer;display:flex;align-items:center;gap:6px;box-shadow:0 4px 12px rgba(0,0,0,.35);transition:transform .12s,background .15s,border-color .15s;}
+.act-btn:active{transform:scale(.96);}
+.act-btn.on{background:linear-gradient(135deg,rgba(234,179,8,.95),rgba(180,120,14,.96));border-color:var(--gold-hi);color:#051611;}
+.act-btn.cyan.on{background:linear-gradient(135deg,#7dd3fc,#38bdf8);border-color:#e0f2fe;color:#051611;}
+.act-btn.emerald.on{background:linear-gradient(135deg,#6ee7b7,#10b981);border-color:#d1fae5;color:#051611;}
+.hud-card{position:fixed;top:126px;left:10px;z-index:18;width:min(304px,calc(100vw - 20px));background:var(--panel);backdrop-filter:blur(12px);border:1.5px solid var(--border);border-radius:15px;padding:11px 13px;box-shadow:0 10px 28px rgba(0,0,0,.5);max-height:calc(100vh - 220px);overflow-y:auto;}
+.hud-card.collapsed .hc-body{display:none;}
+.hc-head{display:flex;align-items:center;justify-content:space-between;cursor:pointer;gap:8px;}
+.hc-title{font-size:12.5px;font-weight:800;color:var(--gold-hi);}
+.hc-toggle{border:1px solid var(--border);background:rgba(14,48,36,.9);color:var(--gold-hi);border-radius:8px;padding:3px 8px;font-size:11px;font-weight:700;cursor:pointer;}
+.hc-grid{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:9px;}
+.hc-stat{background:rgba(5,20,15,.8);border:1px solid rgba(167,243,208,.18);border-radius:10px;padding:6px 8px;}
+.hc-stat .k{font-size:10px;color:#94a3b8;font-weight:600;}
+.hc-stat .v{font-size:12.5px;color:#fff;font-weight:800;margin-top:2px;}
+.hc-stat.gold .v{color:var(--gold-hi);}
+.legal-box{margin-top:9px;padding:8px 10px;border-radius:10px;background:rgba(245,158,11,.12);border-left:3px solid var(--gold);font-size:11px;line-height:1.45;color:#fef3c7;}
+.loban-list{margin-top:9px;display:flex;flex-direction:column;gap:4px;}
+.lb-row{display:flex;justify-content:space-between;align-items:center;gap:6px;font-size:10.5px;background:rgba(6,24,18,.82);padding:5px 8px;border-radius:8px;border:1px solid rgba(52,211,153,.24);}
+.lb-cung{color:#6ee7b7;font-weight:800;white-space:nowrap;}
+.bottom-dock{position:fixed;left:10px;right:10px;bottom:env(safe-area-inset-bottom,10px);z-index:20;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;background:var(--panel);backdrop-filter:blur(12px);border:1.5px solid var(--border);border-radius:14px;padding:8px 12px;}
+.cam-pills{display:flex;gap:6px;flex-wrap:wrap;}
+.mini-btn{border:1px solid var(--border);background:rgba(8,36,27,.92);color:var(--text);border-radius:9px;padding:6px 10px;font-size:11px;font-weight:700;cursor:pointer;}
+.mini-btn.on{background:var(--gold);color:#051611;border-color:var(--gold-hi);}
+.sun-wrap{display:flex;align-items:center;gap:8px;font-size:11px;font-weight:700;color:var(--gold-hi);}
+input[type=range]{accent-color:#f5c64e;width:135px;}
+@media(max-width:740px){.hud-card{top:auto;bottom:76px;width:calc(100vw - 20px);max-height:38vh;}}
+</style>
+
+  <meta name="robots" content="noindex,nofollow">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Sa Bàn Quy Hoạch & Địa Hình 3D Tương Tác">
+  <meta property="og:title" content="Sa Bàn 3D Nội Thất Thước Lỗ Ban 52,2cm &amp; Phương Án Song Lập">
+  <meta property="og:description" content="Nhấc mái xem Sảnh Foyer 7s  •  15/15 cửa khóa cung Đỏ Lỗ Ban  •  Chia đôi 2×785,0 m²">
+  <meta property="og:url" content="https://ceopatinhalo-ai.github.io/bds-3d-showcase/hong-ninh-lo-ban/">
+  <meta property="og:image" content="https://ceopatinhalo-ai.github.io/bds-3d-showcase/hong-ninh-lo-ban/og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+</head>
+<body>
+<div id="stage">
+  <canvas id="glCanvas"></canvas>
+  <canvas id="fbCanvas"></canvas>
+  <canvas id="hudCanvas"></canvas>
+</div>
+<div class="top-bar">
+  <div class="brand-row">
+    <div>
+      <div class="brand-title">DINH THỰ ĐỐI XỨNG CSG • THƯỚC LỖ BAN 52,2CM &amp; TÁCH ĐÔI 2×785,0M²</div>
+      <div class="brand-sub">Thửa 32 Tờ 199 Hồng Ninh, Xã Ba Vì (1.570,0 m² • 150,0 m² ONT • MT 37,83 m) • Chuẩn Đường Ngang 0° • 100% Offline</div>
+    </div>
+    <div class="status-pill" id="fpsPill">WebGL2 120Hz</div>
+  </div>
+  <div class="action-strip">
+    <button class="act-btn on" id="btnLiftRoof" type="button">🏠 Nhấc Mái Xem Nội Thất (Sảnh Foyer 7s)</button>
+    <button class="act-btn emerald on" id="btnLoBan" type="button">📏 Thước Lỗ Ban 52,2cm</button>
+    <button class="act-btn cyan" id="btnTwinSplit" type="button">✂️ Tách Đôi 2 Sổ Song Lập (2×785,0m²)</button>
+    <button class="act-btn on" id="btnLuopan" type="button">☯️ La Bàn Vận 9 (18,5°)</button>
+  </div>
+</div>
+
+<aside class="hud-card" id="hudCard">
+  <div class="hc-head" id="hcHead">
+    <div class="hc-title" id="modeTitle">PHƯƠNG ÁN ĐƠN LẬP • DINH THỰ ĐỐI XỨNG 1:1 (PA W05)</div>
+    <button class="hc-toggle" id="hcToggle" type="button">Thu gọn</button>
+  </div>
+  <div class="hc-body">
+    <div class="hc-grid">
+      <div class="hc-stat gold"><div class="k">Diện tích nền / Lô</div><div class="v" id="stPadArea">262,1 m² phẳng</div></div>
+      <div class="hc-stat"><div class="k">Tường CSG đục cửa</div><div class="v" id="stWalls">Bao 220mm • Ngăn 110mm</div></div>
+      <div class="hc-stat gold"><div class="k">Chuẩn Lỗ Ban 52,2cm</div><div class="v" id="stLoBan">100% Cung Đỏ (15/15)</div></div>
+      <div class="hc-stat"><div class="k">Tràn ranh Sổ hồng</div><div class="v" id="stOverflow">0,000 m² (An toàn)</div></div>
+    </div>
+    <div class="legal-box" id="legalBox"></div>
+    <div class="loban-list" id="lobanList"></div>
+  </div>
+</aside>
+
+<div class="bottom-dock">
+  <div class="cam-pills">
+    <button class="mini-btn on" id="btnAlignRoad" type="button">🧭 Chuẩn Đường Ngang 0°</button>
+    <button class="mini-btn" id="btnFoyerCam" type="button">🎯 Soi Sảnh Foyer 7s</button>
+    <button class="mini-btn" id="btnTopCam" type="button">📐 Mặt Bằng 2D Trên Cao</button>
+  </div>
+  <div class="sun-wrap">
+    <span>☀️ Nắng Ba Vì:</span>
+    <input type="range" id="sunSlider" min="6" max="18" step="0.25" value="15.5" />
+    <span id="sunLabel">15:30</span>
+  </div>
+</div>
+
+<script>
+const SSOT = {"basis":{"p13":[-17.722,-16.057],"road_dir":[0.874128,-0.485696],"road_in":[0.485696,0.874128],"mid_road":[-1.0735,-25.3075],"ax_v":[-0.092034,0.995756],"l_axis":55.5663,"inward_azimuth_deg":29.06},"road_endpoints":{"m13":[-17.722,-16.057,0.0],"m11":[15.575,-34.558,0.0]},"parcel_xy":[[-17.722,-16.057],[1.633,-26.811],[15.575,-34.558],[17.084,-26.22],[18.825,-19.927],[19.069,-15.67],[16.192,-9.046],[11.972,0.656],[7.299,11.866],[5.138,24.411],[2.066,27.916],[-1.758,26.424],[-14.441,32.13],[-18.881,26.159],[-18.442,7.682],[-17.097,1.733],[-14.999,-4.031],[-11.514,-6.656]],"stream_xy":[[-14.441,32.13],[-1.758,26.424],[2.066,27.916],[5.138,24.411],[7.299,11.866],[11.972,0.656],[16.192,-9.046],[19.069,-15.67],[18.825,-19.927],[17.084,-26.22]],"single_pad_uv":[10.4,33.8,2.8,14.0],"villa_center_uv":[22.1,8.4],"csg_wall_boxes":[{"wall_id":"W_FRONT","is_ext":true,"box":[-9.0,-4.98,-3.9,-3.68,0.0,3.6]},{"wall_id":"W_FRONT","is_ext":true,"box":[-4.98,-3.92,-3.9,-3.68,0.0,1.06]},{"wall_id":"W_FRONT","is_ext":true,"box":[-4.98,-3.92,-3.9,-3.68,2.62,3.6]},{"wall_id":"W_FRONT","is_ext":true,"box":[-3.92,-1.06,-3.9,-3.68,0.0,3.6]},{"wall_id":"W_FRONT","is_ext":true,"box":[-1.06,1.06,-3.9,-3.68,2.62,3.6]},{"wall_id":"W_FRONT","is_ext":true,"box":[1.06,3.92,-3.9,-3.68,0.0,3.6]},{"wall_id":"W_FRONT","is_ext":true,"box":[3.92,4.98,-3.9,-3.68,0.0,1.06]},{"wall_id":"W_FRONT","is_ext":true,"box":[3.92,4.98,-3.9,-3.68,2.62,3.6]},{"wall_id":"W_FRONT","is_ext":true,"box":[4.98,9.0,-3.9,-3.68,0.0,3.6]},{"wall_id":"W_REAR","is_ext":true,"box":[-9.0,-6.83,3.68,3.9,0.0,3.6]},{"wall_id":"W_REAR","is_ext":true,"box":[-6.83,-5.27,3.68,3.9,0.0,0.76]},{"wall_id":"W_REAR","is_ext":true,"box":[-6.83,-5.27,3.68,3.9,2.36,3.6]},{"wall_id":"W_REAR","is_ext":true,"box":[-5.27,-1.28,3.68,3.9,0.0,3.6]},{"wall_id":"W_REAR","is_ext":true,"box":[-1.28,1.28,3.68,3.9,2.36,3.6]},{"wall_id":"W_REAR","is_ext":true,"box":[1.28,5.27,3.68,3.9,0.0,3.6]},{"wall_id":"W_REAR","is_ext":true,"box":[5.27,6.83,3.68,3.9,0.0,0.76]},{"wall_id":"W_REAR","is_ext":true,"box":[5.27,6.83,3.68,3.9,2.36,3.6]},{"wall_id":"W_REAR","is_ext":true,"box":[6.83,9.0,3.68,3.9,0.0,3.6]},{"wall_id":"W_LEFT","is_ext":true,"box":[-9.0,-8.78,-3.68,3.68,0.0,3.6]},{"wall_id":"W_RIGHT","is_ext":true,"box":[8.78,9.0,-3.68,3.68,0.0,3.6]},{"wall_id":"W_INT_FOYER_SCREEN","is_ext":false,"box":[-3.045,-2.28,-1.655,-1.545,0.0,3.6]},{"wall_id":"W_INT_FOYER_SCREEN","is_ext":false,"box":[-2.28,-1.22,-1.655,-1.545,2.36,3.6]},{"wall_id":"W_INT_FOYER_SCREEN","is_ext":false,"box":[-1.22,1.22,-1.655,-1.545,0.0,3.6]},{"wall_id":"W_INT_FOYER_SCREEN","is_ext":false,"box":[1.22,2.28,-1.655,-1.545,2.36,3.6]},{"wall_id":"W_INT_FOYER_SCREEN","is_ext":false,"box":[2.28,3.045,-1.655,-1.545,0.0,3.6]},{"wall_id":"W_INT_LEFT_WING","is_ext":false,"box":[-3.155,-3.045,-3.68,0.445,0.0,3.6]},{"wall_id":"W_INT_LEFT_WING","is_ext":false,"box":[-3.155,-3.045,0.445,1.255,2.12,3.6]},{"wall_id":"W_INT_LEFT_WING","is_ext":false,"box":[-3.155,-3.045,1.255,3.68,0.0,3.6]},{"wall_id":"W_INT_RIGHT_WING","is_ext":false,"box":[3.045,3.155,-3.68,-1.005,0.0,3.6]},{"wall_id":"W_INT_RIGHT_WING","is_ext":false,"box":[3.045,3.155,-1.005,-0.195,2.12,3.6]},{"wall_id":"W_INT_RIGHT_WING","is_ext":false,"box":[3.045,3.155,-0.195,1.07,0.0,3.6]},{"wall_id":"W_INT_RIGHT_WING","is_ext":false,"box":[3.045,3.155,1.07,2.63,2.36,3.6]},{"wall_id":"W_INT_RIGHT_WING","is_ext":false,"box":[3.045,3.155,2.63,3.68,0.0,3.6]},{"wall_id":"W_INT_MASTER_SPLIT","is_ext":false,"box":[-8.78,-4.955,0.145,0.255,0.0,3.6]},{"wall_id":"W_INT_MASTER_SPLIT","is_ext":false,"box":[-4.955,-4.145,0.145,0.255,2.12,3.6]},{"wall_id":"W_INT_MASTER_SPLIT","is_ext":false,"box":[-4.145,-3.155,0.145,0.255,0.0,3.6]},{"wall_id":"W_INT_MASTER_SPA","is_ext":false,"box":[-5.855,-5.745,-3.68,-1.945,0.0,3.6]},{"wall_id":"W_INT_MASTER_SPA","is_ext":false,"box":[-5.855,-5.745,-1.945,-1.255,2.03,3.6]},{"wall_id":"W_INT_MASTER_SPA","is_ext":false,"box":[-5.855,-5.745,-1.255,0.145,0.0,3.6]},{"wall_id":"W_INT_MASTER_WC_BAFFLE","is_ext":false,"box":[-7.405,-7.295,-3.68,-2.25,0.0,3.6]},{"wall_id":"W_INT_KITCHEN_SPLIT","is_ext":false,"box":[3.155,6.845,0.145,0.255,0.0,3.6]},{"wall_id":"W_INT_KITCHEN_SPLIT","is_ext":false,"box":[6.845,7.655,0.145,0.255,2.12,3.6]},{"wall_id":"W_INT_KITCHEN_SPLIT","is_ext":false,"box":[7.655,8.78,0.145,0.255,0.0,3.6]},{"wall_id":"W_INT_WC_RIGHT","is_ext":false,"box":[5.745,5.855,-3.68,0.145,0.0,3.6]},{"wall_id":"W_INT_WC_VESTIBULE","is_ext":false,"box":[3.155,4.105,-1.455,-1.345,0.0,3.6]},{"wall_id":"W_INT_WC_VESTIBULE","is_ext":false,"box":[4.105,4.795,-1.455,-1.345,2.03,3.6]},{"wall_id":"W_INT_WC_VESTIBULE","is_ext":false,"box":[4.795,5.745,-1.455,-1.345,0.0,3.6]}],"furniture":{"furniture_foyer_7s":[{"box":[-0.95,0.95,-2.18,-1.72,0.0,0.85],"rgb":[0.42,0.26,0.14],"label":"Console Foyer 7s"},{"box":[-0.75,0.75,-1.71,-1.66,1.05,2.35],"rgb":[0.95,0.8,0.28],"label":"Gương Mạ Vàng Foyer"},{"box":[-0.18,0.18,-2.06,-1.82,0.85,1.38],"rgb":[0.98,0.92,0.78],"label":"Bình Hoa Điểm Nhấn"},{"box":[-0.84,-0.64,-2.05,-1.85,0.85,1.25],"rgb":[0.99,0.85,0.42],"label":"Đèn Console Trái"},{"box":[0.64,0.84,-2.05,-1.85,0.85,1.25],"rgb":[0.99,0.85,0.42],"label":"Đèn Console Phải"},{"box":[-3.04,-2.55,-3.65,-2.15,0.0,3.2],"rgb":[0.35,0.28,0.22],"label":"Tủ Giày Âm Tường Trái"},{"box":[2.55,3.04,-3.65,-2.15,0.0,3.2],"rgb":[0.35,0.28,0.22],"label":"Tủ Áo Choàng Âm Phải"}],"furniture_living_island":[{"box":[-2.2,2.2,-0.5,2.95,0.0,0.03],"rgb":[0.76,0.72,0.62],"label":"Thảm Lớn Floating Island"},{"box":[-1.35,1.35,-0.25,0.65,0.04,0.44],"rgb":[0.93,0.9,0.82],"label":"Đệm Sofa Chính 3 Chỗ"},{"box":[-1.35,1.35,-0.25,-0.02,0.44,0.82],"rgb":[0.89,0.86,0.78],"label":"Tựa Lưng Sofa"},{"box":[-1.2,1.2,-0.66,-0.28,0.03,0.76],"rgb":[0.38,0.24,0.14],"label":"Console Sau Lưng Sofa"},{"box":[-0.75,0.75,1.1,1.95,0.04,0.45],"rgb":[0.88,0.84,0.76],"label":"Bàn Trà Đá Marble"},{"box":[-1.95,-1.15,1.1,1.95,0.04,0.72],"rgb":[0.82,0.68,0.42],"label":"Ghế Bành Tây"},{"box":[1.15,1.95,1.1,1.95,0.04,0.72],"rgb":[0.82,0.68,0.42],"label":"Ghế Bành Đông"},{"box":[-1.9,-1.42,-0.18,0.3,0.04,0.56],"rgb":[0.42,0.28,0.16],"label":"Side Table Tây"},{"box":[1.42,1.9,-0.18,0.3,0.04,0.56],"rgb":[0.42,0.28,0.16],"label":"Side Table Đông"}],"furniture_master_suite":[{"box":[-8.76,-8.62,0.9,3.1,0.0,1.35],"rgb":[0.36,0.24,0.16],"label":"Đầu Giường Master"},{"box":[-8.62,-6.58,1.0,3.0,0.0,0.55],"rgb":[0.95,0.94,0.9],"label":"Giường King Master"},{"box":[-8.62,-8.08,0.38,0.92,0.0,0.54],"rgb":[0.4,0.27,0.16],"label":"Tab Đầu Giường 1"},{"box":[-8.62,-8.08,3.08,3.62,0.0,0.54],"rgb":[0.4,0.27,0.16],"label":"Tab Đầu Giường 2"},{"box":[-8.48,-8.22,0.55,0.78,0.54,0.96],"rgb":[0.99,0.86,0.42],"label":"Đèn Ngủ Đối Xứng 1"},{"box":[-8.48,-8.22,3.22,3.45,0.54,0.96],"rgb":[0.99,0.86,0.42],"label":"Đèn Ngủ Đối Xứng 2"},{"box":[-5.72,-5.12,-3.65,-0.25,0.0,2.85],"rgb":[0.44,0.32,0.22],"label":"Tủ Walk-in Tây"},{"box":[-3.75,-3.18,-3.65,-0.25,0.0,2.85],"rgb":[0.44,0.32,0.22],"label":"Tủ Walk-in Đông"},{"box":[-6.95,-6.02,-3.45,-1.75,0.0,0.62],"rgb":[0.96,0.98,1.0],"label":"Bồn Tắm Spa Master"},{"box":[-8.75,-8.18,-1.95,-0.15,0.0,0.85],"rgb":[0.88,0.86,0.82],"label":"Lavabo Đôi Master"},{"box":[-8.65,-7.95,-3.48,-2.95,0.0,0.72],"rgb":[0.94,0.96,0.98],"label":"WC Master Giấu Kín"}],"furniture_dining_kitchen":[{"box":[4.55,7.55,1.65,2.75,0.0,0.76],"rgb":[0.36,0.22,0.12],"label":"Bàn Tiệc 10 Ghế"},{"box":[4.05,4.48,1.98,2.42,0.0,0.9],"rgb":[0.76,0.66,0.46],"label":"Ghế Chủ Tọa Tây"},{"box":[7.62,8.05,1.98,2.42,0.0,0.9],"rgb":[0.76,0.66,0.46],"label":"Ghế Chủ Tọa Đông"},{"box":[4.75,7.15,0.48,1.25,0.0,0.9],"rgb":[0.9,0.88,0.82],"label":"Đảo Bếp Khô"},{"box":[5.9,8.75,-3.65,-3.0,0.0,0.9],"rgb":[0.32,0.36,0.4],"label":"Quầy Bếp Ướt"},{"box":[8.1,8.75,-3.0,-0.5,0.0,0.9],"rgb":[0.32,0.36,0.4],"label":"Bếp Chiên Hút Mùi"},{"box":[3.35,4.05,-3.55,-3.0,0.0,0.72],"rgb":[0.94,0.96,0.98],"label":"WC Chung Giấu Kín"},{"box":[4.65,5.65,-3.65,-3.1,0.0,0.85],"rgb":[0.88,0.86,0.82],"label":"Lavabo Khu Phụ"},{"box":[4.6000000000000005,5.04,1.18,1.6,0.0,0.88],"rgb":[0.76,0.66,0.46],"label":"Ghế Tiệc Nam 1"},{"box":[4.6000000000000005,5.04,2.8,3.22,0.0,0.88],"rgb":[0.76,0.66,0.46],"label":"Ghế Tiệc Bắc 1"},{"box":[5.32,5.76,1.18,1.6,0.0,0.88],"rgb":[0.76,0.66,0.46],"label":"Ghế Tiệc Nam 2"},{"box":[5.32,5.76,2.8,3.22,0.0,0.88],"rgb":[0.76,0.66,0.46],"label":"Ghế Tiệc Bắc 2"},{"box":[6.04,6.4799999999999995,1.18,1.6,0.0,0.88],"rgb":[0.76,0.66,0.46],"label":"Ghế Tiệc Nam 3"},{"box":[6.04,6.4799999999999995,2.8,3.22,0.0,0.88],"rgb":[0.76,0.66,0.46],"label":"Ghế Tiệc Bắc 3"},{"box":[6.760000000000001,7.2,1.18,1.6,0.0,0.88],"rgb":[0.76,0.66,0.46],"label":"Ghế Tiệc Nam 4"},{"box":[6.760000000000001,7.2,2.8,3.22,0.0,0.88],"rgb":[0.76,0.66,0.46],"label":"Ghế Tiệc Bắc 4"}]},"openings":[{"id":"OP_MAIN_DOOR","name":"Cửa Đại Hội Chính Tâm (Foyer 7s)","wall":"W_FRONT","center":0.0,"width_mm":2120,"height_mm":2620,"width_loban":{"cung":"Quý Nhân","is_red":true},"height_loban":{"cung":"Quý Nhân","is_red":true}},{"id":"OP_WIN_FRONT_W","name":"Cửa Sổ Hông Mặt Tiền (Tây)","wall":"W_FRONT","center":-4.45,"width_mm":1060,"height_mm":1560,"width_loban":{"cung":"Quý Nhân","is_red":true},"height_loban":{"cung":"Tể Tướng","is_red":true}},{"id":"OP_WIN_FRONT_E","name":"Cửa Sổ Hông Mặt Tiền (Đông)","wall":"W_FRONT","center":4.45,"width_mm":1060,"height_mm":1560,"width_loban":{"cung":"Quý Nhân","is_red":true},"height_loban":{"cung":"Tể Tướng","is_red":true}},{"id":"OP_REAR_SLIDER","name":"Hệ Vách Kính Trượt View Suối (29,06°)","wall":"W_REAR","center":0.0,"width_mm":2560,"height_mm":2360,"width_loban":{"cung":"Tể Tướng","is_red":true},"height_loban":{"cung":"Phúc Lộc / Nhân Lộc","is_red":true}},{"id":"OP_WIN_REAR_W","name":"Cửa Sổ Panorama Master Suite","wall":"W_REAR","center":-6.05,"width_mm":1560,"height_mm":1600,"width_loban":{"cung":"Tể Tướng","is_red":true},"height_loban":{"cung":"Quý Nhân","is_red":true}},{"id":"OP_WIN_REAR_E","name":"Cửa Sổ Panorama Phòng Ăn","wall":"W_REAR","center":6.05,"width_mm":1560,"height_mm":1600,"width_loban":{"cung":"Tể Tướng","is_red":true},"height_loban":{"cung":"Quý Nhân","is_red":true}},{"id":"OP_FOYER_PORTAL_W","name":"Cửa Vòm Đôi Sảnh Foyer (Trái)","wall":"W_INT_FOYER_SCREEN","center":-1.75,"width_mm":1060,"height_mm":2360,"width_loban":{"cung":"Quý Nhân","is_red":true},"height_loban":{"cung":"Phúc Lộc / Nhân Lộc","is_red":true}},{"id":"OP_FOYER_PORTAL_E","name":"Cửa Vòm Đôi Sảnh Foyer (Phải)","wall":"W_INT_FOYER_SCREEN","center":1.75,"width_mm":1060,"height_mm":2360,"width_loban":{"cung":"Quý Nhân","is_red":true},"height_loban":{"cung":"Phúc Lộc / Nhân Lộc","is_red":true}},{"id":"OP_MASTER_DOOR","name":"Cửa Phòng Ngủ Master Suite","wall":"W_INT_LEFT_WING","center":0.85,"width_mm":810,"height_mm":2120,"width_loban":{"cung":"Phúc Lộc / Nhân Lộc","is_red":true},"height_loban":{"cung":"Quý Nhân","is_red":true}},{"id":"OP_DINING_PORTAL","name":"Cửa Thông Phòng Ăn Đối Xứng","wall":"W_INT_RIGHT_WING","center":1.85,"width_mm":1560,"height_mm":2360,"width_loban":{"cung":"Tể Tướng","is_red":true},"height_loban":{"cung":"Phúc Lộc / Nhân Lộc","is_red":true}},{"id":"OP_WC_CORRIDOR_DOOR","name":"Cửa Hành Lang Khu Phụ Kín","wall":"W_INT_RIGHT_WING","center":-0.6,"width_mm":810,"height_mm":2120,"width_loban":{"cung":"Phúc Lộc / Nhân Lộc","is_red":true},"height_loban":{"cung":"Quý Nhân","is_red":true}},{"id":"OP_WALKIN_DOOR","name":"Cửa Walk-in Closet Master","wall":"W_INT_MASTER_SPLIT","center":-4.55,"width_mm":810,"height_mm":2120,"width_loban":{"cung":"Phúc Lộc / Nhân Lộc","is_red":true},"height_loban":{"cung":"Quý Nhân","is_red":true}},{"id":"OP_SPA_WC_DOOR","name":"Cửa Khu Phụ Spa Bath Master","wall":"W_INT_MASTER_SPA","center":-1.6,"width_mm":690,"height_mm":2030,"width_loban":{"cung":"Thiên Tài","is_red":true},"height_loban":{"cung":"Tể Tướng","is_red":true}},{"id":"OP_WET_KITCHEN_DOOR","name":"Cửa Bếp Ướt Cách Ly Mùi","wall":"W_INT_KITCHEN_SPLIT","center":7.25,"width_mm":810,"height_mm":2120,"width_loban":{"cung":"Phúc Lộc / Nhân Lộc","is_red":true},"height_loban":{"cung":"Quý Nhân","is_red":true}},{"id":"OP_WC_SHARED_DOOR","name":"Cửa Khu Phụ WC Giấu Kín","wall":"W_INT_WC_VESTIBULE","center":4.45,"width_mm":690,"height_mm":2030,"width_loban":{"cung":"Thiên Tài","is_red":true},"height_loban":{"cung":"Tể Tướng","is_red":true}}],"subdiv":{"lot_west_area_m2":785.0,"lot_east_area_m2":785.0,"lot_west_frontage_m":18.07,"lot_east_frontage_m":19.76,"cut_uv_coords":[[18.2,0.0002],[18.2,14.5],[-16.44,44.0617]],"twin_pad_west_uv":[2.5,14.9,2.8,13.3],"twin_pad_east_uv":[21.5,33.9,2.8,13.3],"qd_61_2024_legal_note":"Hiện Sổ hồng có sẵn 150,0 m² ONT; tại xã miền núi Ba Vì theo QĐ 61/2024/QĐ-UBND hạn mức tối thiểu tách thửa đất ở là 150,0 m² ONT/thửa (MT >= 5,0m), nên muốn tách thành 2 sổ đỏ độc lập cần làm thủ tục chuyển mục đích bổ sung tối thiểu +150,0 m² CLN sang ONT (đạt >= 300,0 m² ONT toàn thửa) trước khi tách; hoặc 2 gia đình mua chung sử dụng ngay 2 biệt thự song lập đối xứng."}};
+
+const Mat4 = {
+  mul(a, b) {
+    const o = new Float32Array(16);
+    for (let c = 0; c < 4; c++) {
+      for (let r = 0; r < 4; r++) {
+        o[c * 4 + r] = a[r] * b[c * 4] + a[4 + r] * b[c * 4 + 1] + a[8 + r] * b[c * 4 + 2] + a[12 + r] * b[c * 4 + 3];
+      }
+    }
+    return o;
+  },
+  perspective(fovy, aspect, near, far) {
+    const f = 1.0 / Math.tan(fovy * 0.5), nf = 1 / (near - far);
+    const o = new Float32Array(16);
+    o[0] = f / (aspect || 1); o[5] = f; o[10] = (far + near) * nf; o[11] = -1; o[14] = 2 * far * near * nf;
+    return o;
+  },
+  ortho(l, r, b, t, n, f) {
+    const o = new Float32Array(16);
+    o[0] = 2 / (r - l); o[5] = 2 / (t - b); o[10] = -2 / (f - n);
+    o[12] = -(r + l) / (r - l); o[13] = -(t + b) / (t - b); o[14] = -(f + n) / (f - n); o[15] = 1;
+    return o;
+  },
+  lookAt(eye, target, up) {
+    let zx = eye[0] - target[0], zy = eye[1] - target[1], zz = eye[2] - target[2];
+    let zl = Math.hypot(zx, zy, zz) || 1; zx /= zl; zy /= zl; zz /= zl;
+    let xx = up[1] * zz - up[2] * zy, xy = up[2] * zx - up[0] * zz, xz = up[0] * zy - up[1] * zx;
+    let xl = Math.hypot(xx, xy, xz) || 1; xx /= xl; xy /= xl; xz /= xl;
+    const yx = zy * xz - zz * xy, yy = zz * xx - zx * xz, yz = zx * xy - zy * xx;
+    const o = new Float32Array(16);
+    o[0] = xx; o[4] = xy; o[8] = xz; o[12] = -(xx * eye[0] + xy * eye[1] + xz * eye[2]);
+    o[1] = yx; o[5] = yy; o[9] = yz; o[13] = -(yx * eye[0] + yy * eye[1] + yz * eye[2]);
+    o[2] = zx; o[6] = zy; o[10] = zz; o[14] = -(zx * eye[0] + zy * eye[1] + zz * eye[2]);
+    o[15] = 1;
+    return o;
+  }
+};
+
+function uvToXY(u, v) {
+  const p = SSOT.basis.p13, rd = SSOT.basis.road_dir, ri = SSOT.basis.road_in;
+  return [p[0] + u * rd[0] + v * ri[0], p[1] + u * rd[1] + v * ri[1]];
+}
+
+function toUV(x, y) {
+  const p = SSOT.basis.p13, rd = SSOT.basis.road_dir, ri = SSOT.basis.road_in;
+  const dx = x - p[0], dy = y - p[1];
+  return [dx * rd[0] + dy * rd[1], dx * ri[0] + dy * ri[1]];
+}
+
+function smoothstep(e0, e1, x) {
+  const t = Math.max(0, Math.min(1, (x - e0) / (e1 - e0 || 1)));
+  return t * t * (3 - 2 * t);
+}
+
+function naturalZ(x, y) {
+  const uv = toUV(x, y);
+  const dr = uv[1];
+  if (dr <= 0) return 0.08 * smoothstep(0, -5, dr);
+  const mr = SSOT.basis.mid_road, ax = SSOT.basis.ax_v, lAx = SSOT.basis.l_axis;
+  const s = (x - mr[0]) * ax[0] + (y - mr[1]) * ax[1];
+  let z = 0;
+  if (s < 12.5) z = -0.95 - 1.95 * (Math.max(0, s) / 12.5);
+  else if (s < 37.5) { const t = (s - 12.5) / 25.0; z = -2.90 - 5.30 * (0.88 * t + 0.12 * t * t); }
+  else if (s < lAx) { const t = (s - 37.5) / Math.max(1, lAx - 37.5); z = -8.20 - 5.40 * (0.72 * t + 0.28 * Math.sin(t * Math.PI * 0.5)); }
+  else z = -13.60;
+  if (dr < 2.2) z *= smoothstep(-0.2, 2.2, dr);
+  return z + 0.02 * (x - mr[0]) * smoothstep(2.0, 20.0, s);
+}
+
+function rectBlend(u, v, b, mg) {
+  const du = Math.max(0, b[0] - u, u - b[1]);
+  const dv = Math.max(0, b[2] - v, v - b[3]);
+  const d = Math.hypot(du, dv);
+  if (d <= 0) return 1;
+  if (d >= mg) return 0;
+  return 1 - smoothstep(0, mg, d);
+}
+
+function designZ(x, y, twinMode) {
+  const uv = toUV(x, y), u = uv[0], v = uv[1];
+  const zn = naturalZ(x, y);
+  if (v < 0) return zn;
+  if (v <= 2.7 && u >= 1.2 && u <= 36.8) return 0.0;
+  let z = zn;
+  if (!twinMode) {
+    const w = rectBlend(u, v, SSOT.single_pad_uv, 2.2);
+    if (w > 0) z = w * (-0.05 - 0.015 * Math.max(0, v - 2.8)) + (1 - w) * z;
+  } else {
+    const w1 = rectBlend(u, v, SSOT.subdiv.twin_pad_west_uv, 2.0);
+    const w2 = rectBlend(u, v, SSOT.subdiv.twin_pad_east_uv, 2.0);
+    const w = Math.max(w1, w2);
+    if (w > 0) z = w * (-0.05 - 0.015 * Math.max(0, v - 2.8)) + (1 - w) * z;
+  }
+  return z;
+}
+
+function getCameraFovY(w, h) {
+  const asp = w / (h || 1);
+  return asp < 1.0 ? 0.92 : 0.72;
+}
+
+function computeDefaultRoadView() {
+  const c = uvToXY(19.0, 14.5);
+  const rd = SSOT.basis.road_dir;
+  return {
+    target: [c[0], c[1], -1.6],
+    yaw: Math.atan2(rd[1], rd[0]),
+    pitch: 0.62,
+    dist: 44.0
+  };
+}
+
+function projectPoint(p, vp, w, h) {
+  const x = p[0], y = p[1], z = p[2];
+  const cx = vp[0] * x + vp[4] * y + vp[8] * z + vp[12];
+  const cy = vp[1] * x + vp[5] * y + vp[9] * z + vp[13];
+  const cw = vp[3] * x + vp[7] * y + vp[11] * z + vp[15];
+  if (cw <= 0.1) return null;
+  return [(cx / cw * 0.5 + 0.5) * w, (0.5 - cy / cw * 0.5) * h];
+}
+
+function buildSceneBuffers(opts) {
+  const roofLift = opts.roofLift || 0.0;
+  const twinMode = !!opts.twinMode;
+  const showLuopan = !!opts.luopan;
+  const pos = [], norm = [], col = [], kind = [];
+
+  function pushTri(a, b, c, n, rgb, k) {
+    pos.push(a[0], a[1], a[2], b[0], b[1], b[2], c[0], c[1], c[2]);
+    norm.push(n[0], n[1], n[2], n[0], n[1], n[2], n[0], n[1], n[2]);
+    col.push(rgb[0], rgb[1], rgb[2], rgb[0], rgb[1], rgb[2], rgb[0], rgb[1], rgb[2]);
+    kind.push(k, k, k);
+  }
+  function pushQuad(a, b, c, d, n, rgb, k) {
+    pushTri(a, b, c, n, rgb, k);
+    pushTri(a, c, d, n, rgb, k);
+  }
+  function pushBoxLocal(centerUV, zFloor, scaleX, scaleY, lx0, lx1, ly0, ly1, lz0, lz1, rgb, k) {
+    const u0 = centerUV[0], v0 = centerUV[1];
+    function pt(lx, ly, lz) {
+      const xy = uvToXY(u0 + lx * scaleX, v0 + ly * scaleY);
+      return [xy[0], xy[1], zFloor + lz];
+    }
+    const p000 = pt(lx0, ly0, lz0), p100 = pt(lx1, ly0, lz0), p110 = pt(lx1, ly1, lz0), p010 = pt(lx0, ly1, lz0);
+    const p001 = pt(lx0, ly0, lz1), p101 = pt(lx1, ly0, lz1), p111 = pt(lx1, ly1, lz1), p011 = pt(lx0, ly1, lz1);
+    function face(a, b, c, d) {
+      const ux = b[0] - a[0], uy = b[1] - a[1], uz = b[2] - a[2];
+      const vx = d[0] - a[0], vy = d[1] - a[1], vz = d[2] - a[2];
+      const nx = uy * vz - uz * vy, ny = uz * vx - ux * vz, nz = ux * vy - uy * vx;
+      const ln = Math.hypot(nx, ny, nz) || 1;
+      pushQuad(a, b, c, d, [nx / ln, ny / ln, nz / ln], rgb, k);
+    }
+    face(p001, p101, p111, p011);
+    face(p000, p010, p110, p100);
+    face(p000, p100, p101, p001);
+    face(p100, p110, p111, p101);
+    face(p110, p010, p011, p111);
+    face(p010, p000, p001, p011);
+  }
+
+  // 1. Địa hình lưới 46x40 khớp chuẩn Sổ hồng & Mương suối
+  const NX = 42, NY = 38;
+  const uMin = -23, uMax = 40, vMin = -4, vMax = 50;
+  const du = (uMax - uMin) / (NX - 1), dv = (vMax - vMin) / (NY - 1);
+  const gx = [], gy = [], gz = [], gc = [];
+  for (let j = 0; j < NY; j++) {
+    gx[j] = []; gy[j] = []; gz[j] = []; gc[j] = [];
+    const vv = vMin + j * dv;
+    for (let i = 0; i < NX; i++) {
+      const uu = uMin + i * du;
+      const xy = uvToXY(uu, vv);
+      const z = designZ(xy[0], xy[1], twinMode);
+      gx[j][i] = xy[0]; gy[j][i] = xy[1]; gz[j][i] = z;
+      if (vv < 0) gc[j][i] = [0.28, 0.32, 0.38];
+      else if (vv <= 2.7 && uu >= 1.2 && uu <= 36.8) gc[j][i] = [0.44, 0.48, 0.54];
+      else if (z > -0.35) gc[j][i] = [0.26, 0.52, 0.30];
+      else if (z > -6.0) gc[j][i] = [0.18, 0.44, 0.28];
+      else gc[j][i] = [0.10, 0.34, 0.25];
+    }
+  }
+  for (let j = 0; j < NY - 1; j++) {
+    for (let i = 0; i < NX - 1; i++) {
+      const a = [gx[j][i], gy[j][i], gz[j][i]], b = [gx[j][i + 1], gy[j][i + 1], gz[j][i + 1]];
+      const c = [gx[j + 1][i + 1], gy[j + 1][i + 1], gz[j + 1][i + 1]], d = [gx[j + 1][i], gy[j + 1][i], gz[j + 1][i]];
+      const ux = b[0] - a[0], uy = b[1] - a[1], uz = b[2] - a[2];
+      const vx = d[0] - a[0], vy = d[1] - a[1], vz = d[2] - a[2];
+      const nx = uy * vz - uz * vy, ny = uz * vx - ux * vz, nz = ux * vy - uy * vx;
+      const ln = Math.hypot(nx, ny, nz) || 1;
+      pushQuad(a, b, c, d, [nx / ln, ny / ln, nz / ln], gc[j][i], 0);
+    }
+  }
+
+  // 2. Đường viền Ranh Sổ Hồng 18 đỉnh (vàng) & Mặt Suối 4,0m (xanh ngọc)
+  const verts = SSOT.parcel_xy;
+  for (let i = 0; i < verts.length; i++) {
+    const a = verts[i], b = verts[(i + 1) % verts.length];
+    const za = naturalZ(a[0], a[1]) + 0.20, zb = naturalZ(b[0], b[1]) + 0.20;
+    const dx = b[0] - a[0], dy = b[1] - a[1], ln = Math.hypot(dx, dy) || 1;
+    const ox = (-dy / ln) * 0.14, oy = (dx / ln) * 0.14;
+    pushQuad([a[0] - ox, a[1] - oy, za], [b[0] - ox, b[1] - oy, zb], [b[0] + ox, b[1] + oy, zb], [a[0] + ox, a[1] + oy, za], [0, 0, 1], [0.98, 0.82, 0.22], 2);
+  }
+  const stPts = SSOT.stream_xy;
+  for (let i = 0; i < stPts.length - 1; i++) {
+    const a = stPts[i], b = stPts[i + 1];
+    const dx = b[0] - a[0], dy = b[1] - a[1], ln = Math.hypot(dx, dy) || 1;
+    const nx = (-dy / ln) * 3.8, ny = (dx / ln) * 3.8;
+    const za = naturalZ(a[0], a[1]) + 0.35, zb = naturalZ(b[0], b[1]) + 0.35;
+    pushQuad([a[0], a[1], za], [b[0], b[1], zb], [b[0] - nx, b[1] - ny, zb], [a[0] - nx, a[1] - ny, za], [0, 0, 1], [0.06, 0.68, 0.96], 1);
+  }
+
+  // 3. Dựng Biệt thự CSG (Đơn lập hoặc Song lập 2x785m2)
+  function emitVilla(centerUV, scaleX, scaleY, mirrorX) {
+    const zF = 0.10;
+    const sx = mirrorX ? -scaleX : scaleX;
+    // Sàn + Hiên trước + Hiên sau view suối
+    pushBoxLocal(centerUV, zF, Math.abs(sx), scaleY, -9.05, 9.05, -3.95, 3.95, -0.25, 0.0, [0.88, 0.85, 0.78], 2);
+    pushBoxLocal(centerUV, zF, Math.abs(sx), scaleY, -2.60, 2.60, -5.10, -3.95, -0.25, -0.02, [0.78, 0.74, 0.65], 2);
+    pushBoxLocal(centerUV, zF, Math.abs(sx), scaleY, -9.05, 9.05, 3.95, 5.40, -0.25, -0.03, [0.74, 0.66, 0.52], 2);
+    // Tường CSG đã đục rỗng cửa (220mm bao & 110mm ngăn)
+    for (let wi = 0; wi < SSOT.csg_wall_boxes.length; wi++) {
+      const wb = SSOT.csg_wall_boxes[wi], b = wb.box;
+      const colW = wb.is_ext ? [0.95, 0.93, 0.87] : [0.88, 0.85, 0.79];
+      const lx0 = mirrorX ? -b[1] : b[0], lx1 = mirrorX ? -b[0] : b[1];
+      pushBoxLocal(centerUV, zF, scaleX, scaleY, lx0, lx1, b[2], b[3], b[4], b[5], colW, 2);
+    }
+    // Nội thất 3D Dự án 28 (Foyer 7s, Sofa ốc đảo, Bàn tiệc 10 ghế, Master Suite)
+    const fGroups = SSOT.furniture;
+    for (const grpKey of Object.keys(fGroups)) {
+      const list = fGroups[grpKey];
+      for (let fi = 0; fi < list.length; fi++) {
+        const it = list[fi], b = it.box;
+        const lx0 = mirrorX ? -b[1] : b[0], lx1 = mirrorX ? -b[0] : b[1];
+        pushBoxLocal(centerUV, zF, scaleX, scaleY, lx0, lx1, b[2], b[3], b[4], b[5], it.rgb, 2);
+      }
+    }
+    // Mái Nhật tách nhấc rời (nâng lên +9,2m khi kích hoạt Nhấc Mái!)
+    const zLift = roofLift * 9.2;
+    if (roofLift < 0.98) {
+      const rTiers = [
+        [-9.85, 9.85, -4.85, 4.95, 3.60, 3.88, [0.28, 0.21, 0.15]],
+        [-8.80, 8.80, -3.95, 4.05, 3.88, 4.45, [0.34, 0.26, 0.18]],
+        [-7.20, 7.20, -2.55, 2.65, 4.45, 5.05, [0.40, 0.30, 0.21]],
+        [-5.20, 5.20, -1.00, 1.10, 5.05, 5.55, [0.46, 0.35, 0.24]],
+        [-2.90, 2.90, -5.45, -4.60, 3.30, 3.72, [0.32, 0.24, 0.17]],
+      ];
+      for (let ri = 0; ri < rTiers.length; ri++) {
+        const rt = rTiers[ri];
+        pushBoxLocal(centerUV, zF + zLift, scaleX, scaleY, rt[0], rt[1], rt[2], rt[3], rt[4], rt[5], rt[6], 2);
+      }
+    }
+  }
+
+  if (!twinMode) {
+    // Bố cục đơn lập: 1 Dinh thự 18,0m x 7,8m trên nền phẳng 262,1 m² + cọc thoáng sau
+    emitVilla(SSOT.villa_center_uv, 1.0, 1.0, false);
+    const pd = SSOT.single_pad_uv;
+    for (let bu = pd[0]; bu <= pd[1] + 0.05; bu += 2.0) {
+      const c = Math.min(pd[1], bu);
+      pushBoxLocal([c, pd[3]], -0.10, 1, 1, -0.09, 0.09, -0.09, 0.09, 0.0, 1.05, [0.96, 0.98, 1.0], 2);
+    }
+  } else {
+    // Bố cục song lập: 2 Biệt thự CSG đối xứng gương 1:1 trên 2 nền 12,4m x 10,5m (tỉ lệ 0.62 x 0.88)
+    emitVilla([8.7, 8.05], 0.62, 0.88, false);
+    emitVilla([27.7, 8.05], 0.62, 0.88, true);
+    // Vách & ranh chia đôi phát sáng dọc đường cắt shapely.ops.split
+    const cut = SSOT.subdiv.cut_uv_coords;
+    for (let i = 0; i < cut.length - 1; i++) {
+      const a = uvToXY(cut[i][0], cut[i][1]), b = uvToXY(cut[i + 1][0], cut[i + 1][1]);
+      const za = designZ(a[0], a[1], true) + 0.16, zb = designZ(b[0], b[1], true) + 0.16;
+      const dx = b[0] - a[0], dy = b[1] - a[1], ln = Math.hypot(dx, dy) || 1;
+      const ox = (-dy / ln) * 0.18, oy = (dx / ln) * 0.18;
+      pushQuad([a[0] - ox, a[1] - oy, za], [b[0] - ox, b[1] - oy, zb], [b[0] + ox, b[1] + oy, zb], [a[0] + ox, a[1] + oy, za], [0, 0, 1], [0.22, 0.88, 0.98], 2);
+      pushBoxLocal(cut[i], za - 0.1, 1, 1, -0.18, 0.18, -0.18, 0.18, 0, 1.4, [0.98, 0.80, 0.20], 2);
+    }
+    pushBoxLocal(cut[cut.length - 1], designZ(...uvToXY(cut[cut.length - 1][0], cut[cut.length - 1][1]), true), 1, 1, -0.18, 0.18, -0.18, 0.18, 0, 1.4, [0.98, 0.80, 0.20], 2);
+  }
+
+  // 4. Vòng La Bàn Vận 9 (Hướng Quý 18,5° Phong Lôi Ích • Góc Bắc 29,06°)
+  if (showLuopan) {
+    const lUV = twinMode ? [18.2, 8.05] : SSOT.villa_center_uv;
+    const lXY = uvToXY(lUV[0], lUV[1]);
+    const lz = designZ(lXY[0], lXY[1], twinMode) + 0.24;
+    const rad = 4.70, segs = 36;
+    for (let s = 0; s < segs; s++) {
+      const a0 = (s / segs) * Math.PI * 2, a1 = ((s + 1) / segs) * Math.PI * 2;
+      const rIn = rad - 0.16, rOut = rad + 0.16;
+      const p0 = [lXY[0] + Math.cos(a0) * rIn, lXY[1] + Math.sin(a0) * rIn, lz];
+      const p1 = [lXY[0] + Math.cos(a0) * rOut, lXY[1] + Math.sin(a0) * rOut, lz];
+      const p2 = [lXY[0] + Math.cos(a1) * rOut, lXY[1] + Math.sin(a1) * rOut, lz];
+      const p3 = [lXY[0] + Math.cos(a1) * rIn, lXY[1] + Math.sin(a1) * rIn, lz];
+      pushQuad(p0, p1, p2, p3, [0, 0, 1], [0.98, 0.80, 0.22], 2);
+    }
+    // Tia Hướng Quý 18,5° (từ tâm chỉ ra Bắc 18,5° Đông)
+    const r185 = (18.5 * Math.PI) / 180;
+    const fdx = Math.sin(r185), fdy = Math.cos(r185);
+    const nx = -fdy * 0.12, ny = fdx * 0.12;
+    pushQuad(
+      [lXY[0] - nx, lXY[1] - ny, lz + 0.04],
+      [lXY[0] + fdx * 6.5 - nx, lXY[1] + fdy * 6.5 - ny, lz + 0.04],
+      [lXY[0] + fdx * 6.5 + nx, lXY[1] + fdy * 6.5 + ny, lz + 0.04],
+      [lXY[0] + nx, lXY[1] + ny, lz + 0.04],
+      [0, 0, 1],
+      [0.20, 0.92, 0.62],
+      2
+    );
+  }
+
+  return {
+    pos: new Float32Array(pos),
+    norm: new Float32Array(norm),
+    col: new Float32Array(col),
+    kind: new Float32Array(kind),
+    vertCount: pos.length / 3
+  };
+}
+
+function createWebGL2Renderer(canvas) {
+  const gl = canvas.getContext("webgl2", { antialias: true, powerPreference: "high-performance", alpha: false });
+  if (!gl) return null;
+  const shVS = `#version 300 es
+in vec3 aPos;uniform mat4 uLightVP;void main(){gl_Position=uLightVP*vec4(aPos,1.0);}`;
+  const shFS = `#version 300 es
+precision highp float;out vec4 fragColor;void main(){fragColor=vec4(1.0);}`;
+  const mainVS = `#version 300 es
+in vec3 aPos;in vec3 aNorm;in vec3 aCol;in float aKind;uniform mat4 uVP;uniform mat4 uLightVP;
+out vec3 vPos;out vec3 vNorm;out vec3 vCol;out float vKind;out vec4 vShadowPos;
+void main(){vPos=aPos;vNorm=aNorm;vCol=aCol;vKind=aKind;vShadowPos=uLightVP*vec4(aPos,1.0);gl_Position=uVP*vec4(aPos,1.0);}`;
+  const mainFS = `#version 300 es
+precision highp float;in vec3 vPos;in vec3 vNorm;in vec3 vCol;in float vKind;in vec4 vShadowPos;
+uniform vec3 uSunDir;uniform float uTime;uniform sampler2D uShadowMap;out vec4 fragColor;
+float calcShadow(vec4 sp,float ndotl){
+  vec3 proj=sp.xyz/sp.w;proj=proj*0.5+0.5;
+  if(proj.z>1.0||proj.x<0.0||proj.x>1.0||proj.y<0.0||proj.y>1.0)return 1.0;
+  float bias=max(0.004*(1.0-ndotl),0.0012),texel=1.0/1024.0,lit=0.0;
+  for(int x=-1;x<=1;x++)for(int y=-1;y<=1;y++)lit+=(proj.z-bias<=texture(uShadowMap,proj.xy+vec2(float(x),float(y))*texel).r)?1.0:0.0;
+  return lit/9.0;
+}
+void main(){
+  vec3 N=normalize(vNorm),L=normalize(uSunDir);
+  float ndotl=max(dot(N,L),0.0),sh=calcShadow(vShadowPos,ndotl);
+  float hemi=N.z*0.5+0.5;
+  vec3 amb=mix(vec3(0.11,0.16,0.13),vec3(0.32,0.38,0.42),hemi)*0.82;
+  vec3 baseCol=vCol;
+  if(vKind>0.5&&vKind<1.5)baseCol+=vec3(0.04,0.09,0.12)*sin(vPos.x*1.6+uTime*2.2)*cos(vPos.y*1.6-uTime*1.8);
+  vec3 lit=baseCol*(amb+vec3(1.0,0.94,0.82)*ndotl*sh*0.92);
+  fragColor=vec4(pow(max(lit,vec3(0.0)),vec3(1.0/1.08)),1.0);
+}`;
+  function comp(tp, s){const o=gl.createShader(tp);gl.shaderSource(o,s);gl.compileShader(o);return o;}
+  function link(vs, fs){const p=gl.createProgram();gl.attachShader(p,comp(gl.VERTEX_SHADER,vs));gl.attachShader(p,comp(gl.FRAGMENT_SHADER,fs));gl.linkProgram(p);return p;}
+  const pSh = link(shVS, shFS), pMain = link(mainVS, mainFS);
+  const fbo = gl.createFramebuffer(), tex = gl.createTexture();
+  gl.bindTexture(gl.TEXTURE_2D, tex);
+  gl.texImage2D(gl.TEXTURE_2D, 0, gl.DEPTH_COMPONENT24, 1024, 1024, 0, gl.DEPTH_COMPONENT, gl.UNSIGNED_INT, null);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.NEAREST);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.NEAREST);
+  gl.bindFramebuffer(gl.FRAMEBUFFER, fbo);
+  gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.DEPTH_ATTACHMENT, gl.TEXTURE_2D, tex, 0);
+  gl.bindFramebuffer(gl.FRAMEBUFFER, null);
+  const vao = gl.createVertexArray();
+  const vPos = gl.createBuffer(), vNorm = gl.createBuffer(), vCol = gl.createBuffer(), vKind = gl.createBuffer();
+  let count = 0;
+  return {
+    kind: "WebGL2",
+    upload(b) {
+      count = b.vertCount;
+      gl.bindVertexArray(vao);
+      function attr(buf, arr, loc, sz) {
+        gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+        gl.bufferData(gl.ARRAY_BUFFER, arr, gl.STATIC_DRAW);
+        if (loc >= 0) { gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, sz, gl.FLOAT, false, 0, 0); }
+      }
+      attr(vPos, b.pos, gl.getAttribLocation(pMain, "aPos"), 3);
+      attr(vNorm, b.norm, gl.getAttribLocation(pMain, "aNorm"), 3);
+      attr(vCol, b.col, gl.getAttribLocation(pMain, "aCol"), 3);
+      attr(vKind, b.kind, gl.getAttribLocation(pMain, "aKind"), 1);
+    },
+    render(vp, sunDir, tm, w, h) {
+      if (!count) return;
+      const c = uvToXY(19.0, 14.5);
+      const lEye = [c[0] + sunDir[0] * 55, c[1] + sunDir[1] * 55, sunDir[2] * 55];
+      const lVP = Mat4.mul(Mat4.ortho(-42, 42, -42, 42, 2, 135), Mat4.lookAt(lEye, [c[0], c[1], -2], [0, 0, 1]));
+      gl.enable(gl.DEPTH_TEST);
+      gl.bindFramebuffer(gl.FRAMEBUFFER, fbo);
+      gl.viewport(0, 0, 1024, 1024);
+      gl.clear(gl.DEPTH_BUFFER_BIT);
+      gl.useProgram(pSh);
+      gl.uniformMatrix4fv(gl.getUniformLocation(pSh, "uLightVP"), false, lVP);
+      gl.bindVertexArray(vao);
+      gl.drawArrays(gl.TRIANGLES, 0, count);
+      gl.bindFramebuffer(gl.FRAMEBUFFER, null);
+      gl.viewport(0, 0, w, h);
+      gl.clearColor(0.02, 0.08, 0.06, 1.0);
+      gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
+      gl.useProgram(pMain);
+      gl.uniformMatrix4fv(gl.getUniformLocation(pMain, "uVP"), false, vp);
+      gl.uniformMatrix4fv(gl.getUniformLocation(pMain, "uLightVP"), false, lVP);
+      gl.uniform3fv(gl.getUniformLocation(pMain, "uSunDir"), sunDir);
+      gl.uniform1f(gl.getUniformLocation(pMain, "uTime"), tm);
+      gl.activeTexture(gl.TEXTURE0);
+      gl.bindTexture(gl.TEXTURE_2D, tex);
+      gl.uniform1i(gl.getUniformLocation(pMain, "uShadowMap"), 0);
+      gl.drawArrays(gl.TRIANGLES, 0, count);
+    }
+  };
+}
+
+function initApp() {
+  const glCanvas = document.getElementById("glCanvas");
+  const fbCanvas = document.getElementById("fbCanvas");
+  const hudCanvas = document.getElementById("hudCanvas");
+  const renderer = createWebGL2Renderer(glCanvas);
+  const hctx = hudCanvas.getContext("2d");
+  if (!renderer) {
+    document.getElementById("fpsPill").textContent = "Canvas 2D Fallback";
+    glCanvas.style.display = "none";
+  }
+
+  const dv = computeDefaultRoadView();
+  const state = {
+    liftRoof: true,
+    roofLift: 1.0,
+    loban: true,
+    twinMode: false,
+    luopan: true,
+    hour: 15.5,
+    yaw: dv.yaw, tYaw: dv.yaw,
+    pitch: 0.72, tPitch: 0.72,
+    dist: 29.0, tDist: 29.0,
+    target: [...uvToXY(18.5, 8.4), 0.6], tTarget: [...uvToXY(18.5, 8.4), 0.6]
+  };
+
+  function refreshHUDPanel() {
+    const modeTitle = document.getElementById("modeTitle");
+    const stPadArea = document.getElementById("stPadArea");
+    const legalBox = document.getElementById("legalBox");
+    const lobanList = document.getElementById("lobanList");
+    if (!state.twinMode) {
+      modeTitle.textContent = "PHƯƠNG ÁN ĐƠN LẬP • DINH THỰ ĐỐI XỨNG 1:1 (PA W05)";
+      stPadArea.textContent = "262,1 m² (23,4×11,2m)";
+      legalBox.innerHTML = "<b>Nội thất Dự án 28:</b> Mở Cửa Đại Hội vào <b>Sảnh Foyer 7s</b> (Console + Gương mạ vàng che tầm nhìn), giữa là <b>Phòng Khách Ốc Đảo</b> view suối 29,06°, hai cánh đối xứng là <b>Master Suite</b> &amp; <b>Phòng Ăn – Bếp Khô/Ướt</b>.";
+    } else {
+      modeTitle.textContent = "TÁCH ĐÔI 2 SỔ SONG LẬP (2×785,0 M² • MT > 17,5M)";
+      stPadArea.textContent = "2 × 130,2 m² (12,4×10,5m)";
+      legalBox.innerHTML = "<b>Pháp lý QĐ 61/2024/QĐ-UBND:</b> " + SSOT.subdiv.qd_61_2024_legal_note;
+    }
+    lobanList.innerHTML = SSOT.openings.slice(0, 6).map((op) =>
+      `<div class="lb-row"><span>${op.name} (${op.width_mm}×${op.height_mm}mm)</span><span class="lb-cung">${op.width_loban.cung}</span></div>`
+    ).join("");
+  }
+
+  function rebuild() {
+    if (renderer) renderer.upload(buildSceneBuffers(state));
+  }
+
+  document.getElementById("btnLiftRoof").addEventListener("click", (ev) => {
+    state.liftRoof = !state.liftRoof;
+    state.roofLift = state.liftRoof ? 1.0 : 0.0;
+    ev.currentTarget.classList.toggle("on", state.liftRoof);
+    rebuild();
+  });
+  document.getElementById("btnLoBan").addEventListener("click", (ev) => {
+    state.loban = !state.loban;
+    ev.currentTarget.classList.toggle("on", state.loban);
+  });
+  document.getElementById("btnTwinSplit").addEventListener("click", (ev) => {
+    state.twinMode = !state.twinMode;
+    ev.currentTarget.classList.toggle("on", state.twinMode);
+    const c = state.twinMode ? uvToXY(15.2, 10.5) : uvToXY(18.5, 8.4);
+    state.tTarget = [c[0], c[1], 0.2];
+    state.tDist = state.twinMode ? 45.0 : 29.0;
+    state.tPitch = state.twinMode ? 0.68 : 0.72;
+    refreshHUDPanel();
+    rebuild();
+  });
+  document.getElementById("btnLuopan").addEventListener("click", (ev) => {
+    state.luopan = !state.luopan;
+    ev.currentTarget.classList.toggle("on", state.luopan);
+    rebuild();
+  });
+  document.getElementById("hcHead").addEventListener("click", () => {
+    const card = document.getElementById("hudCard");
+    card.classList.toggle("collapsed");
+    document.getElementById("hcToggle").textContent = card.classList.contains("collapsed") ? "Mở rộng" : "Thu gọn";
+  });
+  document.getElementById("btnAlignRoad").addEventListener("click", () => {
+    state.tYaw = dv.yaw; state.tPitch = 0.64; state.tDist = state.twinMode ? 42.0 : 30.0;
+    const c = uvToXY(19.0, 12.0); state.tTarget = [c[0], c[1], 0.0];
+  });
+  document.getElementById("btnFoyerCam").addEventListener("click", () => {
+    state.liftRoof = true; state.roofLift = 1.0;
+    document.getElementById("btnLiftRoof").classList.add("on");
+    const c = uvToXY(22.1, 7.6);
+    state.tTarget = [c[0], c[1], 0.8]; state.tYaw = dv.yaw; state.tPitch = 0.78; state.tDist = 18.5;
+    rebuild();
+  });
+  document.getElementById("btnTopCam").addEventListener("click", () => {
+    state.liftRoof = true; state.roofLift = 1.0;
+    document.getElementById("btnLiftRoof").classList.add("on");
+    const c = uvToXY(state.twinMode ? 18.5 : 22.1, 9.5);
+    state.tTarget = [c[0], c[1], 0.0]; state.tYaw = dv.yaw; state.tPitch = 1.48; state.tDist = state.twinMode ? 42.0 : 28.0;
+    rebuild();
+  });
+  const sunSlider = document.getElementById("sunSlider");
+  sunSlider.addEventListener("input", () => {
+    state.hour = parseFloat(sunSlider.value);
+    const hh = Math.floor(state.hour), mm = Math.round((state.hour - hh) * 60);
+    document.getElementById("sunLabel").textContent = `${String(hh).padStart(2, "0")}:${String(mm).padStart(2, "0")}`;
+  });
+
+  // Mouse & Touch Orbit/Zoom/Pan
+  let drag = null;
+  const stage = document.getElementById("stage");
+  stage.addEventListener("pointerdown", (e) => {
+    if (e.target.closest(".top-bar,.hud-card,.bottom-dock")) return;
+    drag = { x: e.clientX, y: e.clientY, btn: e.button };
+  });
+  window.addEventListener("pointermove", (e) => {
+    if (!drag) return;
+    const dx = e.clientX - drag.x, dy = e.clientY - drag.y;
+    drag.x = e.clientX; drag.y = e.clientY;
+    if (drag.btn === 2 || e.shiftKey) {
+      const sp = state.tDist * 0.0018;
+      state.tTarget[0] -= (Math.cos(state.tYaw) * dx + Math.sin(state.tYaw) * dy) * sp;
+      state.tTarget[1] -= (Math.sin(state.tYaw) * dx - Math.cos(state.tYaw) * dy) * sp;
+    } else {
+      state.tYaw -= dx * 0.0065;
+      state.tPitch = Math.max(0.18, Math.min(1.52, state.tPitch + dy * 0.006));
+    }
+  });
+  window.addEventListener("pointerup", () => { drag = null; });
+  stage.addEventListener("wheel", (e) => {
+    e.preventDefault();
+    state.tDist = Math.max(8.0, Math.min(85.0, state.tDist * (1 + e.deltaY * 0.0012)));
+  }, { passive: false });
+
+  function resize() {
+    const dpr = Math.min(2, window.devicePixelRatio || 1);
+    const w = Math.floor(window.innerWidth * dpr), h = Math.floor(window.innerHeight * dpr);
+    [glCanvas, fbCanvas, hudCanvas].forEach((c) => { if (c.width !== w || c.height !== h) { c.width = w; c.height = h; } });
+  }
+
+  function drawHUD(vp, w, h) {
+    hctx.clearRect(0, 0, w, h);
+    const dpr = Math.min(2, window.devicePixelRatio || 1);
+    hctx.save();
+    hctx.scale(dpr, dpr);
+    const sw = w / dpr, sh = h / dpr;
+    const hudEl = document.getElementById("hudCard");
+    const minHudX = (hudEl && !hudEl.classList.contains("collapsed") && sw > 740) ? hudEl.getBoundingClientRect().right + 12 : 14;
+
+    // Nhãn Lỗ Ban 52,2cm trên từng cửa / vách kính
+    if (state.loban && !state.twinMode) {
+      const cu = SSOT.villa_center_uv[0], cv = SSOT.villa_center_uv[1];
+      hctx.font = "700 10.5px sans-serif";
+      const placed = [];
+      SSOT.openings.forEach((op) => {
+        if (!state.liftRoof && op.wall.startsWith("W_INT")) return;
+        let lx = 0, ly = 0;
+        if (op.wall === "W_FRONT") { lx = op.center; ly = -3.79; }
+        else if (op.wall === "W_REAR") { lx = op.center; ly = 3.79; }
+        else if (op.wall === "W_INT_FOYER_SCREEN") { lx = op.center; ly = -1.60; }
+        else if (op.wall === "W_INT_LEFT_WING") { lx = -3.10; ly = op.center; }
+        else if (op.wall === "W_INT_RIGHT_WING") { lx = 3.10; ly = op.center; }
+        else if (op.wall === "W_INT_MASTER_SPLIT") { lx = op.center; ly = 0.20; }
+        else if (op.wall === "W_INT_MASTER_SPA") { lx = -5.80; ly = op.center; }
+        else if (op.wall === "W_INT_KITCHEN_SPLIT") { lx = op.center; ly = 0.20; }
+        else if (op.wall === "W_INT_WC_VESTIBULE") { lx = op.center; ly = -1.40; }
+        const xy = uvToXY(cu + lx, cv + ly);
+        const p = projectPoint([xy[0], xy[1], 2.75], vp, sw, sh);
+        if (!p || p[1] < 130 || p[1] > sh - 80) return;
+        const txt = `${op.width_mm}×${op.height_mm} • ${op.width_loban.cung.split(" / ")[0]}`;
+        const tw = hctx.measureText(txt).width + 12;
+        const bx = p[0] - tw * 0.5;
+        if (bx < minHudX || bx + tw > sw - 16) return;
+        const boxR = [bx, p[1] - 10, bx + tw, p[1] + 10];
+        if (placed.some((q) => !(boxR[2] < q[0] || q[2] < boxR[0] || boxR[3] < q[1] || q[3] < boxR[1]))) return;
+        placed.push(boxR);
+        hctx.fillStyle = "rgba(5, 22, 16, 0.90)";
+        hctx.strokeStyle = "#34d399";
+        hctx.lineWidth = 1.4;
+        hctx.fillRect(boxR[0], boxR[1], tw, 20);
+        hctx.strokeRect(boxR[0], boxR[1], tw, 20);
+        hctx.fillStyle = "#fef08a";
+        hctx.fillText(txt, boxR[0] + 6, boxR[1] + 13.5);
+      });
+    }
+
+    // Nhãn 2 Lô Song Lập khi bật Tách Đôi
+    if (state.twinMode) {
+      [
+        { uv: [8.7, 17.5], txt: "LÔ TÂY: 785,0 m² • MT 18,1m • Nền 12,4×10,5m" },
+        { uv: [27.7, 17.5], txt: "LÔ ĐÔNG: 785,0 m² • MT 19,8m • Nền 12,4×10,5m" }
+      ].forEach((it) => {
+        const xy = uvToXY(it.uv[0], it.uv[1]);
+        const p = projectPoint([xy[0], xy[1], 1.2], vp, sw, sh);
+        if (!p) return;
+        hctx.font = "800 11.5px sans-serif";
+        const tw = hctx.measureText(it.txt).width + 14;
+        const bx = Math.max(minHudX, Math.min(sw - tw - 14, p[0] - tw * 0.5));
+        hctx.fillStyle = "rgba(6, 30, 44, 0.92)";
+        hctx.strokeStyle = "#38bdf8";
+        hctx.lineWidth = 1.6;
+        hctx.fillRect(bx, p[1] - 11, tw, 22);
+        hctx.strokeRect(bx, p[1] - 11, tw, 22);
+        hctx.fillStyle = "#e0f2fe";
+        hctx.fillText(it.txt, bx + 7, p[1] + 4);
+      });
+    }
+
+    // La bàn góc Bắc địa lý (29,06° BĐB) & Hướng Quý 18,5°
+    const cp0 = projectPoint([0, 0, 2], vp, sw, sh), cpN = projectPoint([0, 8, 2], vp, sw, sh);
+    if (cp0 && cpN) {
+      const ang = Math.atan2(cpN[1] - cp0[1], cpN[0] - cp0[0]);
+      hctx.save();
+      hctx.translate(sw - 42, sh - 102);
+      hctx.fillStyle = "rgba(7,27,21,.88)";
+      hctx.strokeStyle = "rgba(245,198,78,.7)";
+      hctx.lineWidth = 1.6;
+      hctx.beginPath(); hctx.arc(0, 0, 24, 0, Math.PI * 2); hctx.fill(); hctx.stroke();
+      hctx.rotate(ang + Math.PI * 0.5);
+      hctx.fillStyle = "#ef4444";
+      hctx.beginPath(); hctx.moveTo(0, -18); hctx.lineTo(-5, 0); hctx.lineTo(5, 0); hctx.closePath(); hctx.fill();
+      hctx.fillStyle = "#fef08a"; hctx.font = "800 10px sans-serif";
+      hctx.fillText("B", -3.5, -19);
+      hctx.restore();
+    }
+    hctx.restore();
+  }
+
+  refreshHUDPanel();
+  rebuild();
+  resize();
+  window.addEventListener("resize", resize);
+
+  let lastTs = performance.now();
+  function frame(now) {
+    const dt = Math.min(0.05, (now - lastTs) * 0.001);
+    lastTs = now;
+    resize();
+    const k = 1 - Math.exp(-14 * dt);
+    state.yaw += (state.tYaw - state.yaw) * k;
+    state.pitch += (state.tPitch - state.pitch) * k;
+    state.dist += (state.tDist - state.dist) * k;
+    for (let i = 0; i < 3; i++) state.target[i] += (state.tTarget[i] - state.target[i]) * k;
+
+    const ch = Math.cos(state.pitch) * state.dist;
+    const eye = [state.target[0] + Math.sin(state.yaw) * ch, state.target[1] - Math.cos(state.yaw) * ch, state.target[2] + Math.sin(state.pitch) * state.dist];
+    const w = glCanvas.width || 1280, h = glCanvas.height || 800;
+    const vp = Mat4.mul(Mat4.perspective(getCameraFovY(w, h), w / (h || 1), 0.5, 320), Mat4.lookAt(eye, state.target, [0, 0, 1]));
+    const sunAz = ((state.hour - 6) / 12) * Math.PI;
+    const sunDir = [Math.cos(sunAz) * 0.65, -0.45, Math.max(0.25, Math.sin(sunAz) * 0.85)];
+    if (renderer) renderer.render(vp, sunDir, now * 0.001, w, h);
+    drawHUD(vp, w, h);
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+}
+
+if (typeof window !== "undefined" && typeof document !== "undefined" && !globalThis.__TEST_MODE__) {
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", initApp);
+  else initApp();
+}
+</script>
+</body>
+</html>
