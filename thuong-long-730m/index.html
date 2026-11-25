@@ -1,0 +1,971 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>Sa Bàn 3D CỤM 3 SỔ VƯỜN QUẾ THƯỢNG LONG — THỬA 113–115 TỜ 07 (729,5 M²) • 3 SỔ RIÊNG THỬA 113-115</title>
+  <style>
+    :root {
+      --bg: #051611;
+      --panel: rgba(8, 30, 23, 0.88);
+      --border: rgba(245, 198, 78, 0.45);
+      --gold: #f5c64e;
+      --gold-hi: #fef08a;
+      --emerald: #10b981;
+      --text: #f8fafc;
+      --muted: #a7f3d0;
+    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; user-select: none; }
+    html, body {
+      margin: 0; padding: 0; width: 100%; height: 100%; overflow: hidden;
+      background: radial-gradient(circle at 50% 35%, #0c3528 0%, #051611 75%);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, sans-serif;
+    }
+    #stage { position: fixed; inset: 0; width: 100%; height: 100%; }
+    #glCanvas, #fbCanvas, #hudCanvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+    #glCanvas, #fbCanvas { touch-action: none; }
+    #hudCanvas { pointer-events: none; z-index: 5; }
+    .top-bar {
+      position: fixed; top: env(safe-area-inset-top, 10px); left: 10px; right: 10px; z-index: 20;
+      display: flex; flex-direction: column; gap: 8px; pointer-events: none;
+    }
+    .brand-row {
+      pointer-events: auto; display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      background: var(--panel); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+      border: 1.5px solid var(--border); border-radius: 14px; padding: 8px 14px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+    }
+    .brand-title { font-size: 14px; font-weight: 800; color: var(--gold-hi); letter-spacing: 0.3px; }
+    .brand-sub { font-size: 11px; color: var(--muted); opacity: 0.92; margin-top: 2px; }
+    .status-pill {
+      padding: 5px 10px; border-radius: 999px;
+      background: rgba(16, 185, 129, 0.16); border: 1px solid rgba(52, 211, 153, 0.55);
+      font-size: 11px; font-weight: 700; color: #6ee7b7; white-space: nowrap;
+    }
+    .metrics-card {
+      position: fixed; top: 82px; left: 10px; z-index: 18; width: min(304px, calc(100vw - 88px));
+      background: var(--panel); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+      border: 1.5px solid var(--border); border-radius: 16px; padding: 10px 12px;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.5);
+    }
+    .metrics-card.collapsed .mc-body { display: none; }
+    .mc-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; cursor: pointer; }
+    .mc-title { font-size: 12.5px; font-weight: 800; color: var(--gold-hi); line-height: 1.3; }
+    .mc-toggle {
+      border: 1px solid var(--border); background: rgba(15, 52, 39, 0.85); color: var(--gold-hi);
+      border-radius: 8px; padding: 3px 8px; font-size: 11px; font-weight: 700; cursor: pointer;
+    }
+    .mc-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-top: 9px; }
+    .mc-stat {
+      background: rgba(6, 21, 16, 0.78); border: 1px solid rgba(167, 243, 208, 0.16);
+      border-radius: 10px; padding: 6px 8px;
+    }
+    .mc-stat .k { font-size: 10px; color: #94a3b8; font-weight: 600; }
+    .mc-stat .v { font-size: 12.5px; color: #fff; font-weight: 800; margin-top: 1px; }
+    .mc-stat.gold .v { color: var(--gold-hi); }
+    .mc-note {
+      margin-top: 8px; font-size: 11px; line-height: 1.4; color: #d1fae5;
+      background: rgba(16, 185, 129, 0.1); border-left: 3px solid var(--gold);
+      padding: 6px 8px; border-radius: 0 8px 8px 0;
+    }
+    .tool-rail {
+      position: fixed; top: 82px; right: 10px; z-index: 19;
+      display: flex; flex-direction: column; gap: 7px;
+    }
+    .t-btn {
+      border: 1.5px solid var(--border); background: var(--panel);
+      backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+      color: var(--text); border-radius: 12px; padding: 8px 11px;
+      font-size: 11.5px; font-weight: 700; cursor: pointer;
+      display: flex; align-items: center; gap: 6px; white-space: nowrap;
+      box-shadow: 0 5px 16px rgba(0, 0, 0, 0.45);
+    }
+    .t-btn.active { background: rgba(14, 116, 144, 0.92); border-color: #7dd3fc; color: #ffffff; }
+    .t-btn.active-gold { background: rgba(180, 120, 14, 0.94); border-color: var(--gold-hi); color: #051611; }
+    .t-btn.active-emerald { background: rgba(5, 150, 105, 0.94); border-color: #6ee7b7; color: #ffffff; }
+    .bottom-dock {
+      position: fixed; left: 10px; right: 10px; bottom: max(10px, env(safe-area-inset-bottom, 10px)); z-index: 20;
+      background: var(--panel); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+      border: 1.5px solid var(--border); border-radius: 16px; padding: 10px 14px;
+      box-shadow: 0 -4px 26px rgba(0, 0, 0, 0.55);
+    }
+    .stage-box {
+      background: rgba(12, 42, 31, 0.88); border: 1px solid rgba(245, 198, 78, 0.42);
+      border-radius: 12px; padding: 7px 10px; margin-bottom: 8px;
+    }
+    .stage-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px; margin-bottom: 5px; }
+    .stage-pills { display: flex; gap: 4px; flex-wrap: wrap; }
+    .st-pill {
+      border: 1px solid rgba(245, 198, 78, 0.35); background: rgba(6, 21, 16, 0.92);
+      color: #cbd5e1; border-radius: 8px; padding: 3px 8px; font-size: 10.5px; font-weight: 700; cursor: pointer;
+    }
+    .st-pill.active { background: linear-gradient(135deg, #f59e0b, #d97706); color: #051611; border-color: #fef08a; }
+    .stage-badge {
+      font-size: 11px; font-weight: 800; color: #fde68a;
+      background: rgba(180, 83, 9, 0.28); border: 1px solid rgba(251, 191, 36, 0.45);
+      border-radius: 999px; padding: 3px 10px;
+    }
+    .slider-row { display: flex; align-items: center; gap: 10px; }
+    .play-btn {
+      border: 1px solid var(--gold); background: rgba(245, 198, 78, 0.16); color: var(--gold-hi);
+      border-radius: 10px; width: 34px; height: 32px; font-size: 13px; font-weight: 800; cursor: pointer;
+    }
+    .time-edge { font-size: 11px; font-weight: 700; color: #94a3b8; min-width: 44px; text-align: center; }
+    #stageSlider { flex: 1; height: 7px; accent-color: #f97316; cursor: pointer; }
+    #sunSlider { flex: 1; height: 7px; accent-color: var(--gold); cursor: pointer; }
+    .solar-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 6px; }
+    .season-group { display: flex; gap: 6px; flex-wrap: wrap; }
+    .s-btn {
+      border: 1px solid rgba(245, 198, 78, 0.35); background: rgba(7, 25, 19, 0.9);
+      color: #cbd5e1; border-radius: 999px; padding: 5px 11px; font-size: 11.5px; font-weight: 700; cursor: pointer;
+    }
+    .s-btn.active { background: var(--gold); color: #051611; border-color: var(--gold-hi); }
+    .solar-readout {
+      font-size: 11.5px; font-weight: 700; color: var(--gold-hi);
+      background: rgba(6, 21, 16, 0.85); border: 1px solid rgba(245, 198, 78, 0.3);
+      border-radius: 999px; padding: 4px 11px;
+    }
+    .solar-impact {
+      margin-top: 6px; font-size: 11px; color: #d1fae5; display: flex; flex-wrap: wrap;
+      justify-content: space-between; gap: 8px; align-items: center;
+    }
+    #btnMoreTools { display: none; }
+    @media (max-width: 820px) {
+      .brand-sub { display: none; }
+      .metrics-card { width: calc(100vw - 190px); padding: 7px 10px; }
+      #btnMoreTools { display: flex; }
+      .tool-rail:not(.expanded) .adv-tool { display: none !important; }
+      .stage-badge { display: none; }
+    }
+  </style>
+
+  <meta name="robots" content="noindex,nofollow">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Sa Bàn Quy Hoạch & Địa Hình 3D Tương Tác">
+  <meta property="og:title" content="Sa Bàn 3D &amp; La Bàn Vận 9 — Cụm 3 Sổ 729,5 m² Thượng Long">
+  <meta property="og:description" content="Tổng MT 18,10m (3 nền 6m) • 150 m² ONT • Không gian đồi quế thoáng mát bám đường nhựa 299">
+  <meta property="og:url" content="https://ceopatinhalo-ai.github.io/bds-3d-showcase/thuong-long-730m/">
+  <meta property="og:image" content="https://ceopatinhalo-ai.github.io/bds-3d-showcase/thuong-long-730m/og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+</head>
+<body>
+  <div id="stage">
+    <canvas id="glCanvas"></canvas>
+    <canvas id="fbCanvas" style="display:none;"></canvas>
+    <canvas id="hudCanvas"></canvas>
+  </div>
+
+  <header class="top-bar">
+    <div class="brand-row">
+      <div>
+        <div class="brand-title" id="brandTitle">—</div>
+        <div class="brand-sub" id="brandSub">—</div>
+      </div>
+      <div class="status-pill" id="engineBadge">⚡ 120Hz OFFLINE 3D</div>
+    </div>
+  </header>
+
+  <aside class="metrics-card" id="metricsCard">
+    <div class="mc-head" id="mcToggle">
+      <div class="mc-title" id="mcTitle">—</div>
+      <button class="mc-toggle" type="button" id="mcCollapseBtn">Thu gọn</button>
+    </div>
+    <div class="mc-body">
+      <div class="mc-grid">
+        <div class="mc-stat gold"><div class="k">Diện Tích Sổ</div><div class="v" id="stArea">—</div></div>
+        <div class="mc-stat"><div class="k">Đế Nhà / Sân Pha 1</div><div class="v" id="stPad">—</div></div>
+        <div class="mc-stat"><div class="k">An Toàn Kè & SUV</div><div class="v" id="stSafe">—</div></div>
+        <div class="mc-stat gold"><div class="k">Giếng – Bể Phốt</div><div class="v" id="stMep">—</div></div>
+      </div>
+      <div class="mc-note" id="stNote">—</div>
+    </div>
+  </aside>
+
+  <nav class="tool-rail" id="toolRail">
+    <button class="t-btn active-gold" id="btnAlignRoad" type="button">🧭 Chuẩn Đường Ngang 0°</button>
+    <button class="t-btn" id="btnHumanPov" type="button">🧍 Đứng Sân Nhìn Cảnh Quan</button>
+    <button class="t-btn active" id="btnSuvMep" type="button">🚗 Vệt SUV & MEP Ngầm</button>
+    <button class="t-btn" id="btnMoreTools" type="button">⚙️ Tiện Ích ▾</button>
+    <button class="t-btn active-emerald adv-tool" id="btnTrees" type="button">🌳 Cây & Cảnh Quan</button>
+    <a class="t-btn active-emerald adv-tool" id="btnGmapsNav" href="#" target="_blank" rel="noopener" style="text-decoration:none;">📍 Mở Google Maps</a>
+  </nav>
+
+  <footer class="bottom-dock">
+    <div class="stage-box">
+      <div class="stage-top">
+        <div class="stage-pills" id="stagePills">
+          <button class="st-pill" data-stage="0" type="button">B0: Đất Gốc</button>
+          <button class="st-pill" data-stage="1" type="button">B1: Tường Kè</button>
+          <button class="st-pill" data-stage="2" type="button">B2: San Nền</button>
+          <button class="st-pill" data-stage="3" type="button">B3: Đường & Vịnh SUV</button>
+          <button class="st-pill active" data-stage="4" type="button">B4: Cảnh Quan (0 Nhà)</button>
+          <button class="st-pill" data-stage="5" type="button">B5: Dinh Thự Mẫu</button>
+        </div>
+        <div class="stage-badge" id="stageReadout">Bước 4/5 • Cảnh quan hoàn thiện</div>
+      </div>
+      <div class="slider-row">
+        <button class="play-btn" id="btnPlayStage" type="button">▶</button>
+        <span class="time-edge">Đất Gốc</span>
+        <input type="range" id="stageSlider" min="0" max="5" step="0.02" value="4" />
+        <span class="time-edge">Có Nhà</span>
+      </div>
+    </div>
+    <div class="solar-top">
+      <div class="season-group" id="seasonGroup">
+        <button class="s-btn active" data-season="summer" type="button">☀️ Hạ chí 21/06</button>
+        <button class="s-btn" data-season="equinox" type="button">🌤️ Thu phân 23/09</button>
+        <button class="s-btn" data-season="winter" type="button">❄️ Đông chí 21/12</button>
+      </div>
+      <div class="solar-readout" id="solarReadout">16:30 • Nắng chiều</div>
+    </div>
+    <div class="slider-row">
+      <button class="play-btn" id="btnPlaySun" type="button">▶</button>
+      <span class="time-edge">06:00</span>
+      <input type="range" id="sunSlider" min="6" max="18.5" step="0.05" value="16.5" />
+      <span class="time-edge">18:30</span>
+    </div>
+    <div class="solar-impact">
+      <span id="solarNote">—</span>
+      <span style="color:#94a3b8;">1 ngón xoay 3D • 2 ngón zoom/pan • Chạm 2 mốc để đo khoảng cách</span>
+    </div>
+  </footer>
+
+  <script>
+const SSOT = {"slug":"thuong-long-730m","parcel_title":"CỤM 3 SỔ VƯỜN QUẾ THƯỢNG LONG — THỬA 113–115 TỜ 07 (729,5 M²)","location_line":"Xã Thượng Long, Huyện Yên Lập, Phú Thọ • 729,5 m² (150 m² ONT) • Tổng MT 18,10 m Bám Đường 299","book_area_m2":729.5,"ont_m2":150.0,"slope_drop_m":0.8,"gps":[21.316142,105.028265],"maps_url":"https://www.google.com/maps?q=21.316142,105.028265","north_ccw_deg":-120.0367,"u_road":[-0.5005549389567148,0.8657047724750278],"n_in":[-0.8657047724750278,-0.5005549389567148],"ar_bounds":[-9.01,10.994],"dr_bounds":[0.0,41.489],"dr_max":41.489,"road_endpoints_ardr":[[-9.01,0.0],[9.01,0.0]],"parcel_ardr":[[9.01,0.0],[3.028,0.502],[-2.993,0.298],[-9.01,0.0],[-7.101,40.042],[10.994,41.489]],"stream_poly_ardr":[],"archetype_name_vn":"Biệt Thự Song Lập Sân Vườn Đối Xứng Thoáng","villa_p2_box":[-7.224,4.2,8.131,14.8],"villa_p2_area_m2":162.8,"pad_p1_box":[-6.324,4.2,7.231,12.8],"pad_p1_area_m2":116.6,"pad_elevation_m":0.25,"terrace_box":null,"terrace_elevation_m":null,"road_widen_box":null,"parking_bays":[[-8.289,0.3,-6.139,4.0,"Vịnh Đỗ SUV"]],"rooms":[{"id":"foyer","label":"Foyer 7s","box":[-1.3891,4.2,2.2961,6.800000000000001]},{"id":"living","label":"Khách Ốc Đảo","box":[-2.3103999999999996,6.800000000000001,3.2173999999999996,12.8]},{"id":"master_suite","label":"Master Suite","box":[-7.224,4.2,-2.3103999999999996,12.8]},{"id":"kitchen_dry","label":"Bếp Khô/Ăn","box":[3.2173999999999996,7.0,8.131,12.8]},{"id":"kitchen_wet","label":"Bếp Ướt Kín","box":[3.2173999999999996,4.2,8.131,7.0]},{"id":"veranda","label":"Hiên Sân Vườn","box":[-7.224,12.8,8.131,14.8]}],"walk_path_ardr":[[0.454,15.95],[0.707,16.225],[1.05,16.579],[1.461,16.998],[1.92,17.468],[2.405,17.975],[2.895,18.505],[3.369,19.044],[3.806,19.578],[4.184,20.094],[4.483,20.578],[4.721,21.041],[4.931,21.503],[5.113,21.966],[5.264,22.429],[5.385,22.892],[5.474,23.354],[5.53,23.817],[5.553,24.28],[5.541,24.743],[5.494,25.205],[5.404,25.668],[5.267,26.131],[5.088,26.594],[4.875,27.057],[4.632,27.519],[4.366,27.982],[4.082,28.445],[3.786,28.908],[3.485,29.37],[3.184,29.833],[2.862,30.296],[2.5,30.759],[2.11,31.222],[1.703,31.684],[1.289,32.147],[0.881,32.61],[0.487,33.073],[0.121,33.535],[-0.208,33.998],[-0.489,34.461],[-0.726,34.945],[-0.933,35.461],[-1.114,35.995],[-1.271,36.534],[-1.407,37.064],[-1.525,37.571],[-1.627,38.041],[-1.716,38.459],[-1.795,38.813],[-1.866,39.089]],"wall_height_m":0.45,"fs_overturning":25.28,"suv":{"r_outer_m":6.108,"corridors":[{"centerline_ardr":[[-3.014,-1.8],[-3.359,-1.533],[-3.692,-1.268],[-4.015,-1.006],[-4.327,-0.747],[-4.627,-0.49],[-4.917,-0.237],[-5.196,0.014],[-5.464,0.262],[-5.721,0.508],[-5.967,0.751],[-6.202,0.991],[-6.427,1.228],[-6.64,1.463],[-6.842,1.695],[-7.034,1.924],[-7.214,2.15]]}]},"mep":{"well_ardr":[9.615,40.682],"septic_ardr":[-5.253,1.712],"infiltration_ardr":[-2.874,1.712],"distance_well_to_septic_m":41.73}};
+
+function computeSolarPosition(seasonKey, hourDecimal) {
+  const seasons = {
+    summer: { doy: 172, label: "Hạ chí 21/06" },
+    equinox: { doy: 266, label: "Thu phân 23/09" },
+    winter: { doy: 355, label: "Đông chí 21/12" },
+  };
+  const cfg = seasons[seasonKey] || seasons.summer;
+  const lat = SSOT.gps[0], lon = SSOT.gps[1], tz = 7.0, rad = Math.PI / 180.0;
+  const gamma = ((2.0 * Math.PI) / 365.0) * (cfg.doy - 1.0 + (hourDecimal - 12.0) / 24.0);
+  const eot = 229.18 * (0.000075 + 0.001868 * Math.cos(gamma) - 0.032077 * Math.sin(gamma) - 0.014615 * Math.cos(2 * gamma) - 0.040849 * Math.sin(2 * gamma));
+  const decl = 0.006918 - 0.399912 * Math.cos(gamma) + 0.070257 * Math.sin(gamma) - 0.006758 * Math.cos(2 * gamma) + 0.000907 * Math.sin(2 * gamma) - 0.002697 * Math.cos(3 * gamma) + 0.001480 * Math.sin(3 * gamma);
+  const tst = hourDecimal * 60.0 + eot + 4.0 * lon - 60.0 * tz;
+  const ha = (tst / 4.0 - 180.0) * rad;
+  const latR = lat * rad;
+  const cosZ = Math.max(-1.0, Math.min(1.0, Math.sin(latR) * Math.sin(decl) + Math.cos(latR) * Math.cos(decl) * Math.cos(ha)));
+  const zen = Math.acos(cosZ);
+  const altDeg = 90.0 - zen / rad;
+  const sinZ = Math.sin(zen);
+  let azDeg = 180.0;
+  if (sinZ > 1e-6) {
+    const cosAz = Math.max(-1.0, Math.min(1.0, (Math.sin(latR) * cosZ - Math.sin(decl)) / (Math.cos(latR) * sinZ)));
+    azDeg = Math.acos(cosAz) / rad;
+    azDeg = ha > 0 ? 180.0 + azDeg : 180.0 - azDeg;
+  }
+  azDeg = ((azDeg % 360.0) + 360.0) % 360.0;
+  const altR = altDeg * rad, azR = azDeg * rad;
+  const sxE = Math.cos(altR) * Math.sin(azR);
+  const syN = Math.cos(altR) * Math.cos(azR);
+  const szU = Math.sin(altR);
+  // Project True-East/True-North vector into canonical (ar, dr, z) frame!
+  const ur = SSOT.u_road, ni = SSOT.n_in;
+  const sAr = sxE * ur[0] + syN * ur[1];
+  const sDr = sxE * ni[0] + syN * ni[1];
+  return {
+    season: cfg.label,
+    altDeg: Math.round(altDeg * 100) / 100,
+    azDeg: Math.round(azDeg * 100) / 100,
+    sunVec: [sAr, sDr, szU],
+    impact: altDeg <= 0.5 ? "Hoàng hôn / Đèn vườn ấm 2700K" : (altDeg >= 70 ? "Nắng đứng bóng — Mái hiên che mát vách kính" : "Ánh nắng tự nhiên chiếu xiên cảnh quan"),
+  };
+}
+
+function smoothstep(e0, e1, x) {
+  const t = Math.max(0.0, Math.min(1.0, (x - e0) / (e1 - e0 || 1.0)));
+  return t * t * (3.0 - 2.0 * t);
+}
+
+function ptInPoly(x, y, poly) {
+  let ins = false;
+  for (let i = 0, j = poly.length - 1; i < poly.length; j = i++) {
+    const xi = poly[i][0], yi = poly[i][1];
+    const xj = poly[j][0], yj = poly[j][1];
+    if ((yi > y) !== (yj > y) && x < ((xj - xi) * (y - yi)) / (yj - yi || 1e-12) + xi) ins = !ins;
+  }
+  return ins;
+}
+
+function rectBlend(u, v, u0, u1, v0, v1, mg) {
+  const du = Math.max(0.0, u0 - u, u - u1);
+  const dv = Math.max(0.0, v0 - v, v - v1);
+  const d = Math.hypot(du, dv);
+  if (d <= 0.0) return 1.0;
+  if (d >= mg) return 0.0;
+  return 1.0 - smoothstep(0.0, mg, d);
+}
+
+function naturalZ(ar, dr) {
+  if (dr <= 0.0) return 0.0;
+  const span = Math.max(12.0, SSOT.dr_max);
+  const t = Math.min(1.0, Math.max(0.0, dr / span));
+  const drop = SSOT.slope_drop_m;
+  let bz = drop <= -8.0
+    ? drop * (0.14 * t + 0.62 * Math.pow(t, 1.15) + 0.24 * Math.sin(t * Math.PI * 0.5))
+    : drop * (0.75 * t + 0.25 * t * t);
+  if (dr < 1.8) bz *= smoothstep(0.0, 1.8, dr);
+  return bz + 0.04 * Math.sin(ar * 0.21);
+}
+
+function gradedZ(ar, dr) {
+  if (dr <= 0.0 && dr >= -3.8) return 0.0;
+  const rw = SSOT.road_widen_box;
+  if (rw && ar >= rw[0] && ar <= rw[2] && dr >= rw[1] && dr <= rw[3]) return 0.0;
+  let z = naturalZ(ar, dr);
+  for (let i = 0; i < SSOT.parking_bays.length; i++) {
+    const pk = SSOT.parking_bays[i];
+    const w = rectBlend(ar, dr, pk[0], pk[2], pk[1], pk[3], 1.0);
+    if (w > 0) z = w * (-0.12) + (1 - w) * z;
+  }
+  const pd = SSOT.pad_p1_box;
+  const wp = rectBlend(ar, dr, pd[0], pd[2], pd[1], pd[3], 1.2);
+  if (wp > 0) z = wp * SSOT.pad_elevation_m + (1 - wp) * z;
+  const tb = SSOT.terrace_box;
+  if (tb && SSOT.terrace_elevation_m !== null) {
+    const wt = rectBlend(ar, dr, tb[0], tb[2], tb[1], tb[3], 1.2);
+    if (wt > 0) z = wt * SSOT.terrace_elevation_m + (1 - wt) * z;
+  }
+  return z;
+}
+
+function stageZ(ar, dr, stVal) {
+  if (dr <= 0.0 && dr >= -3.8) return 0.0;
+  const tFill = Math.max(0.0, Math.min(1.0, stVal - 1.0));
+  const zn = naturalZ(ar, dr);
+  if (tFill <= 0.001) return zn;
+  return zn + tFill * (gradedZ(ar, dr) - zn);
+}
+
+const Mat4 = {
+  mul(a, b) {
+    const o = new Float32Array(16);
+    for (let c = 0; c < 4; c++) {
+      for (let r = 0; r < 4; r++) {
+        o[c * 4 + r] = a[r] * b[c * 4] + a[4 + r] * b[c * 4 + 1] + a[8 + r] * b[c * 4 + 2] + a[12 + r] * b[c * 4 + 3];
+      }
+    }
+    return o;
+  },
+  perspective(fovy, aspect, near, far) {
+    const f = 1.0 / Math.tan(fovy * 0.5), nf = 1.0 / (near - far);
+    return new Float32Array([f / aspect, 0, 0, 0, 0, f, 0, 0, 0, 0, (far + near) * nf, -1, 0, 0, 2 * far * near * nf, 0]);
+  },
+  ortho(l, r, b, t, n, f) {
+    const lr = 1 / (l - r), bt = 1 / (b - t), nf = 1 / (n - f);
+    return new Float32Array([-2 * lr, 0, 0, 0, 0, -2 * bt, 0, 0, 0, 0, 2 * nf, 0, (l + r) * lr, (t + b) * bt, (f + n) * nf, 1]);
+  },
+  lookAt(eye, ctr, up) {
+    let zx = eye[0] - ctr[0], zy = eye[1] - ctr[1], zz = eye[2] - ctr[2];
+    let ln = Math.hypot(zx, zy, zz) || 1; zx /= ln; zy /= ln; zz /= ln;
+    let xx = up[1] * zz - up[2] * zy, xy = up[2] * zx - up[0] * zz, xz = up[0] * zy - up[1] * zx;
+    ln = Math.hypot(xx, xy, xz) || 1; xx /= ln; xy /= ln; xz /= ln;
+    const yx = zy * xz - zz * xy, yy = zz * xx - zx * xz, yz = zx * xy - zy * xx;
+    return new Float32Array([
+      xx, yx, zx, 0, xy, yy, zy, 0, xz, yz, zz, 0,
+      -(xx * eye[0] + xy * eye[1] + xz * eye[2]),
+      -(yx * eye[0] + yy * eye[1] + yz * eye[2]),
+      -(zx * eye[0] + zy * eye[1] + zz * eye[2]), 1,
+    ]);
+  },
+};
+
+function projectPoint(pt, mvp, w, h) {
+  const x = pt[0], y = pt[1], z = pt[2];
+  const cx = mvp[0] * x + mvp[4] * y + mvp[8] * z + mvp[12];
+  const cy = mvp[1] * x + mvp[5] * y + mvp[9] * z + mvp[13];
+  const cz = mvp[2] * x + mvp[6] * y + mvp[10] * z + mvp[14];
+  const cw = mvp[3] * x + mvp[7] * y + mvp[11] * z + mvp[15];
+  if (cw <= 0.05) return null;
+  const ndcX = cx / cw, ndcY = cy / cw, ndcZ = cz / cw;
+  if (ndcZ < -1 || ndcZ > 1.2) return null;
+  return [(ndcX * 0.5 + 0.5) * w, (0.5 - ndcY * 0.5) * h, cw];
+}
+
+function getCameraFovY(w, h) {
+  const aspect = w / (h || 1);
+  if (aspect >= 1.0) return 0.76;
+  return 2.0 * Math.atan((Math.tan(0.38) * 1.15) / Math.max(0.42, aspect));
+}
+
+function computeDefaultRoadView() {
+  const cx = 0.5 * (SSOT.ar_bounds[0] + SSOT.ar_bounds[1]);
+  const cy = 0.5 * (SSOT.dr_bounds[0] + SSOT.dr_bounds[1]);
+  const span = Math.max(SSOT.ar_bounds[1] - SSOT.ar_bounds[0], SSOT.dr_bounds[1] - SSOT.dr_bounds[0], 26.0);
+  return {
+    yaw: 0.0,
+    pitch: 0.86,
+    dist: Math.round(span * 1.55 * 100) / 100,
+    target: [Math.round(cx * 1000) / 1000, Math.round(cy * 1000) / 1000, Math.round(SSOT.slope_drop_m * 0.35 * 100) / 100],
+  };
+}
+
+function buildSceneBuffers(stage, showTrees, showSuvMep) {
+  const pos = [], norm = [], col = [], kind = [];
+  const tWall = Math.max(0.0, Math.min(1.0, stage));
+  const tFill = Math.max(0.0, Math.min(1.0, stage - 1.0));
+  const tInfra = Math.max(0.0, Math.min(1.0, stage - 2.0));
+  const tLand = Math.max(0.0, Math.min(1.0, stage - 3.0));
+  const tHouse = Math.max(0.0, Math.min(1.0, stage - 4.0));
+
+  function pushTri(a, b, c, n, rgb, k) {
+    pos.push(a[0], a[1], a[2], b[0], b[1], b[2], c[0], c[1], c[2]);
+    for (let i = 0; i < 3; i++) {
+      norm.push(n[0], n[1], n[2]);
+      col.push(rgb[0], rgb[1], rgb[2]);
+      kind.push(k);
+    }
+  }
+  function pushBox(u0, u1, v0, v1, z0, z1, rgb, k) {
+    const b00 = [u0, v0, z0], b10 = [u1, v0, z0], b11 = [u1, v1, z0], b01 = [u0, v1, z0];
+    const t00 = [u0, v0, z1], t10 = [u1, v0, z1], t11 = [u1, v1, z1], t01 = [u0, v1, z1];
+    const face = (pA, pB, pC, pD, n) => { pushTri(pA, pB, pC, n, rgb, k); pushTri(pA, pC, pD, n, rgb, k); };
+    face(t00, t10, t11, t01, [0, 0, 1]);
+    face(b00, b10, t10, t00, [0, -1, 0]);
+    face(b10, b11, t11, t10, [1, 0, 0]);
+    face(b11, b01, t01, t11, [0, 1, 0]);
+    face(b01, b00, t00, t01, [-1, 0, 0]);
+  }
+
+  const aMin = SSOT.ar_bounds[0] - 6.0, aMax = SSOT.ar_bounds[1] + 6.0;
+  const dMin = -4.5, dMax = SSOT.dr_bounds[1] + 6.5;
+  const NX = 60, NY = 64;
+  const da = (aMax - aMin) / (NX - 1), dd = (dMax - dMin) / (NY - 1);
+  const gx = [], gy = [], gz = [], gc = [], gn = [];
+  const rw = SSOT.road_widen_box;
+
+  for (let j = 0; j < NY; j++) {
+    const dv = dMin + j * dd;
+    gx[j] = []; gy[j] = []; gz[j] = []; gc[j] = []; gn[j] = [];
+    for (let i = 0; i < NX; i++) {
+      const av = aMin + i * da;
+      const zv = stageZ(av, dv, stage);
+      gx[j][i] = av; gy[j][i] = dv; gz[j][i] = zv;
+      let c;
+      if (dv >= -3.8 && dv <= 0.0 && av >= SSOT.road_endpoints_ardr[0][0] - 2.0 && av <= SSOT.road_endpoints_ardr[1][0] + 2.0) {
+        c = [0.24, 0.28, 0.34];
+      } else if (tInfra > 0.2 && rw && av >= rw[0] && av <= rw[2] && dv >= rw[1] && dv <= rw[3]) {
+        c = [0.40, 0.45, 0.52];
+      } else if (ptInPoly(av, dv, SSOT.parcel_ardr)) {
+        c = zv < -6.0 ? [0.10, 0.36, 0.26] : (zv < -2.0 ? [0.18, 0.50, 0.33] : [0.34, 0.54, 0.26]);
+        const pd = SSOT.pad_p1_box;
+        if (tFill > 0.1 && av >= pd[0] && av <= pd[2] && dv >= pd[1] && dv <= pd[3]) {
+          c = tLand > 0.2 ? [0.78, 0.67, 0.46] : [0.84, 0.38, 0.18];
+        }
+      } else {
+        c = [0.06, 0.18, 0.14];
+      }
+      gc[j][i] = c;
+    }
+  }
+  for (let j = 0; j < NY; j++) {
+    for (let i = 0; i < NX; i++) {
+      const il = Math.max(0, i - 1), ir = Math.min(NX - 1, i + 1);
+      const jd = Math.max(0, j - 1), ju = Math.min(NY - 1, j + 1);
+      const dzda = (gz[j][ir] - gz[j][il]) / ((ir - il) * da || 1);
+      const dzdd = (gz[ju][i] - gz[jd][i]) / ((ju - jd) * dd || 1);
+      const ln = Math.hypot(-dzda, -dzdd, 1.0);
+      gn[j][i] = [-dzda / ln, -dzdd / ln, 1.0 / ln];
+    }
+  }
+  for (let j = 0; j < NY - 1; j++) {
+    for (let i = 0; i < NX - 1; i++) {
+      const a = [gx[j][i], gy[j][i], gz[j][i]], b = [gx[j][i + 1], gy[j][i + 1], gz[j][i + 1]];
+      const c = [gx[j + 1][i + 1], gy[j + 1][i + 1], gz[j + 1][i + 1]], d = [gx[j + 1][i], gy[j + 1][i], gz[j + 1][i]];
+      pos.push(a[0], a[1], a[2], b[0], b[1], b[2], c[0], c[1], c[2], a[0], a[1], a[2], c[0], c[1], c[2], d[0], d[1], d[2]);
+      norm.push(...gn[j][i], ...gn[j][i + 1], ...gn[j + 1][i + 1], ...gn[j][i], ...gn[j + 1][i + 1], ...gn[j + 1][i]);
+      col.push(...gc[j][i], ...gc[j][i + 1], ...gc[j + 1][i + 1], ...gc[j][i], ...gc[j + 1][i + 1], ...gc[j + 1][i]);
+      kind.push(0, 0, 0, 0, 0, 0);
+    }
+  }
+
+  // Stream ribbon if present
+  if (SSOT.stream_poly_ardr && SSOT.stream_poly_ardr.length >= 4) {
+    const sp = SSOT.stream_poly_ardr;
+    const zMinSt = SSOT.slope_drop_m - 0.15;
+    for (let i = 0; i < sp.length / 2 - 1; i++) {
+      const p1 = sp[i], p2 = sp[i + 1], p3 = sp[sp.length - 2 - i], p4 = sp[sp.length - 1 - i];
+      pushTri([p1[0], p1[1], zMinSt], [p2[0], p2[1], zMinSt], [p3[0], p3[1], zMinSt], [0, 0, 1], [0.06, 0.65, 0.94], 1);
+      pushTri([p1[0], p1[1], zMinSt], [p3[0], p3[1], zMinSt], [p4[0], p4[1], zMinSt], [0, 0, 1], [0.06, 0.65, 0.94], 1);
+    }
+  }
+
+  // Retaining wall + weep pipes
+  const pd = SSOT.pad_p1_box;
+  if (tWall > 0.05) {
+    const zBot = SSOT.pad_elevation_m - Math.max(0.6, SSOT.wall_height_m + 0.3);
+    const zTop = zBot + tWall * (SSOT.pad_elevation_m - zBot);
+    pushBox(pd[0] - 0.35, pd[2] + 0.35, pd[3] - 0.05, pd[3] + 0.40, zBot, zTop, [0.46, 0.45, 0.42], 2);
+    pushBox(pd[0] - 0.35, pd[0] + 0.05, pd[1], pd[3], zBot, zTop, [0.46, 0.45, 0.42], 2);
+    pushBox(pd[2] - 0.05, pd[2] + 0.35, pd[1], pd[3], zBot, zTop, [0.46, 0.45, 0.42], 2);
+  }
+
+  // Road, SUV Parking Bays & Walk Path
+  pushBox(SSOT.road_endpoints_ardr[0][0] - 1.5, SSOT.road_endpoints_ardr[1][0] + 1.5, -3.6, 0.0, -0.35, 0.06, [0.24, 0.27, 0.33], 2);
+  if (tInfra > 0.05) {
+    for (let i = 0; i < SSOT.parking_bays.length; i++) {
+      const pk = SSOT.parking_bays[i];
+      pushBox(pk[0], pk[2], pk[1], pk[3], -0.45, 0.06, [0.50, 0.56, 0.65], 2);
+      if (tHouse > 0.2) {
+        const cx = 0.5 * (pk[0] + pk[2]), cy = 0.5 * (pk[1] + pk[3]);
+        pushBox(cx - 0.90, cx + 0.90, cy - 1.75, cy + 1.75, 0.12, 0.12 + 0.85 * tHouse, [0.92, 0.94, 0.97], 2);
+        pushBox(cx - 0.78, cx + 0.78, cy - 0.90, cy + 0.95, 0.12 + 0.85 * tHouse, 0.12 + 1.45 * tHouse, [0.18, 0.25, 0.35], 2);
+      }
+    }
+    const wp = SSOT.walk_path_ardr;
+    const lim = Math.max(1, Math.floor((wp.length - 1) * tInfra));
+    for (let i = 0; i < lim; i++) {
+      const a = wp[i], b = wp[i + 1];
+      const dx = b[0] - a[0], dy = b[1] - a[1], ln = Math.hypot(dx, dy) || 1;
+      const nx = (-dy / ln) * 0.60, ny = (dx / ln) * 0.60;
+      const za = stageZ(a[0], a[1], stage) + 0.18, zb = stageZ(b[0], b[1], stage) + 0.18;
+      pushTri([a[0] - nx, a[1] - ny, za], [b[0] - nx, b[1] - ny, zb], [b[0] + nx, b[1] + ny, zb], [0, 0, 1], [0.92, 0.75, 0.32], 2);
+      pushTri([a[0] - nx, a[1] - ny, za], [b[0] + nx, b[1] + ny, zb], [a[0] + nx, a[1] + ny, za], [0, 0, 1], [0.92, 0.75, 0.32], 2);
+    }
+  }
+
+  // MEP 3D Markers (GK-01 vs BT-01 + GT-01) when showSuvMep enabled
+  if (showSuvMep && tInfra > 0.1) {
+    const gk = SSOT.mep.well_ardr, bt = SSOT.mep.septic_ardr, gt = SSOT.mep.infiltration_ardr;
+    const zg = stageZ(gk[0], gk[1], stage);
+    pushBox(gk[0] - 0.55, gk[0] + 0.55, gk[1] - 0.55, gk[1] + 0.55, zg, zg + 0.42, [0.15, 0.85, 0.78], 2);
+    const zb = stageZ(bt[0], bt[1], stage);
+    pushBox(bt[0] - 0.90, bt[0] + 0.90, bt[1] - 0.55, bt[1] + 0.55, zb - 0.2, zb + 0.12, [0.68, 0.35, 0.85], 2);
+    const zgt = stageZ(gt[0], gt[1], stage);
+    pushBox(gt[0] - 0.45, gt[0] + 0.45, gt[1] - 0.45, gt[1] + 0.45, zgt - 0.2, zgt + 0.10, [0.25, 0.55, 0.92], 2);
+  }
+
+  // Pad stake outline at Stage 4 (0 House) & Sample Rooms rising at Stage 5
+  const vb = SSOT.villa_p2_box;
+  if (tLand > 0.05 && tHouse < 0.95) {
+    const fz = SSOT.pad_elevation_m + 0.06;
+    const tCol = [0.98, 0.82, 0.22];
+    pushBox(vb[0], vb[2], vb[1], vb[1] + 0.20, fz, fz + 0.08, tCol, 2);
+    pushBox(vb[0], vb[2], vb[3] - 0.20, vb[3], fz, fz + 0.08, tCol, 2);
+    pushBox(vb[0], vb[0] + 0.20, vb[1], vb[3], fz, fz + 0.08, tCol, 2);
+    pushBox(vb[2] - 0.20, vb[2], vb[1], vb[3], fz, fz + 0.08, tCol, 2);
+  }
+  if (tHouse > 0.02) {
+    const bz = SSOT.pad_elevation_m + 0.05;
+    for (let i = 0; i < SSOT.rooms.length; i++) {
+      const rm = SSOT.rooms[i];
+      const rb = rm.box;
+      const isOpen = rm.id === "veranda" || rm.id === "courtyard";
+      if (isOpen) {
+        pushBox(rb[0], rb[2], rb[1], rb[3], bz, bz + 0.25 * tHouse, [0.88, 0.78, 0.62], 2);
+      } else {
+        const rh = (rm.id === "living" ? 4.8 : 4.0) * tHouse;
+        pushBox(rb[0] + 0.06, rb[2] - 0.06, rb[1] + 0.06, rb[3] - 0.06, bz, bz + Math.max(0.2, rh - 0.35), [0.95, 0.92, 0.84], 2);
+        pushBox(rb[0] - 0.35, rb[2] + 0.35, rb[1] - 0.35, rb[3] + 0.35, bz + Math.max(0.2, rh - 0.35), bz + rh, [0.32, 0.24, 0.17], 2);
+      }
+    }
+  }
+
+  // Parcel Golden Boundary Ribbon
+  const pp = SSOT.parcel_ardr;
+  for (let i = 0; i < pp.length; i++) {
+    const a = pp[i], b = pp[(i + 1) % pp.length];
+    const dx = b[0] - a[0], dy = b[1] - a[1], ln = Math.hypot(dx, dy) || 1;
+    const nx = (-dy / ln) * 0.14, ny = (dx / ln) * 0.14;
+    const za = naturalZ(a[0], a[1]) + 0.16, zb = naturalZ(b[0], b[1]) + 0.16;
+    pushTri([a[0] - nx, a[1] - ny, za], [b[0] - nx, b[1] - ny, zb], [b[0] + nx, b[1] + ny, zb], [0, 0, 1], [0.98, 0.84, 0.24], 2);
+    pushTri([a[0] - nx, a[1] - ny, za], [b[0] + nx, b[1] + ny, zb], [a[0] + nx, a[1] + ny, za], [0, 0, 1], [0.98, 0.84, 0.24], 2);
+  }
+
+  // Landscape trees around perimeter
+  if (showTrees && tLand > 0.1) {
+    const nTree = 10;
+    for (let k = 0; k < nTree; k++) {
+      const ang = (k / nTree) * Math.PI * 2;
+      const arT = 0.5 * (SSOT.ar_bounds[0] + SSOT.ar_bounds[1]) + Math.cos(ang) * (SSOT.ar_bounds[1] - SSOT.ar_bounds[0]) * 0.38;
+      const drT = 0.5 * (SSOT.dr_bounds[0] + SSOT.dr_bounds[1]) + Math.sin(ang) * (SSOT.dr_bounds[1] - SSOT.dr_bounds[0]) * 0.36;
+      if (!ptInPoly(arT, drT, pp)) continue;
+      if (arT >= vb[0] - 1.2 && arT <= vb[2] + 1.2 && drT >= vb[1] - 1.2 && drT <= vb[3] + 1.2) continue;
+      const z0 = stageZ(arT, drT, stage);
+      const th = 4.4 * tLand, rad = 1.45 * tLand;
+      pushBox(arT - 0.15, arT + 0.15, drT - 0.15, drT + 0.15, z0, z0 + th * 0.45, [0.36, 0.22, 0.12], 3);
+      for (let segIdx = 0; segIdx < 7; segIdx++) {
+        const a0 = (segIdx / 7) * Math.PI * 2, a1 = ((segIdx + 1) / 7) * Math.PI * 2;
+        const p0 = [arT + Math.cos(a0) * rad, drT + Math.sin(a0) * rad, z0 + th * 0.38];
+        const p1 = [arT + Math.cos(a1) * rad, drT + Math.sin(a1) * rad, z0 + th * 0.38];
+        const top = [arT, drT, z0 + th];
+        pushTri(p0, p1, top, [Math.cos(a0), Math.sin(a0), 0.7], [0.18, 0.58, 0.28], 3);
+      }
+    }
+  }
+
+  return { pos: new Float32Array(pos), norm: new Float32Array(norm), col: new Float32Array(col), kind: new Float32Array(kind), vertCount: pos.length / 3 };
+}
+
+function createWebGL2Renderer(canvas) {
+  const gl = canvas.getContext("webgl2", { antialias: true, powerPreference: "high-performance", alpha: false });
+  if (!gl) return null;
+  const vsSrc = `#version 300 es
+  in vec3 aPos; in vec3 aNorm; in vec3 aCol; in float aKind;
+  uniform mat4 uVP;
+  out vec3 vPos; out vec3 vNorm; out vec3 vCol; out float vKind;
+  void main() { vPos = aPos; vNorm = aNorm; vCol = aCol; vKind = aKind; gl_Position = uVP * vec4(aPos, 1.0); }`;
+  const fsSrc = `#version 300 es
+  precision highp float;
+  in vec3 vPos; in vec3 vNorm; in vec3 vCol; in float vKind;
+  uniform vec3 uSunDir; uniform float uSunAlt;
+  out vec4 fragColor;
+  void main() {
+    vec3 N = normalize(vNorm); vec3 L = normalize(uSunDir);
+    float dayF = smoothstep(0.0, 12.0, uSunAlt);
+    float ndotl = max(dot(N, L), 0.0);
+    vec3 amb = mix(vec3(0.08, 0.14, 0.11), vec3(0.26, 0.35, 0.40), N.z * 0.5 + 0.5) * 0.82;
+    vec3 lit = vCol * (amb + vec3(1.0, 0.94, 0.84) * ndotl * (0.85 * dayF + 0.15));
+    fragColor = vec4(pow(max(lit, vec3(0.0)), vec3(1.0 / 1.08)), 1.0);
+  }`;
+  function comp(tp, sr) { const s = gl.createShader(tp); gl.shaderSource(s, sr); gl.compileShader(s); if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(s)); return s; }
+  let prog;
+  try {
+    prog = gl.createProgram();
+    gl.attachShader(prog, comp(gl.VERTEX_SHADER, vsSrc));
+    gl.attachShader(prog, comp(gl.FRAGMENT_SHADER, fsSrc));
+    gl.linkProgram(prog);
+    if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) return null;
+  } catch (e) { return null; }
+  const vao = gl.createVertexArray();
+  const bPos = gl.createBuffer(), bNorm = gl.createBuffer(), bCol = gl.createBuffer(), bKind = gl.createBuffer();
+  let vertCount = 0;
+  function uploadBuffers(mesh) {
+    vertCount = mesh.vertCount;
+    gl.bindBuffer(gl.ARRAY_BUFFER, bPos); gl.bufferData(gl.ARRAY_BUFFER, mesh.pos, gl.STATIC_DRAW);
+    gl.bindBuffer(gl.ARRAY_BUFFER, bNorm); gl.bufferData(gl.ARRAY_BUFFER, mesh.norm, gl.STATIC_DRAW);
+    gl.bindBuffer(gl.ARRAY_BUFFER, bCol); gl.bufferData(gl.ARRAY_BUFFER, mesh.col, gl.STATIC_DRAW);
+    gl.bindBuffer(gl.ARRAY_BUFFER, bKind); gl.bufferData(gl.ARRAY_BUFFER, mesh.kind, gl.STATIC_DRAW);
+    gl.bindVertexArray(vao);
+    const bindA = (b, nm, sz) => { const loc = gl.getAttribLocation(prog, nm); if (loc >= 0) { gl.bindBuffer(gl.ARRAY_BUFFER, b); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, sz, gl.FLOAT, false, 0, 0); } };
+    bindA(bPos, "aPos", 3); bindA(bNorm, "aNorm", 3); bindA(bCol, "aCol", 3); bindA(bKind, "aKind", 1);
+    gl.bindVertexArray(null);
+  }
+  function render(vp, sun, w, h) {
+    gl.enable(gl.DEPTH_TEST);
+    gl.viewport(0, 0, w, h);
+    gl.clearColor(0.025, 0.088, 0.068, 1.0);
+    gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
+    gl.useProgram(prog);
+    gl.uniformMatrix4fv(gl.getUniformLocation(prog, "uVP"), false, vp);
+    gl.uniform3f(gl.getUniformLocation(prog, "uSunDir"), sun.sunVec[0], sun.sunVec[1], sun.sunVec[2]);
+    gl.uniform1f(gl.getUniformLocation(prog, "uSunAlt"), sun.altDeg);
+    gl.bindVertexArray(vao);
+    gl.drawArrays(gl.TRIANGLES, 0, vertCount);
+    gl.bindVertexArray(null);
+  }
+  return { kind: "WebGL2", uploadBuffers, render };
+}
+
+function createCanvasFallbackRenderer(canvas) {
+  const ctx = canvas.getContext("2d");
+  let tris = [];
+  function uploadBuffers(mesh) {
+    tris = [];
+    const p = mesh.pos, n = mesh.norm, c = mesh.col;
+    for (let i = 0; i < mesh.vertCount; i += 3) {
+      const k = i * 3;
+      tris.push({
+        a: [p[k], p[k + 1], p[k + 2]], b: [p[k + 3], p[k + 4], p[k + 5]], c: [p[k + 6], p[k + 7], p[k + 8]],
+        ctr: [(p[k] + p[k + 3] + p[k + 6]) / 3, (p[k + 1] + p[k + 4] + p[k + 7]) / 3, (p[k + 2] + p[k + 5] + p[k + 8]) / 3],
+        n: [n[k], n[k + 1], n[k + 2]], col: [c[k], c[k + 1], c[k + 2]],
+      });
+    }
+  }
+  function render(vp, sun, w, h) {
+    ctx.fillStyle = "#061611"; ctx.fillRect(0, 0, w, h);
+    const sv = sun.sunVec, projList = [];
+    for (let i = 0; i < tris.length; i++) {
+      const t = tris[i], pc = projectPoint(t.ctr, vp, w, h);
+      if (!pc) continue;
+      const pa = projectPoint(t.a, vp, w, h), pb = projectPoint(t.b, vp, w, h), pd = projectPoint(t.c, vp, w, h);
+      if (!pa || !pb || !pd) continue;
+      projList.push({ t, pa, pb, pd, depth: pc[2] });
+    }
+    projList.sort((u, v) => v.depth - u.depth);
+    const dayF = Math.max(0.28, Math.min(1.0, sun.altDeg / 25.0));
+    for (let i = 0; i < projList.length; i++) {
+      const it = projList[i], t = it.t;
+      const nd = Math.max(0, t.n[0] * sv[0] + t.n[1] * sv[1] + t.n[2] * sv[2]);
+      const lit = 0.35 + 0.65 * nd * dayF;
+      ctx.fillStyle = `rgb(${Math.min(255, Math.round(t.col[0] * lit * 255))},${Math.min(255, Math.round(t.col[1] * lit * 255))},${Math.min(255, Math.round(t.col[2] * lit * 255))})`;
+      ctx.beginPath(); ctx.moveTo(it.pa[0], it.pa[1]); ctx.lineTo(it.pb[0], it.pb[1]); ctx.lineTo(it.pd[0], it.pd[1]); ctx.closePath(); ctx.fill();
+    }
+  }
+  return { kind: "Canvas2D", uploadBuffers, render };
+}
+
+function initApp() {
+  const glCanvas = document.getElementById("glCanvas");
+  const fbCanvas = document.getElementById("fbCanvas");
+  const hudCanvas = document.getElementById("hudCanvas");
+  const hctx = hudCanvas.getContext("2d");
+
+  document.getElementById("brandTitle").textContent = SSOT.parcel_title;
+  document.getElementById("brandSub").textContent = SSOT.location_line;
+  document.getElementById("mcTitle").textContent = SSOT.archetype_name_vn;
+  document.getElementById("stArea").textContent = `${SSOT.book_area_m2} m² (ONT ${SSOT.ont_m2}m²)`;
+  document.getElementById("stPad").textContent = `${SSOT.villa_p2_area_m2}m² / ${SSOT.pad_p1_area_m2}m²`;
+  document.getElementById("stSafe").textContent = `FS ${SSOT.fs_overturning} • SUV ${SSOT.suv.r_outer_m}m`;
+  document.getElementById("stMep").textContent = `Cách ly ${SSOT.mep.distance_well_to_septic_m}m`;
+  document.getElementById("stNote").textContent = `Mặt đường mặc định nằm ngang 0°. Giếng khoan GK-01 thượng lưu cao sạch cách Bể tự hoại BT-01 ${SSOT.mep.distance_well_to_septic_m}m.`;
+  const gmapsBtn = document.getElementById("btnGmapsNav");
+  if (gmapsBtn) gmapsBtn.href = SSOT.maps_url;
+
+  let renderer = createWebGL2Renderer(glCanvas);
+  if (!renderer) {
+    glCanvas.style.display = "none";
+    fbCanvas.style.display = "block";
+    renderer = createCanvasFallbackRenderer(fbCanvas);
+    document.getElementById("engineBadge").textContent = "⚡ 120Hz CANVAS 3D OFFLINE";
+  }
+
+  const dv = computeDefaultRoadView();
+  const state = {
+    stageVal: 4.0,
+    playingStage: false,
+    season: "summer",
+    hour: 16.5,
+    playingSun: false,
+    showTrees: true,
+    showSuvMep: true,
+    yaw: dv.yaw, pitch: dv.pitch, dist: dv.dist, target: [...dv.target],
+    tYaw: dv.yaw, tPitch: dv.pitch, tDist: dv.dist, tTarget: [...dv.target],
+    rulerPts: [],
+  };
+
+  function rebuild() {
+    renderer.uploadBuffers(buildSceneBuffers(state.stageVal, state.showTrees, state.showSuvMep));
+    const s = state.stageVal;
+    const rdEl = document.getElementById("stageReadout");
+    if (rdEl) rdEl.textContent = `Bước ${Math.round(s)}/5 • ${s >= 4.2 ? "Khối Dinh Thự Mẫu" : (s >= 3.5 ? "Cảnh Quan Hoàn Thiện (0 Nhà)" : "Thi Công Hạ Tầng & San Nền")}`;
+    const slEl = document.getElementById("stageSlider");
+    if (slEl && Math.abs(parseFloat(slEl.value) - s) > 0.01) slEl.value = s.toFixed(2);
+    document.querySelectorAll(".st-pill").forEach((b) => b.classList.toggle("active", Number(b.dataset.stage) === Math.round(s)));
+  }
+
+  function updateSolarUI() {
+    const sun = computeSolarPosition(state.season, state.hour);
+    const hr = Math.floor(state.hour), mn = Math.round((state.hour - hr) * 60);
+    document.getElementById("solarReadout").textContent = `${String(hr).padStart(2, "0")}:${String(mn === 60 ? 59 : mn).padStart(2, "0")} • Cao ${sun.altDeg.toFixed(0)}° • Hướng ${sun.azDeg.toFixed(0)}°`;
+    document.getElementById("solarNote").textContent = sun.impact;
+  }
+
+  document.getElementById("mcToggle").addEventListener("click", () => {
+    const mc = document.getElementById("metricsCard");
+    mc.classList.toggle("collapsed");
+    document.getElementById("mcCollapseBtn").textContent = mc.classList.contains("collapsed") ? "Mở" : "Thu gọn";
+  });
+  document.getElementById("btnAlignRoad").addEventListener("click", () => {
+    state.tYaw = dv.yaw; state.tPitch = dv.pitch; state.tDist = dv.dist; state.tTarget = [...dv.target];
+  });
+  document.getElementById("btnHumanPov").addEventListener("click", () => {
+    const pd = SSOT.pad_p1_box;
+    const eyeAr = 0.5 * (pd[0] + pd[2]), eyeDr = pd[3] - 0.8;
+    const tgtAr = eyeAr, tgtDr = Math.min(SSOT.dr_bounds[1], eyeDr + 18.0);
+    const zEye = stageZ(eyeAr, eyeDr, state.stageVal) + 1.65;
+    const zTgt = stageZ(tgtAr, tgtDr, state.stageVal) + 0.5;
+    const dx = eyeAr - tgtAr, dy = eyeDr - tgtDr, dz = zEye - zTgt;
+    const d = Math.hypot(dx, dy, dz);
+    state.tYaw = Math.atan2(dx, -dy);
+    state.tPitch = Math.max(0.05, Math.asin(dz / (d || 1)));
+    state.tDist = d;
+    state.tTarget = [tgtAr, tgtDr, zTgt];
+  });
+  document.getElementById("btnSuvMep").addEventListener("click", (e) => {
+    state.showSuvMep = !state.showSuvMep;
+    e.currentTarget.classList.toggle("active", state.showSuvMep);
+    rebuild();
+  });
+  document.getElementById("btnTrees").addEventListener("click", (e) => {
+    state.showTrees = !state.showTrees;
+    e.currentTarget.classList.toggle("active-emerald", state.showTrees);
+    rebuild();
+  });
+  document.getElementById("btnMoreTools").addEventListener("click", () => {
+    document.getElementById("toolRail").classList.toggle("expanded");
+  });
+  document.getElementById("stageSlider").addEventListener("input", (e) => { state.playingStage = false; state.stageVal = parseFloat(e.target.value); rebuild(); });
+  document.getElementById("stagePills").addEventListener("click", (e) => {
+    const p = e.target.closest(".st-pill");
+    if (!p) return;
+    state.playingStage = false;
+    state.stageVal = parseFloat(p.dataset.stage);
+    rebuild();
+  });
+  document.getElementById("btnPlayStage").addEventListener("click", () => {
+    state.playingStage = !state.playingStage;
+    if (state.playingStage && state.stageVal >= 4.95) state.stageVal = 0.0;
+  });
+  document.getElementById("seasonGroup").addEventListener("click", (e) => {
+    const b = e.target.closest(".s-btn");
+    if (!b) return;
+    state.season = b.dataset.season;
+    document.querySelectorAll(".s-btn").forEach((el) => el.classList.toggle("active", el === b));
+    updateSolarUI();
+  });
+  document.getElementById("sunSlider").addEventListener("input", (e) => { state.hour = parseFloat(e.target.value); updateSolarUI(); });
+  document.getElementById("btnPlaySun").addEventListener("click", () => { state.playingSun = !state.playingSun; });
+
+  const touchCanvas = renderer.kind === "WebGL2" ? glCanvas : fbCanvas;
+  let dragMode = null, lastPts = [], downPos = null, movedDist = 0;
+
+  touchCanvas.addEventListener("mousedown", (e) => {
+    dragMode = e.button === 2 || e.shiftKey ? "pan" : "orbit";
+    lastPts = [{ x: e.clientX, y: e.clientY }];
+    downPos = { x: e.clientX, y: e.clientY };
+    movedDist = 0;
+  });
+  window.addEventListener("mousemove", (e) => {
+    if (!dragMode) return;
+    const dx = e.clientX - lastPts[0].x, dy = e.clientY - lastPts[0].y;
+    movedDist += Math.hypot(dx, dy);
+    if (dragMode === "orbit") {
+      state.tYaw -= dx * 0.0075;
+      state.tPitch = Math.max(0.05, Math.min(1.50, state.tPitch + dy * 0.0075));
+    } else {
+      const s = state.tDist * 0.0014;
+      state.tTarget[0] -= (Math.cos(state.yaw) * -dx + Math.sin(state.yaw) * dy) * s;
+      state.tTarget[1] -= (-Math.sin(state.yaw) * -dx + Math.cos(state.yaw) * dy) * s;
+    }
+    lastPts = [{ x: e.clientX, y: e.clientY }];
+  });
+  window.addEventListener("mouseup", () => { dragMode = null; });
+  touchCanvas.addEventListener("contextmenu", (e) => e.preventDefault());
+  touchCanvas.addEventListener("wheel", (e) => {
+    e.preventDefault();
+    state.tDist = Math.max(10, Math.min(140, state.tDist * (1 + e.deltaY * 0.0011)));
+  }, { passive: false });
+  touchCanvas.addEventListener("touchstart", (e) => {
+    e.preventDefault();
+    lastPts = Array.from(e.touches).map((t) => ({ x: t.clientX, y: t.clientY }));
+    downPos = lastPts[0]; movedDist = 0;
+  }, { passive: false });
+  touchCanvas.addEventListener("touchmove", (e) => {
+    e.preventDefault();
+    const pts = Array.from(e.touches).map((t) => ({ x: t.clientX, y: t.clientY }));
+    if (pts.length === 1 && lastPts.length === 1) {
+      const dx = pts[0].x - lastPts[0].x, dy = pts[0].y - lastPts[0].y;
+      movedDist += Math.hypot(dx, dy);
+      state.tYaw -= dx * 0.008;
+      state.tPitch = Math.max(0.05, Math.min(1.50, state.tPitch + dy * 0.008));
+    } else if (pts.length >= 2 && lastPts.length >= 2) {
+      const d0 = Math.hypot(lastPts[1].x - lastPts[0].x, lastPts[1].y - lastPts[0].y);
+      const d1 = Math.hypot(pts[1].x - pts[0].x, pts[1].y - pts[0].y);
+      if (d0 > 5) state.tDist = Math.max(10, Math.min(140, state.tDist * (d0 / d1)));
+    }
+    lastPts = pts;
+  }, { passive: false });
+
+  function getCamEye() {
+    const ch = Math.cos(state.pitch) * state.dist;
+    return [state.target[0] + Math.sin(state.yaw) * ch, state.target[1] - Math.cos(state.yaw) * ch, state.target[2] + Math.sin(state.pitch) * state.dist];
+  }
+
+  function resizeCanvases() {
+    const dpr = Math.min(window.devicePixelRatio || 1, 2.0);
+    const w = window.innerWidth, h = window.innerHeight;
+    [glCanvas, fbCanvas, hudCanvas].forEach((c) => {
+      if (c.width !== Math.round(w * dpr) || c.height !== Math.round(h * dpr)) {
+        c.width = Math.round(w * dpr); c.height = Math.round(h * dpr);
+      }
+    });
+  }
+
+  function drawHud(vp) {
+    const dpr = Math.min(window.devicePixelRatio || 1, 2.0);
+    const w = hudCanvas.clientWidth, h = hudCanvas.clientHeight;
+    hctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    hctx.clearRect(0, 0, w, h);
+
+    if (state.showSuvMep) {
+      hctx.strokeStyle = "rgba(244, 114, 182, 0.92)";
+      hctx.lineWidth = 2.4;
+      SSOT.suv.corridors.forEach((cor) => {
+        hctx.beginPath();
+        let st = false;
+        cor.centerline_ardr.forEach((pt) => {
+          const pr = projectPoint([pt[0], pt[1], 0.15], vp, w, h);
+          if (pr) { if (!st) { hctx.moveTo(pr[0], pr[1]); st = true; } else hctx.lineTo(pr[0], pr[1]); }
+        });
+        hctx.stroke();
+      });
+
+      const gk = SSOT.mep.well_ardr, bt = SSOT.mep.septic_ardr;
+      const pg = projectPoint([gk[0], gk[1], stageZ(gk[0], gk[1], state.stageVal) + 0.55], vp, w, h);
+      const pb = projectPoint([bt[0], bt[1], stageZ(bt[0], bt[1], state.stageVal) + 0.25], vp, w, h);
+      if (pg && pb) {
+        hctx.strokeStyle = "#34d399"; hctx.setLineDash([6, 5]); hctx.lineWidth = 2;
+        hctx.beginPath(); hctx.moveTo(pg[0], pg[1]); hctx.lineTo(pb[0], pb[1]); hctx.stroke();
+        hctx.setLineDash([]);
+        hctx.font = "800 11px sans-serif";
+        hctx.fillStyle = "#6ee7b7"; hctx.fillText("GK-01", pg[0] + 8, pg[1] - 4);
+        hctx.fillStyle = "#e9d5ff"; hctx.fillText("BT-01", pb[0] + 8, pb[1] - 4);
+      }
+    }
+
+    // Compass rotated to exact north_ccw_deg
+    const cx = w - 42, cy = h - 220;
+    hctx.save();
+    hctx.translate(cx, cy);
+    hctx.fillStyle = "rgba(8, 30, 23, 0.85)"; hctx.strokeStyle = "rgba(245, 198, 78, 0.65)"; hctx.lineWidth = 1.5;
+    hctx.beginPath(); hctx.arc(0, 0, 22, 0, Math.PI * 2); hctx.fill(); hctx.stroke();
+    hctx.rotate((-SSOT.north_ccw_deg * Math.PI) / 180.0 - state.yaw);
+    hctx.fillStyle = "#ef4444"; hctx.beginPath(); hctx.moveTo(0, -16); hctx.lineTo(-5, 0); hctx.lineTo(5, 0); hctx.closePath(); hctx.fill();
+    hctx.fillStyle = "#fde68a"; hctx.font = "800 10px sans-serif"; hctx.fillText("B", -3.5, -18);
+    hctx.restore();
+  }
+
+  rebuild();
+  updateSolarUI();
+  resizeCanvases();
+  window.addEventListener("resize", resizeCanvases);
+
+  let lastTs = performance.now();
+  function frame(now) {
+    const dt = Math.min(0.05, (now - lastTs) * 0.001);
+    lastTs = now;
+    resizeCanvases();
+    if (state.playingStage) {
+      state.stageVal += dt * 0.55;
+      if (state.stageVal >= 5.0) { state.stageVal = 5.0; state.playingStage = false; }
+      rebuild();
+    }
+    if (state.playingSun) {
+      state.hour += dt * 1.4;
+      if (state.hour > 18.5) state.hour = 6.0;
+      document.getElementById("sunSlider").value = state.hour.toFixed(2);
+      updateSolarUI();
+    }
+    const k = 1 - Math.exp(-14 * dt);
+    state.yaw += (state.tYaw - state.yaw) * k;
+    state.pitch += (state.tPitch - state.pitch) * k;
+    state.dist += (state.tDist - state.dist) * k;
+    for (let i = 0; i < 3; i++) state.target[i] += (state.tTarget[i] - state.target[i]) * k;
+
+    const cTgt = renderer.kind === "WebGL2" ? glCanvas : fbCanvas;
+    const eye = getCamEye();
+    const view = Mat4.lookAt(eye, state.target, [0, 0, 1]);
+    const proj = Mat4.perspective(getCameraFovY(cTgt.width, cTgt.height), cTgt.width / (cTgt.height || 1), 0.5, 320);
+    const vp = Mat4.mul(proj, view);
+    const sun = computeSolarPosition(state.season, state.hour);
+    renderer.render(vp, sun, cTgt.width, cTgt.height);
+    drawHud(vp);
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+}
+
+if (typeof window !== "undefined" && typeof document !== "undefined" && !globalThis.__TEST_MODE__) {
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", initApp);
+  else initApp();
+}
+  </script>
+</body>
+</html>
